@@ -1,0 +1,13 @@
+.p-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 25px;
+    gap: 18px;
+    width: 300px;
+}
+
+.p-sidebar-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

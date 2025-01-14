@@ -1,0 +1,23 @@
+import { RouteProps } from "react-router";
+
+import ProductCreatePage from "./create/page";
+import ProductEditPage from "./edit/page";
+import ProductsSearchPage from "./search/page";
+
+const parentPath = "/products";
+const ProductsModuleRoutes: RouteProps[] = [
+  {
+    path: `${parentPath}/create`,
+    component: ProductCreatePage,
+  },
+  {
+    path: `${parentPath}/edit/:id`,
+    component: ProductEditPage,
+  },
+  {
+    path: `${parentPath}/search`,
+    component: ProductsSearchPage,
+  },
+];
+
+export default ProductsModuleRoutes;

@@ -1,0 +1,264 @@
+@tailwind base;
+
+@layer base {
+  :root {
+    --dark-color: #0a0618;
+    --white-color: #ffffff;
+    --white-color-rgb: 255, 255, 255;
+    --light-color: #ffffff;
+
+    --primary-color: #150d30;
+    --secondary-color: #ffffff;
+
+    --background-color: #f6f6f6;
+    --background-color-rgb: 246, 246, 246;
+
+    --secondary-background-color: #fbfbfb;
+    --secondary-background-color-rgb: 251, 251, 251;
+
+    --text-color: #0a0618;
+    --text-color-rgb: 10, 6, 24;
+
+    --primary-color-step-50: #eceeff;
+    --primary-color-step-100: #dddfff;
+    --primary-color-step-200: #c1c4ff;
+    --primary-color-step-300: #9b9dff;
+    --primary-color-step-400: #7e74ff;
+    --primary-color-step-500: #6c53ff;
+    --primary-color-step-600: #6035f6;
+    --primary-color-step-700: #5328da;
+    --primary-color-step-800: #4323b0;
+    --primary-color-step-900: #3a258a;
+    --primary-color-step-950: #150d30;
+
+    --secondary-color-step-50: #ffffff;
+    --secondary-color-step-100: #efefef;
+    --secondary-color-step-200: #dcdcdc;
+    --secondary-color-step-300: #bdbdbd;
+    --secondary-color-step-400: #989898;
+    --secondary-color-step-500: #7c7c7c;
+    --secondary-color-step-600: #656565;
+    --secondary-color-step-700: #525252;
+    --secondary-color-step-800: #464646;
+    --secondary-color-step-900: #3d3d3d;
+    --secondary-color-step-950: #292929;
+
+    --text-color-step-50: #161224;
+    --text-color-step-100: #231f2f;
+    --text-color-step-150: #2f2b3b;
+    --text-color-step-200: #3b3846;
+    --text-color-step-250: #474452;
+    --text-color-step-300: #54515d;
+    --text-color-step-350: #605d69;
+    --text-color-step-400: #6c6a74;
+    --text-color-step-450: #787680;
+    --text-color-step-500: #85838c;
+    --text-color-step-550: #918f97;
+    --text-color-step-600: #9d9ba3;
+    --text-color-step-650: #a9a8ae;
+    --text-color-step-700: #b6b4ba;
+    --text-color-step-750: #c2c1c5;
+    --text-color-step-800: #cecdd1;
+    --text-color-step-850: #dadadc;
+    --text-color-step-900: #e7e6e8;
+    --text-color-step-950: #f3f3f3;
+
+    --background-color-step-50: #eaeaeb;
+    --background-color-step-100: #dedee0;
+    --background-color-step-150: #d3d2d5;
+    --background-color-step-200: #c7c6ca;
+    --background-color-step-250: #bbbabf;
+    --background-color-step-300: #afaeb3;
+    --background-color-step-350: #a3a2a8;
+    --background-color-step-400: #98969d;
+    --background-color-step-450: #8c8a92;
+    --background-color-step-500: #807e87;
+    --background-color-step-550: #74727c;
+    --background-color-step-600: #686671;
+    --background-color-step-650: #5d5a66;
+    --background-color-step-700: #514e5b;
+    --background-color-step-750: #454250;
+    --background-color-step-800: #393644;
+    --background-color-step-850: #2d2a39;
+    --background-color-step-900: #221e2e;
+    --background-color-step-950: #161223;
+
+    --secondary-background-color-step-50: #efeff0;
+    --secondary-background-color-step-100: #e3e3e4;
+    --secondary-background-color-step-150: #d7d6d9;
+    --secondary-background-color-step-200: #cbcace;
+    --secondary-background-color-step-250: #bfbec2;
+    --secondary-background-color-step-300: #b3b2b7;
+    --secondary-background-color-step-350: #a7a5ac;
+    --secondary-background-color-step-400: #9b99a0;
+    --secondary-background-color-step-450: #8f8d95;
+    --secondary-background-color-step-500: #83818a;
+    --secondary-background-color-step-550: #76747e;
+    --secondary-background-color-step-600: #6a6873;
+    --secondary-background-color-step-650: #5e5c67;
+    --secondary-background-color-step-700: #52505c;
+    --secondary-background-color-step-750: #464351;
+    --secondary-background-color-step-800: #3a3745;
+    --secondary-background-color-step-850: #2e2b3a;
+    --secondary-background-color-step-900: #221e2f;
+    --secondary-background-color-step-950: #161223;
+
+    --red-color: #f1343f;
+
+    
+    --k-device-pixel-ratio: 1 !important;
+    --k-hairline-color: rgba(10, 6, 24, 0.2) !important; /* Cambia según tu preferencia */
+    --k-rtl-reverse: 1 !important;
+    --k-color-ios-primary: 10 6 24 !important;
+    --k-color-ios-primary-tint: 30 20 50 !important; /* Cambia según tu paleta */
+    --k-color-ios-primary-shade: 5 3 12 !important; /* Cambia según tu paleta */
+    --k-color-md-light-primary: 10 6 24 !important;
+    --k-color-md-light-on-primary: 255 255 255 !important;
+    --k-color-md-light-primary-container: 240 240 255 !important; /* Cambia según tu paleta */
+    --k-color-md-light-on-primary-container: 10 10 20 !important;
+    --k-color-md-light-secondary: 50 50 70 !important;
+    --k-color-md-light-on-secondary: 255 255 255 !important;
+    --k-color-md-light-secondary-container: 230 230 240 !important;
+    --k-color-md-light-on-secondary-container: 20 20 40 !important;
+    /* --k-color-md-light-surface: 250 250 255 !important; */
+    --k-color-md-light-surface: 256 256 256 !important;
+    --k-color-md-light-on-surface: 30 30 40 !important;
+    --k-color-md-light-surface-variant: 220 220 230 !important;
+    --k-color-md-light-on-surface-variant: 70 70 80 !important;
+    --k-color-md-light-outline: 110 110 120 !important;
+    --k-color-md-light-outline-variant: 200 200 210 !important;
+    /* --k-color-md-light-surface-1: 240 240 250 !important; */
+    /* --k-color-md-light-surface-2: 230 230 240 !important; */
+    /* --k-color-md-light-surface-3: 220 220 230 !important; */
+    /* --k-color-md-light-surface-4: 210 210 220 !important; */
+    /* --k-color-md-light-surface-5: 200 200 210 !important; */
+    --k-color-md-light-surface-1: 256 256 256 !important;
+    --k-color-md-light-surface-2: 256 256 256 !important;
+    --k-color-md-light-surface-3: 256 256 256 !important;
+    --k-color-md-light-surface-4: 256 256 256 !important;
+    --k-color-md-light-surface-5: 256 256 256 !important;
+
+    --k-color-md-dark-primary: 100 80 150 !important; /* Cambia según tu paleta */
+    --k-color-md-dark-on-primary: 20 20 40 !important;
+    --k-color-md-dark-primary-container: 30 20 50 !important;
+    --k-color-md-dark-on-primary-container: 240 240 255 !important;
+    --k-color-md-dark-secondary: 150 150 170 !important;
+    --k-color-md-dark-on-secondary: 40 40 60 !important;
+    --k-color-md-dark-secondary-container: 70 70 90 !important;
+    --k-color-md-dark-on-secondary-container: 200 200 220 !important;
+    --k-color-md-dark-surface: 20 20 30 !important;
+    --k-color-md-dark-on-surface: 230 230 240 !important;
+    --k-color-md-dark-surface-variant: 60 60 70 !important;
+    --k-color-md-dark-on-surface-variant: 190 190 200 !important;
+    --k-color-md-dark-outline: 140 140 150 !important;
+    --k-color-md-dark-outline-variant: 60 60 70 !important;
+    --k-color-md-dark-surface-1: 30 30 40 !important;
+    --k-color-md-dark-surface-2: 40 40 50 !important;
+    --k-color-md-dark-surface-3: 50 50 60 !important;
+    --k-color-md-dark-surface-4: 55 55 65 !important;
+    --k-color-md-dark-surface-5: 60 60 70 !important;
+    --k-color-primary: 10 6 24 !important;
+  }
+}
+
+[data-theme='dark'] {
+  --dark-color: #0a0618;
+  --white-color: #ffffff;
+  --light-color: #120F20;
+
+  --primary-color: #ffffff;
+  --secondary-color: #150d30;
+
+  --background-color: #151521;
+  --background-color-rgb: 10, 6, 24;
+
+  --secondary-background-color: #111827;
+  --secondary-background-color-rgb: rgb(#231f2f);
+
+  --text-color: #f6f6f6;
+  --text-color-rgb: 246, 246, 246;
+
+  --primary-color-step-950: #eceeff;
+  --primary-color-step-900: #dddfff;
+  --primary-color-step-800: #c1c4ff;
+  --primary-color-step-700: #9b9dff;
+  --primary-color-step-600: #7e74ff;
+  --primary-color-step-500: #6c53ff;
+  --primary-color-step-400: #6035f6;
+  --primary-color-step-300: #5328da;
+  --primary-color-step-200: #4323b0;
+  --primary-color-step-100: #3a258a;
+  --primary-color-step-50: #150d30;
+
+  --secondary-color-step-950: #ffffff;
+  --secondary-color-step-900: #efefef;
+  --secondary-color-step-800: #dcdcdc;
+  --secondary-color-step-700: #bdbdbd;
+  --secondary-color-step-600: #989898;
+  --secondary-color-step-500: #7c7c7c;
+  --secondary-color-step-400: #656565;
+  --secondary-color-step-300: #525252;
+  --secondary-color-step-200: #464646;
+  --secondary-color-step-100: #3d3d3d;
+  --secondary-color-step-50: #292929;
+
+  --text-color-step-950: #161224;
+  --text-color-step-900: #231f2f;
+  --text-color-step-850: #2f2b3b;
+  --text-color-step-800: #3b3846;
+  --text-color-step-750: #474452;
+  --text-color-step-700: #54515d;
+  --text-color-step-650: #605d69;
+  --text-color-step-600: #6c6a74;
+  --text-color-step-550: #787680;
+  --text-color-step-500: #85838c;
+  --text-color-step-450: #918f97;
+  --text-color-step-400: #9d9ba3;
+  --text-color-step-350: #a9a8ae;
+  --text-color-step-300: #b6b4ba;
+  --text-color-step-250: #c2c1c5;
+  --text-color-step-200: #cecdd1;
+  --text-color-step-150: #dadadc;
+  --text-color-step-100: #e7e6e8;
+  --text-color-step-50: #f3f3f3;
+
+  --background-color-step-950: #eaeaeb;
+  --background-color-step-900: #dedee0;
+  --background-color-step-850: #d3d2d5;
+  --background-color-step-800: #c7c6ca;
+  --background-color-step-750: #bbbabf;
+  --background-color-step-700: #afaeb3;
+  --background-color-step-650: #a3a2a8;
+  --background-color-step-600: #98969d;
+  --background-color-step-550: #8c8a92;
+  --background-color-step-500: #807e87;
+  --background-color-step-450: #74727c;
+  --background-color-step-400: #686671;
+  --background-color-step-350: #5d5a66;
+  --background-color-step-300: #514e5b;
+  --background-color-step-250: #454250;
+  --background-color-step-200: #393644;
+  --background-color-step-150: #2d2a39;
+  --background-color-step-100: #221e2e;
+  --background-color-step-50: #161223;
+
+  --secondary-background-color-step-950: #efeff0;
+  --secondary-background-color-step-900: #e3e3e4;
+  --secondary-background-color-step-850: #d7d6d9;
+  --secondary-background-color-step-800: #cbcace;
+  --secondary-background-color-step-750: #bfbec2;
+  --secondary-background-color-step-700: #b3b2b7;
+  --secondary-background-color-step-650: #a7a5ac;
+  --secondary-background-color-step-600: #9b99a0;
+  --secondary-background-color-step-550: #8f8d95;
+  --secondary-background-color-step-500: #83818a;
+  --secondary-background-color-step-450: #76747e;
+  --secondary-background-color-step-400: #6a6873;
+  --secondary-background-color-step-350: #5e5c67;
+  --secondary-background-color-step-300: #52505c;
+  --secondary-background-color-step-250: #464351;
+  --secondary-background-color-step-200: #3a3745;
+  --secondary-background-color-step-150: #2e2b3a;
+  --secondary-background-color-step-100: #221e2f;
+  --secondary-background-color-step-50: #161223;
+}

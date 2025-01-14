@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": false,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": "src",
+    "paths": {
+      "@adapters/*": ["adapters/*"],
+      "@constants/*": ["constants/*"],
+      "@core/*": ["core/*"],
+      "@utils/*": ["utils/*"],
+      "@modules/*": ["modules/*"],
+      //shared
+      "@interfaces/*": ["shared/interfaces/*"],
+      "@contexts/*": ["shared/contexts/*"],
+      "@providers/*": ["shared/providers/*"],
+      "@assets/*": ["shared/assets/*"],
+      "@styles/*": ["shared/styles/*"],
+      "@dataTest/*": ["shared/data-test/*"],
+      //shared/components
+      "@atoms/*": ["shared/components/atoms/*"],
+      "@molecules/*": ["shared/components/molecules/*"],
+      "@organisms/*": ["shared/components/organisms/*"],
+      "@templates/*": ["shared/components/templates/*"],
+    }
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

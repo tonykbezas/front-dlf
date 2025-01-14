@@ -1,0 +1,15 @@
+.p-sidebar {
+    background: var(--light-color);
+  
+    .p-sidebar-content  div{
+      max-width: none;
+    }
+  }
+
+
+  .p-sidebar-mask {
+    background: rgba(0, 0, 0, 0.5);
+    animation: 0.5s ease-in-out;
+  }
+  
+ 
