@@ -3,8 +3,10 @@ import { RouteProps } from "react-router";
 import EmissionPointCreatePage from "./create/page";
 import EmissionPointEditPage from "./edit/page";
 import EmissionPointsSearchPage from "./search/page";
+import { appInformation } from "@constants/app.constants";
 
-const parentPath = "/emission-point";
+const parentPath = `${appInformation.rootPath}/emission-point`;
+
 const EmissionPointsModuleRoutes: RouteProps[] = [
   {
     path: `${parentPath}/create`,

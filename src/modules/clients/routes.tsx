@@ -2,8 +2,10 @@ import { RouteProps } from "react-router";
 import ClientCreatePage from "./create/page";
 import ClientsSearchPage from "./search/page";
 import ClientEditPage from "./edit/page";
+import { appInformation } from "@constants/app.constants";
 
-const parentPath = "/clients";
+const parentPath = `${appInformation.rootPath}/clients`;
+
 const ClientsModuleRoutes: RouteProps[] = [
   {
     path: `${parentPath}/create`,

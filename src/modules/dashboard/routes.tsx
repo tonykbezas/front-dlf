@@ -1,8 +1,10 @@
 import { RouteProps } from "react-router";
 import StadisticsPage from "./stadistics/page";
 import Reportspage from "./reports/page";
+import { appInformation } from "@constants/app.constants";
 
-const parentPath = "/dashboard";
+const parentPath = `${appInformation.rootPath}`;
+
 const DashboardModuleRoutes: RouteProps[] = [
   {
     path: `${parentPath}/reports`,
@@ -10,10 +12,6 @@ const DashboardModuleRoutes: RouteProps[] = [
   },
   {
     path: `${parentPath}/stadistics`,
-    component: StadisticsPage,
-  },
-  {
-    path: `${parentPath}`,
     component: StadisticsPage,
   },
 ];

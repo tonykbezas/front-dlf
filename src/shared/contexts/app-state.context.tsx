@@ -58,6 +58,8 @@ export interface IAppStateContextProps {
   setUserData: React.Dispatch<
     React.SetStateAction<typeof userDataTest | undefined>
   >;
+  isAuthenticated: boolean;
+  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export interface IMenuItemProps {
@@ -75,9 +77,10 @@ const AppStateContext = createContext<IAppStateContextProps | undefined>(
 export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const { pathname } = useLocation();
+  // const { pathname } = useLocation();
   // const searchParams = useSearchParams();
   const isMobile = useMediaQueryStyle("(max-width: 800px)");
+  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(localStorage.getItem('isAuthenticated')));
 
   const [statusBarProps, setStatusBarProps] = useState<IStatusbarProps>();
   const [showLoadingScreen, setShowLoadingScreen] = useState<boolean>(false);
@@ -152,6 +155,8 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
         currentItemSelected,
         setUserData,
         userData,
+        isAuthenticated,
+        setIsAuthenticated,
       }}
     >
       {children}

@@ -3,8 +3,10 @@ import { RouteProps } from "react-router";
 import TransmitterCreatePage from "./create/page";
 import TransmitterEditPage from "./edit/page";
 import TransmittersSearchPage from "./search/page";
+import { appInformation } from "@constants/app.constants";
 
-const parentPath = "/transmitter";
+const parentPath = `${appInformation.rootPath}/transmitter`;
+
 const TransmittersModuleRoutes: RouteProps[] = [
   {
     path: `${parentPath}/create`,

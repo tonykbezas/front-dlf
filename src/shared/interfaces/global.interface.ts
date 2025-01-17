@@ -152,3 +152,7 @@ export interface IQueryHookProps<IPayloadProps = unknown> {
   payload?: IPayloadProps;
   serviceOptions?: IAxiosOptionsProps;
 }
+
+export interface IGetModuleRoutesProps {
+  isAuthenticated: boolean | undefined;
+}

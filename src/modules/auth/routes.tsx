@@ -1,21 +1,22 @@
-import { RouteProps } from "react-router";
+import { Redirect, RouteProps } from "react-router";
 import SigninPage from "./signin/page";
-import ProfilePage from "./profile/view/page";
+import { IGetModuleRoutesProps } from "@interfaces/global.interface";
 
-const parentPath = "/catalogs";
-const AuthModuleRoutes: RouteProps[] = [
-  {
-    path: `${parentPath}/signin`,
-    component: SigninPage,
-  },
-  {
-    path: `${parentPath}/signup`,
-    component: () => <>Registro</>,
-  },
-  {
-    path: `/profile/:id`,
-    component: ProfilePage,
-  },
-];
+const parentPath = "/auth";
+const GetAuthModuleRoutes = ({
+  isAuthenticated,
+}: IGetModuleRoutesProps): RouteProps[] => {
+  return [
+    {
+      path: `${parentPath}/signin`,
+      render: () => (isAuthenticated ? <Redirect to="/" /> : <SigninPage />),
+    },
+    {
+      path: `${parentPath}/signup`,
+      render: () =>
+        isAuthenticated ? <Redirect to="/" /> : <h1>- Registro -</h1>,
+    },
+  ];
+};
 
-export default AuthModuleRoutes;
+export default GetAuthModuleRoutes;

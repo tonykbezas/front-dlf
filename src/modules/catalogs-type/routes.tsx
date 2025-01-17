@@ -2,8 +2,10 @@ import { RouteProps } from "react-router";
 import CatalogTypeCreatePage from "./create/page";
 import CatalogTypeEditPage from "./edit/page";
 import CatalogTypesSearchPage from "./search/page";
+import { appInformation } from "@constants/app.constants";
 
-const parentPath = "/catalogs-type";
+const parentPath = `${appInformation.rootPath}/catalogs-type`;
+
 const CatalogsTypeModuleRoutes: RouteProps[] = [
   {
     path: `${parentPath}/create`,

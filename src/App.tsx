@@ -1,13 +1,5 @@
-import {
-  IonApp,
-  IonRouterOutlet,
-  IonSplitPane,
-  setupIonicReact,
-} from "@ionic/react";
+import { IonApp, setupIonicReact } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
-import { Redirect, Route } from "react-router-dom";
-import Menu from "./components/Menu";
-import Page from "./pages/Page";
 
 // /* Core CSS required for Ionic components to work properly */
 // import '@ionic/react/css/core.css';
@@ -40,56 +32,20 @@ import Page from "./pages/Page";
 import "./theme/variables.css";
 import "./shared/styles/globals.styles.css";
 import AppLayoutComponent from "@templates/app/app-layout.component";
-import AuthModuleRoutes from "@modules/auth/routes";
-import CatalogsModuleRoutes from "@modules/catalogs/routes";
-import CatalogsTypeModuleRoutes from "@modules/catalogs-type/routes";
-import ClientsModuleRoutes from "@modules/clients/routes";
-import DashboardModuleRoutes from "@modules/dashboard/routes";
-import ElectronicDocumentsModuleRoutes from "@modules/electronic-documents/routes";
-import EmissionPointsModuleRoutes from "@modules/emission-point/routes";
-import EstablishmentsModuleRoutes from "@modules/establishments/routes";
-import ProductsModuleRoutes from "@modules/products/routes";
-import TaxesModuleRoutes from "@modules/taxes/routes";
-import TransmittersModuleRoutes from "@modules/transmitter/routes";
-import { useMemo } from "react";
+
+import ClientProvider from "@providers/client-provider";
 
 setupIonicReact();
 
 const App: React.FC = () => {
-  const AllRoutes = useMemo(
-    () => [
-      ...AuthModuleRoutes,
-      ...CatalogsModuleRoutes,
-      ...CatalogsTypeModuleRoutes,
-      ...ClientsModuleRoutes,
-      ...DashboardModuleRoutes,
-      ...ElectronicDocumentsModuleRoutes,
-      ...EmissionPointsModuleRoutes,
-      ...EstablishmentsModuleRoutes,
-      ...ProductsModuleRoutes,
-      ...TaxesModuleRoutes,
-      ...TransmittersModuleRoutes,
-    ],
-    []
-  );
-
   return (
-    <IonApp>
-      <IonReactRouter>
-        <AppLayoutComponent routeList={AllRoutes} />
-        {/* <IonSplitPane contentId="main">
-          <Menu />
-          <IonRouterOutlet id="main">
-            <Route path="/" exact={true}>
-              <Redirect to="/folder/Inbox" />
-            </Route>
-            <Route path="/folder/:name" exact={true}>
-              <Page />
-            </Route>
-          </IonRouterOutlet>
-        </IonSplitPane> */}
-      </IonReactRouter>
-    </IonApp>
+    <ClientProvider>
+      <IonApp>
+        <IonReactRouter>
+          <AppLayoutComponent />
+        </IonReactRouter>
+      </IonApp>
+    </ClientProvider>
   );
 };
 

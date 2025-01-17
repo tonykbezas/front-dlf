@@ -1,8 +1,10 @@
 import { RouteProps } from "react-router";
 import ElectronicDocumentCreatePage from "./create/page";
 import ElectronicDocumentsSearchPage from "./search/page";
+import { appInformation } from "@constants/app.constants";
 
-const parentPath = "/electronic-documents";
+const parentPath = `${appInformation.rootPath}/electronic-documents`;
+
 const ElectronicDocumentsModuleRoutes: RouteProps[] = [
   {
     path: `${parentPath}/create`,
