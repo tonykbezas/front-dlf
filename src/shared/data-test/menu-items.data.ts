@@ -3,7 +3,6 @@ export const menuData = [
     id: "home",
     label: "Dashboard",
     icon: "home",
-    route: "/dashboard/dashboard",
     items: [
       {
         id: "statistics",

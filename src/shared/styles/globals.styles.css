@@ -258,7 +258,7 @@ textarea {
 
 .lateral-menu-bar {
   box-shadow: 0 0 32px 0 rgb(0, 0, 0, 0.3);
-  /* background: var(--secondary-background-color); */
+  background: var(--secondary-background-color);
   border-radius: 0 1rem 1rem 0;
 }
 
