@@ -7,8 +7,8 @@ import {
   IPagination,
 } from '@interfaces/global.interface';
 import {
-  IClientFilterDataProps,
-  IClientPayload,
+  IClientsFilterDataProps,
+  IClientPayloadProps,
   IClientRepositoryProps,
   IClientValueProps,
 } from './client-value.interface.domain';
@@ -86,12 +86,12 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
     }
   }
   static async findWithPaginationByFilterData(
-    { filterData, paginationData }: IFilterPaginationDataProps<IClientFilterDataProps>,
+    { filterData, paginationData }: IFilterPaginationDataProps<IClientsFilterDataProps>,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IPaginatedDataProps<IClientValueProps[]>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload<
-        IClientFilterDataProps,
+        IClientsFilterDataProps,
         IPagination
       >({
         queryProps: {
@@ -106,7 +106,7 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
           options: serviceAxiosOptions,
         },
       });
-      console.log({response});
+      console.log({ response });
       return response?.data;
     } catch (error) {
       throw error;
@@ -114,9 +114,9 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
   }
 
   static async save(
-    client: IClientPayload,
+    client: IClientPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse> {
+  ): Promise<IClientValueProps> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },
@@ -132,14 +132,16 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
   }
 
   static async patch(
-    client: IClientPayload,
+    client: IClientPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse> {
+  ): Promise<IClientValueProps> {
     try {
+      const payloadData = { ...client };
+      delete payloadData.id;
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}/${client.id}` },
         serviceProps: {
-          payload: client,
+          payload: payloadData,
           options: serviceAxiosOptions,
         },
       });

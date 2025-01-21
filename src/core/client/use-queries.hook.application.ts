@@ -7,8 +7,8 @@ import {
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AxiosClientRepository } from './client-repository.service.infrastructure';
 import {
-  IClientFilterDataProps,
-  IClientPayload,
+  IClientsFilterDataProps,
+  IClientPayloadProps,
   IClientValueProps,
 } from './client-value.interface.domain';
 
@@ -20,13 +20,13 @@ export const useQueryGetAllClients = (queryHookData: IQueryHookProps) => {
   });
 };
 
-export const useMutationFindClientWithPaginationByFilterData = ({
+export const useMutationFindClientsWithPaginationByFilterData = ({
   onSuccess,
   onError,
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (
-      queryHookData: IQueryHookProps<IFilterPaginationDataProps<IClientFilterDataProps>>,
+      queryHookData: IQueryHookProps<IFilterPaginationDataProps<IClientsFilterDataProps>>,
     ) =>
       AxiosClientRepository.findWithPaginationByFilterData(
         queryHookData.payload || {},
@@ -42,7 +42,7 @@ export const useMutationFindClientWithPaginationByFilterData = ({
 
 export const useMutationSaveClientValue = ({ onSuccess, onError }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<IClientValueProps>) => {
+    mutationFn: (queryHookData: IQueryHookProps<IClientPayloadProps>) => {
       console.log({ payloadData: queryHookData?.payload });
       return AxiosClientRepository.save(queryHookData.payload!, queryHookData?.serviceOptions);
     },
@@ -64,9 +64,9 @@ export const useQueryFindClientById = (queryHookData: IQueryHookProps<{ id: stri
   });
 };
 
-export const useMutationPatchClient = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationPatchClient = ({ onSuccess, onError }: IUseQueryProps<IClientPayloadProps, IClientValueProps>) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<IClientPayload>) =>
+    mutationFn: (queryHookData: IQueryHookProps<IClientPayloadProps>) =>
       AxiosClientRepository.patch(queryHookData?.payload!, queryHookData?.serviceOptions),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);

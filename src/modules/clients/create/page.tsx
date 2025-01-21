@@ -1,10 +1,6 @@
+import { ClientCreateContainer } from "./containers/client-create.container";
 
-import { ClientCreateContainer } from "./containers/create-client.container";
-
-const ClientCreatePage = () => {
-  return (
-    <ClientCreateContainer />
-  )
-}
-
-export default ClientCreatePage;
+const CreateEmissionPointPage = () => {
+  return <ClientCreateContainer />;
+};
+export default CreateEmissionPointPage;

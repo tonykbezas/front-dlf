@@ -1,9 +1,7 @@
-import ClientSearchContainer from "./containers/client-search.container";
+import { ClientsSearchContainer } from "./containers/clients-search.container";
 
-const ClientsSearchPage = () => {
-  return (
-    <ClientSearchContainer/>
-  )
-}
+const ClientsSearch = () => {
+  return <ClientsSearchContainer />;
+};
 
-export default ClientsSearchPage
+export default ClientsSearch;

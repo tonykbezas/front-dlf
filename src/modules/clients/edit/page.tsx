@@ -1,10 +1,7 @@
-
-import { ClientEditContainer } from "./containers/edit-client.container";
+import { ClientEditContainer } from './containers/client-edit.container';
 
 const ClientEditPage = () => {
-  return (
-    <ClientEditContainer />
-  )
-}
+  return <ClientEditContainer />;
+};
 
 export default ClientEditPage;
