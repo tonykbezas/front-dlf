@@ -5,7 +5,8 @@ import { Button } from "primereact/button";
 import { useEffect } from "react";
 import { useAppState } from "@contexts/app-state.context";
 import { useParams } from "react-router";
-import { ProfileSharedContainer } from "@modules/profile/shared/profile-shared.container";
+import { ProfileSharedContainer } from "@modules/users/shared/profile-shared.container";
+// import { ProfileSharedContainer } from "@modules/profile/shared/profile-shared.container";
 
 export const ProfileEditContainer = () => {
   const params = useParams<{ id: string }>();
