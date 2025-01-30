@@ -1,4 +1,3 @@
-
 import { IProductProps } from '@core/product/product.interface.domain';
 import { useMutationPatchProduct, useQueryFindProductById } from '@core/product/use-queries.hook.application';
 import { IHttpResponse } from '@interfaces/global.interface';

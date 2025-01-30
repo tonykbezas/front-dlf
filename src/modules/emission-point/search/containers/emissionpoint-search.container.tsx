@@ -10,12 +10,12 @@ export const EmissionPointSearchContainer = () => {
   const [visible, setVisible] = useState<boolean>(false);
   const router = useIonRouter();
   const {
-    onSubmitFilterEmissionPoints,
-    isPendingEmissionPointsPaginated,
-    onCleanFilterEmissionPoints,
-    allEmissionPoints,
+    allEstablishments,
     useFormFilterEmissionPoints,
     emissionPointsPaginated,
+    isPendingEmissionPointsPaginated,
+    onSubmitFilterEmissionPoints,
+    onCleanFilterEmissionPoints,
     mutateDeleteEmissionPoint,
     mutateActiveEmissionPoint,
   } = useEmissionPoints();
@@ -31,7 +31,7 @@ export const EmissionPointSearchContainer = () => {
                 label: 'Nuevo',
                 icon: 'pi pi-plus',
                 onClick: () => {
-                  router.push('/emission-point/create');
+                  router.push('/admin/emission-point/create');
                 },
               }}
             />
@@ -50,7 +50,7 @@ export const EmissionPointSearchContainer = () => {
         visible={visible}
         onSubmitFilterEmissionPoints={onSubmitFilterEmissionPoints}
         onCleanFilterEmissionPoints={onCleanFilterEmissionPoints}
-        allEmissionPoints={allEmissionPoints}
+        allEstablishments={allEstablishments}
         useFormFilterEmissionPoints={useFormFilterEmissionPoints}
       />
       <TableEmissionPointsComponent

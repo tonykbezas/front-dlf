@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { TableTaxesComponent } from '../components/table-taxes.component';
 import { FilterTaxesComponent } from '../components/filter-taxes.component';

@@ -1,4 +1,4 @@
-import { IEmissionPointProps } from '@core/emission-point/emissionpoint.interface.domain';
+import { IEmissionPointProps } from '@core/emission-point/emission-point.interface.domain';
 import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
 import { ITransmitterUserProps } from '@core/transmitter-user/transmitter-user.interface.domain';
 import SelectOptionInputComponent from '@molecules/data-inputs/select-option-input.component';

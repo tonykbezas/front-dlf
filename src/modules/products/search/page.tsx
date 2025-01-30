@@ -1,4 +1,3 @@
-
 import { ProductSearchContainer } from "./containers/product-search.container";
 
 const ProductsSearchPage = () => {

@@ -5,17 +5,7 @@ import {
 } from '@interfaces/global.interface';
 import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
 import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
-import { ICatalogValueProps } from '@core/catalog-value/catalogue-value.interface.domain';
-
-export interface ISecuentialEmissionPointProps {
-  secuentialEmissionPointId: number;
-  emissionPointId: number;
-  documentTypeId: number;
-  secuential: string;
-  status?: string;
-  documentType?: ICatalogValueProps;
-  emissionPoint?: IEmissionPointProps;
-}
+import { ISecuentialEmissionPointProps } from '@core/secuential-emission-point/secuential-emission-point.interface.domain';
 
 export interface IEmissionPointProps {
   emissionPointId: string;
@@ -34,7 +24,7 @@ export interface IEmissionPointFilterDataProps {
 }
 
 export interface IEmissionPointPayload {
-  establishmentId: string;
+  establishmentId: number;
   code: string;
   emissionPointId?: string;
 }
@@ -58,11 +48,11 @@ export type IEmissionPointRepositoryProps = {
   save(
     emissionpoint: IEmissionPointPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse<IEmissionPointProps>>;
+  ): Promise<IEmissionPointProps>;
   patch(
     emissionpoint: IEmissionPointPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse>;
+  ): Promise<IEmissionPointProps>;
   delete(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse>;
   active(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse>;
 };

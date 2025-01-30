@@ -2,55 +2,73 @@ import CustomButtonComponent from '@atoms/buttons/custom-button.component';
 import { useAppState } from '@contexts/app-state.context';
 import { IColumnComponentProps } from '@interfaces/global.interface';
 import DialogComponent from '@molecules/dialog/dialog.component';
-import ModalComponent from '@molecules/modals/modal.component';
-import PopupComponent from '@molecules/popups/popup.component';
 import { TableComponent } from '@molecules/tables/table.component';
 import TitleActionComponent from '@molecules/textset/title-action.component';
-import { DialogButton } from 'konsta/react';
 import { Button } from 'primereact/button';
-import { useState } from 'react';
-
-// import { Dialog } from 'konsta/react';
+import { SecuencialFormFormComponent } from './secuencial-form.component';
+import { UseFormReturn } from 'react-hook-form';
+import { ICatalogValueProps } from '@core/catalog-value/catalogue-value.interface.domain';
+import { ISecuencialFormProps } from '../interface/secuencial-form.interface';
+import { ISecuentialEmissionPointProps } from '@core/secuential-emission-point/secuential-emission-point.interface.domain';
+import ProgressSpinnerComponent from '@atoms/progress-spinner/progress-spinner.component';
+import { Dispatch, SetStateAction } from 'react';
 
 export const SecuencialTableComponent = ({
+  isSavingSecuencialData,
   allEmissionPointsSecuencials,
   isPendingAllEmissionPointsSecuencials,
-}: any) => {
+  useFormSecuencial,
+  allElectronicDocumentTypes,
+  onSubmitSaveEmissionPoints,
+  openSecuencialForm,
+  setOpenSecuencialForm,
+}: {
+  isSavingSecuencialData: boolean;
+  allEmissionPointsSecuencials: ISecuentialEmissionPointProps[] | undefined;
+  isPendingAllEmissionPointsSecuencials: boolean;
+  useFormSecuencial: UseFormReturn<ISecuencialFormProps>;
+  allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
+  openSecuencialForm: boolean;
+  setOpenSecuencialForm: Dispatch<SetStateAction<boolean>>;
+  onSubmitSaveEmissionPoints: (e?: React.BaseSyntheticEvent) => Promise<void>;
+}) => {
   const { platform } = useAppState();
 
-  const [popupOpened, setPopupOpened] = useState(false);
-  const [sheetOpened, setSheetOpened] = useState(false);
-  const [basicOpened, setBasicOpened] = useState(false);
+  // const [popupOpened, setPopupOpened] = useState(false);
+  // const [sheetOpened, setSheetOpened] = useState(false);
+  // const [openSecuencialForm, setOpenSecuencialForm] = useState(false);
 
   const columns: IColumnComponentProps[] = [
     {
-      header: 'Código secuencial',
-      body: (rowData: any) => {
-        return <p>{rowData?.code}</p>;
-      },
-    },
-    {
       header: 'Tipo de comprobante',
-      body: (rowData: any) => {
-        return <p>{rowData?.code}</p>;
+      body: (rowData: ISecuentialEmissionPointProps) => {
+        return <p>{rowData?.electronicDocumentType?.name || ''}</p>;
       },
     },
     {
       header: 'Secuencial',
       headerClassName: 'flex justify-center',
-
       bodyClassName: 'flex justify-center',
+      body: (rowData: ISecuentialEmissionPointProps) => {
+        return <p>{rowData?.secuential || ''}</p>;
+      },
     },
     {
       header: 'Acciones',
       align: 'center',
-      body: (rowData: any) => {
+      body: (rowData: ISecuentialEmissionPointProps) => {
         return (
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              //   onClick={() => router.push('/emission-point/edit/' + rowData?.emissionPointId)}
-              onClick={() => {}}
+              onClick={() => {
+                useFormSecuencial.reset({
+                  electronicDocumentTypeCode: rowData.electronicDocumentType.code,
+                  secuential: rowData.secuential,
+                  secuentialEmissionPointId: rowData.secuentialEmissionPointId,
+                });
+                setOpenSecuencialForm(true);
+              }}
               className="border py-2 border-{var(--primary-color)}"
             />
           </div>
@@ -64,57 +82,77 @@ export const SecuencialTableComponent = ({
       {/* <PopupComponent popupOpened={popupOpened} setPopupOpened={setPopupOpened} /> */}
       {/* <ModalComponent sheetOpened={sheetOpened} setSheetOpened={setSheetOpened} /> */}
       <DialogComponent
-        opened={basicOpened}
-        onBackdropClick={setBasicOpened}
-        title="Dialog Title"
-        content="Dialog is a type of modal window that appears in front of app content to provide critical information, or prompt for a decision to be made."
-        buttons={
-          <>
-            <DialogButton onClick={() => setBasicOpened(false)}>Action 2</DialogButton>
-            <DialogButton onClick={() => setBasicOpened(false)}>Action 1</DialogButton>
-          </>
+        className={`${platform === 'web' ? 'min-w-max flex flex-col' : 'w-full'} text-base rounded-lg`}
+        opened={openSecuencialForm}
+        onBackdropClick={setOpenSecuencialForm}
+        title="Información del secuencial"
+        titleFontSizeMaterial="text-lg font-bold"
+        titleFontSizeIos="text-lg font-bold"
+        content={
+          <SecuencialFormFormComponent
+            allElectronicDocumentTypes={allElectronicDocumentTypes}
+            useFormSecuencial={useFormSecuencial}
+            isSavingSecuencialData={isSavingSecuencialData}
+            setOpenSecuencialForm={setOpenSecuencialForm}
+            onSubmitSaveEmissionPoints={onSubmitSaveEmissionPoints}
+          />
         }
       />
-      <div className="flex flex-col gap-4 pt-4">
-        <TitleActionComponent
-          titleDescriptionContainerProps={{
-            className: 'statusbar-contianer flex justify-between flex-wrap gap-2 py-1',
+
+      {isPendingAllEmissionPointsSecuencials ? (
+        <ProgressSpinnerComponent
+          progressSpinnerContainerProps={{
+            className: 'w-full h-full flex justify-center items-center flex-col gap-2',
           }}
-          titleTextComponentProps={{
-            textType: 'h2',
-            text: 'Tabla de secuenciales',
-            textProps: {
-              className: 'truncate font-bold min-w-max text-lg',
-            },
-          }}
-          titleActionsContainerProps={{
-            className: ` ${platform === 'web' ? 'flex justify-end flex-wrap' : 'w-full overflow-x-auto'} gap-2`,
-          }}
-          actionButtons={
-            <div
-              className={`gap-2 ${platform === 'web' ? 'flex justify-end flex-wrap' : 'min-w-max grid grid-flow-col auto-cols-max place-content-center'}`}
-            >
-              <CustomButtonComponent
-                buttonProps={{
-                  label: 'Crear secuencial',
-                  icon: 'pi pi-save',
-                  disabled: isPendingAllEmissionPointsSecuencials,
-                  onClick: () => {
-                    setBasicOpened(true);
-                  },
-                }}
-              />
-            </div>
-          }
+          showMessage={true}
         />
-        <TableComponent
-          columns={columns}
-          dataTableProps={{
-            value: allEmissionPointsSecuencials || [],
-            loading: isPendingAllEmissionPointsSecuencials,
-          }}
-        />
-      </div>
+      ) : (
+        <div className="flex flex-col gap-4 pt-4">
+          <TitleActionComponent
+            titleDescriptionContainerProps={{
+              className: 'statusbar-contianer flex justify-between flex-wrap gap-2 py-1',
+            }}
+            titleTextComponentProps={{
+              textType: 'h2',
+              text: 'Tabla de secuenciales',
+              textProps: {
+                className: 'truncate font-bold min-w-max text-lg',
+              },
+            }}
+            titleActionsContainerProps={{
+              className: ` ${platform === 'web' ? 'flex justify-end flex-wrap' : 'w-full overflow-x-auto'} gap-2`,
+            }}
+            actionButtons={
+              <div
+                className={`gap-2 ${platform === 'web' ? 'flex justify-end flex-wrap' : 'min-w-max grid grid-flow-col auto-cols-max place-content-center'}`}
+              >
+                <CustomButtonComponent
+                  buttonProps={{
+                    label: 'Crear secuencial',
+                    icon: 'pi pi-save',
+                    disabled: isPendingAllEmissionPointsSecuencials,
+                    onClick: () => {
+                      useFormSecuencial.reset({
+                        electronicDocumentTypeCode: '',
+                        secuential: '',
+                        secuentialEmissionPointId: undefined,
+                      });
+                      setOpenSecuencialForm(true);
+                    },
+                  }}
+                />
+              </div>
+            }
+          />
+          <TableComponent
+            columns={columns}
+            dataTableProps={{
+              value: allEmissionPointsSecuencials || [],
+              loading: isPendingAllEmissionPointsSecuencials,
+            }}
+          />
+        </div>
+      )}
     </>
   );
 };

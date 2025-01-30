@@ -1,39 +1,34 @@
 import SelectOptionInputComponent from '@molecules/data-inputs/select-option-input.component';
 import { MainFilterComponent } from '@organisms/filters/main-filter.component';
+import { useQueryGetCatalogueByCode } from '@core/catalog-value/use-queries.hook.application';
+import { CatalogTypeCodes } from '@constants/catalogs-type/catalogs-type.constant';
 import TextInputComponent from '@molecules/data-inputs/text-input.component';
-import {
-  IEmissionPointFilterDataProps,
-  IEmissionPointProps,
-} from '@core/emission-point/emissionpoint.interface.domain';
+import { IEmissionPointFilterDataProps } from '@core/emission-point/emission-point.interface.domain';
 import { UseFormReturn } from 'react-hook-form';
 import { useEffect } from 'react';
-import { useQueryGetAllEstablishmentsByTransmitterId } from '@core/establishment/use-queries.hook.application';
+import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
 
 export interface IEmissionPointFilterProps {
+  allEstablishments: IEstablishmentProps[] | undefined;
+  useFormFilterEmissionPoints: UseFormReturn<IEmissionPointFilterDataProps>;
   visible: boolean;
   onHide: () => void;
   onSubmitFilterEmissionPoints: (page?: number) => Promise<void>;
   onCleanFilterEmissionPoints: () => Promise<void>;
-  allEmissionPoints: IEmissionPointProps[] | undefined;
-  useFormFilterEmissionPoints: UseFormReturn<IEmissionPointFilterDataProps>;
 }
 
 export const FilterEmissionPointsComponent = ({
+  allEstablishments,
+  useFormFilterEmissionPoints,
   visible,
   onHide,
   onSubmitFilterEmissionPoints,
   onCleanFilterEmissionPoints,
-  allEmissionPoints,
-  useFormFilterEmissionPoints,
 }: IEmissionPointFilterProps) => {
   /* const { data: allCatalogs } = useQueryGetCatalogueByCode({
     payload: { catalogTypeCode: CatalogTypeCodes.EMISSION_POINT_TYPE_CODE },
     serviceOptions: { showAlertMessage: false },
   }); */
-  const { data: allEstablishments } = useQueryGetAllEstablishmentsByTransmitterId({
-    payload: {transmitterId: '6'},
-    serviceOptions: { showAlertMessage: false },
-  });
   const { setValue, watch } = useFormFilterEmissionPoints;
   useEffect(() => {
     setValue('status', '1');

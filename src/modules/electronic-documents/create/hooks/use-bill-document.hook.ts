@@ -7,10 +7,6 @@ import { useAppState } from '@contexts/app-state.context';
 import { useMutationFindAllEstablishmentsByTransmitterId } from '@core/establishment/use-queries.hook.application';
 import { useMutationFindEmissionPointByEstablishmentId } from '@core/emission-point/use-queries.hook.application';
 import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
-import {
-  IEmissionPointProps,
-  ISecuentialEmissionPointProps,
-} from '@core/emission-point/emissionpoint.interface.domain';
 import { ICatalogValueProps } from '@core/catalog-value/catalogue-value.interface.domain';
 import { useMutationFindAllTransmitterByUserId } from '@core/transmitter-user/use-queries.hook.application';
 import { ITransmitterUserProps } from '@core/transmitter-user/transmitter-user.interface.domain';
@@ -32,6 +28,8 @@ import {
   TaxDocumentWithClientFormSchema,
 } from '../schemas/tax-document-form.schema';
 import { useMutationSaveElectronicDocuments } from '@core/electronic-documents/use-queries.hook.application';
+import { IEmissionPointProps } from '@core/emission-point/emission-point.interface.domain';
+import { ISecuentialEmissionPointProps } from '@core/secuential-emission-point/secuential-emission-point.interface.domain';
 // import { IClientTaxDocumentFormDataProps } from './use-client-tax-document.hook';
 
 export interface IUseCreateTaxDocumentProps {

@@ -5,7 +5,12 @@ import {
   IPaginatedDataProps,
   IPagination,
 } from '@interfaces/global.interface';
-import { IEmissionPointRepositoryProps, IEmissionPointFilterDataProps, IEmissionPointProps, IEmissionPointPayload } from './emissionpoint.interface.domain';
+import {
+  IEmissionPointRepositoryProps,
+  IEmissionPointFilterDataProps,
+  IEmissionPointProps,
+  IEmissionPointPayload,
+} from './emission-point.interface.domain';
 import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
 
 export const AxiosEmissionPointRepository: IEmissionPointRepositoryProps = class {
@@ -31,7 +36,7 @@ export const AxiosEmissionPointRepository: IEmissionPointRepositoryProps = class
   ): Promise<IEmissionPointProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
-        queryProps: { endpoint: `${this._API}/${emissionPointId}` },//cambiar por la url de
+        queryProps: { endpoint: `${this._API}/${emissionPointId}` }, //cambiar por la url de
         serviceProps: {
           options: serviceAxiosOptions,
         },
@@ -111,7 +116,7 @@ export const AxiosEmissionPointRepository: IEmissionPointRepositoryProps = class
   static async save(
     emissionpoint: IEmissionPointPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse<IEmissionPointProps>> {
+  ): Promise<IEmissionPointProps> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },
@@ -129,10 +134,10 @@ export const AxiosEmissionPointRepository: IEmissionPointRepositoryProps = class
   static async patch(
     emissionpoint: IEmissionPointPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse> {
+  ): Promise<IEmissionPointProps> {
     try {
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/${emissionpoint.code}` },
+        queryProps: { endpoint: `${this._API}/${emissionpoint.emissionPointId}` },
         serviceProps: {
           payload: emissionpoint,
           options: serviceAxiosOptions,

@@ -1,34 +1,47 @@
-import { IEmissionPointPayload } from '@core/emission-point/emissionpoint.interface.domain';
+import { useAppState } from '@contexts/app-state.context';
 import { useMutationSaveEmissionPoint } from '@core/emission-point/use-queries.hook.application';
-import { useIonRouter } from '@ionic/react';
+import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
+import { useMutationFindAllEstablishmentsByTransmitterId } from '@core/establishment/use-queries.hook.application';
+import { useEffect } from 'react';
 import { useForm, UseFormReturn } from 'react-hook-form';
+import { IEmissionPointFormProps } from '../../shared/interfaces/emission-point-form.interface';
+import { useIonRouter } from '@ionic/react';
 
 export interface IEmissionPointSaveProps {
-  onSubmitCreateEmissionPoints: () => void;
-  useFormEmissionPoint: UseFormReturn<IEmissionPointPayload>;
+  allEstablishmentByTransmitterId: IEstablishmentProps[] | undefined;
+  isPendingAllEstablishmentData: boolean;
+  useFormEmissionPoint: UseFormReturn<IEmissionPointFormProps>;
   isPendingSaveEmissionPoint: boolean;
+  onSubmitCreateEmissionPoints: () => void;
 }
 
 export const useCreateEmissionPoint = (): IEmissionPointSaveProps => {
   const router = useIonRouter();
-  const useFormEmissionPoint = useForm<IEmissionPointPayload>();
+  const { userData } = useAppState();
+  const useFormEmissionPoint = useForm<IEmissionPointFormProps>();
+
+  const {
+    data: allEstablishmentByTransmitterId,
+    isPending: isPendingAllEstablishmentData,
+    mutate: findAllEstablishmentsByTransmitterId,
+  } = useMutationFindAllEstablishmentsByTransmitterId({});
 
   const { mutateAsync: mutateSaveEmissionPoint, isPending: isPendingSaveEmissionPoint } =
     useMutationSaveEmissionPoint({});
 
   const handleSubmitCreateEmissionPoints = async () => {
-    const formData: IEmissionPointPayload = useFormEmissionPoint?.getValues();
+    const formData: IEmissionPointFormProps = useFormEmissionPoint?.getValues();
     const emissionPointData = await mutateSaveEmissionPoint({
       payload: {
         code: formData?.code,
-        establishmentId: formData?.establishmentId,
+        establishmentId: Number(formData?.establishmentId),
       },
       serviceOptions: {
         showAlertMessage: true,
       },
     });
-    if (emissionPointData?.data?.emissionPointId) {
-      router.push(`/admin/emission-point/edit/${emissionPointData?.data?.emissionPointId}`);
+    if (emissionPointData?.emissionPointId) {
+      router.push(`/admin/emission-point/edit/${emissionPointData?.emissionPointId}`);
     }
   };
 
@@ -36,9 +49,21 @@ export const useCreateEmissionPoint = (): IEmissionPointSaveProps => {
     handleSubmitCreateEmissionPoints,
   );
 
+  useEffect(() => {
+    if (userData?.userId) {
+      findAllEstablishmentsByTransmitterId({
+        payload: {
+          transmitterId: userData.defaultTrasnmiterId,
+        },
+      });
+    }
+  }, [userData]);
+
   return {
-    onSubmitCreateEmissionPoints,
+    allEstablishmentByTransmitterId,
+    isPendingAllEstablishmentData,
     useFormEmissionPoint,
     isPendingSaveEmissionPoint,
+    onSubmitCreateEmissionPoints,
   };
 };

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useTransmitter } from '../hooks/use-transmitter.hook';
 import { TransmitterTableComponent } from '../components/transmitter-table.component';

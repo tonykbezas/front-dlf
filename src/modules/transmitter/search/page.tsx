@@ -1,4 +1,3 @@
-
 import { TransmitterSearchContainer } from "./containers/transmitter-search.container";
 
 const TransmittersSearchPage = () => {

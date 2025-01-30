@@ -1,4 +1,3 @@
-
 import { CatalogTypeCreateContainer } from "./containers/catalog-type-create.container";
 
 const CatalogTypeCreatePage = () => {

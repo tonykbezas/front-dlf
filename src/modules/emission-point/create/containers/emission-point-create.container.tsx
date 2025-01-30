@@ -6,14 +6,15 @@ import { Button } from 'primereact/button';
 
 export const EmissionPointsCreateContainer = () => {
   const { setStatusBarProps, currentPathname, platform } = useAppState();
-  const { useFormEmissionPoint, onSubmitCreateEmissionPoints } = useCreateEmissionPoint();
+  const { allEstablishmentByTransmitterId, useFormEmissionPoint, onSubmitCreateEmissionPoints } =
+    useCreateEmissionPoint();
 
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
       pageTitle: 'Información del nuevo punto de emisión',
-      titlesPath: [{ title: 'Buscar puntos de emisión', path: '/emission-point/search/' }],
-      goBackRoute: '/emission-point/search',
+      titlesPath: [{ title: 'Buscar puntos de emisión', path: '/admin/emission-point/search/' }],
+      goBackRoute: '/admin/emission-point/search',
       showGoBackButton: true,
       statusBarChildren: (
         <Button
@@ -25,6 +26,11 @@ export const EmissionPointsCreateContainer = () => {
       ),
     });
   }, []);
-  
-  return <EmissionPointFormComponent useFormEmissionPoint={useFormEmissionPoint} allEstablishments={[]} />;
+
+  return (
+    <EmissionPointFormComponent
+      useFormEmissionPoint={useFormEmissionPoint}
+      allEstablishments={allEstablishmentByTransmitterId}
+    />
+  );
 };

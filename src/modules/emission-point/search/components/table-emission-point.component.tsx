@@ -1,5 +1,5 @@
 import { TableComponent } from '@molecules/tables/table.component';
-import { IEmissionPointProps } from '@core/emission-point/emissionpoint.interface.domain';
+import { IEmissionPointProps } from '@core/emission-point/emission-point.interface.domain';
 import {
   IColumnComponentProps,
   IHttpResponse,
@@ -72,7 +72,7 @@ export const TableEmissionPointsComponent = ({
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              onClick={() => router.push('/emission-point/edit/' + rowData?.emissionPointId)}
+              onClick={() => router.push('/admin/emission-point/edit/' + rowData?.emissionPointId)}
               className="border py-2 border-{var(--primary-color)}"
             />
             {rowData?.status === '1' ? (

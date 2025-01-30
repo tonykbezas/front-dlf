@@ -1,4 +1,3 @@
-
 import { TaxDocumentsSearchContainer } from "./containers/tax-documents-search.container";
 
 const ElectronicDocumentsSearchPage = () => {

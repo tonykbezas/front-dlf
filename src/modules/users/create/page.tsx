@@ -7,4 +7,5 @@ const CreateProfilePage = () => {
     </div>
   );
 };
+
 export default CreateProfilePage;

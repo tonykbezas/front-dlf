@@ -4,11 +4,11 @@ import {
   IUseQueryProps,
 } from '@interfaces/global.interface';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosEmissionPointRepository } from './emissionpoint-repository.service.infrastructure';
+import { AxiosEmissionPointRepository } from './emission-point-repository.service.infrastructure';
 import {
   IEmissionPointFilterDataProps,
   IEmissionPointPayload,
-} from './emissionpoint.interface.domain';
+} from './emission-point.interface.domain';
 
 export const useQueryGetAllEmissionPoints = (queryHookData: IQueryHookProps) => {
   return useQuery({

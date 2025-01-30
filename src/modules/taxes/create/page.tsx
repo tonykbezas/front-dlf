@@ -7,4 +7,5 @@ const TaxCreatePage = () => {
     </div>
   );
 };
+
 export default TaxCreatePage;

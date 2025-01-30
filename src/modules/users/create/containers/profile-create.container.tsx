@@ -1,4 +1,3 @@
-
 import { useProfile } from '../hooks/use-profile.hook';
 import { useEffect } from 'react';
 import { useAppState } from '@contexts/app-state.context';

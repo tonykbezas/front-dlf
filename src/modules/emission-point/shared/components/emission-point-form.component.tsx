@@ -1,6 +1,8 @@
-import { IEmissionPointProps } from '@core/emission-point/emissionpoint.interface.domain';
+import { IEmissionPointProps } from '@core/emission-point/emission-point.interface.domain';
+import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
 import SelectOptionInputComponent from '@molecules/data-inputs/select-option-input.component';
 import TextInputComponent from '@molecules/data-inputs/text-input.component';
+import { useEffect } from 'react';
 import { UseFormReturn } from 'react-hook-form';
 
 export interface IEmissionPointEditValues {
@@ -13,8 +15,11 @@ export const EmissionPointFormComponent = ({
   allEstablishments,
 }: {
   useFormEmissionPoint: UseFormReturn<any>;
-  allEstablishments: any;
+  allEstablishments: IEstablishmentProps[] | undefined;
 }) => {
+  useEffect(() => {
+    console.log({ allEstablishments });
+  }, [allEstablishments]);
   const { setValue, watch, register } = useFormEmissionPoint;
 
   return (
@@ -31,7 +36,7 @@ export const EmissionPointFormComponent = ({
           optionValue: 'establishmentId',
           placeholder: 'Seleccionar...',
           onChange: (data) => {
-            setValue('establishmentId', data?.value, {shouldDirty: true});
+            setValue('establishmentId', data?.value, { shouldDirty: true });
           },
           value: watch('establishmentId'),
           filter: true,

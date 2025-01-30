@@ -1,7 +1,6 @@
 import { EmissionPointSearchContainer } from './containers/emissionpoint-search.container';
-
-const EmissionPointsSearchPage = () => {
+const EmissionPointsSearch = () => {
   return <EmissionPointSearchContainer />;
 };
 
-export default EmissionPointsSearchPage;
+export default EmissionPointsSearch;

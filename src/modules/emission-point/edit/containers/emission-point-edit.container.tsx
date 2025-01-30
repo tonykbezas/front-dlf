@@ -1,4 +1,3 @@
-
 import { useEditEmissionPoint } from '../hooks/use-edit-emission-point.hook';
 import ProgressSpinnerComponent from '@atoms/progress-spinner/progress-spinner.component';
 import { SecuencialTableComponent } from '../components/secuencial-table.component';
@@ -9,14 +8,26 @@ import { EmissionPointFormComponent } from '@modules/emission-point/shared/compo
 
 export const EmissionPointEditContainer = () => {
   const { setStatusBarProps, currentPathname, platform } = useAppState();
-  const { isLoading, onSubmitEditEmissionPoints, useFormEditEmissionPoint, allEstablishments } =
-    useEditEmissionPoint();
+  const {
+    useFormEditEmissionPoint,
+    useFormSecuencial,
+    allEstablishmentByTransmitterId,
+    allSecuentialsByEmissionPointId,
+    allElectronicDocumentTypes,
+    isLoading,
+    isPendingAllSecuentialsByEmissionPointId,
+    isSavingSecuencialData,
+    openSecuencialForm,
+    setOpenSecuencialForm,
+    onSubmitEditEmissionPoints,
+    onSubmitSaveEmissionPoints,
+  } = useEditEmissionPoint();
 
   const statusBar = {
     currentPath: currentPathname,
     pageTitle: 'Información del punto de emisión',
-    titlesPath: [{ title: 'Buscar puntos de emisión', path: '/emission-point/search/' }],
-    goBackRoute: '/emission-point/search',
+    titlesPath: [{ title: 'Buscar puntos de emisión', path: '/admin/emission-point/search/' }],
+    goBackRoute: '/admin/emission-point/search',
     showGoBackButton: true,
     statusBarChildren: (
       <Button
@@ -44,9 +55,18 @@ export const EmissionPointEditContainer = () => {
     <>
       <EmissionPointFormComponent
         useFormEmissionPoint={useFormEditEmissionPoint}
-        allEstablishments={allEstablishments}
+        allEstablishments={allEstablishmentByTransmitterId}
       />
-      <SecuencialTableComponent />
+      <SecuencialTableComponent
+        isSavingSecuencialData={isSavingSecuencialData}
+        useFormSecuencial={useFormSecuencial}
+        isPendingAllEmissionPointsSecuencials={isPendingAllSecuentialsByEmissionPointId}
+        allEmissionPointsSecuencials={allSecuentialsByEmissionPointId}
+        allElectronicDocumentTypes={allElectronicDocumentTypes}
+        openSecuencialForm={openSecuencialForm}
+        setOpenSecuencialForm={setOpenSecuencialForm}
+        onSubmitSaveEmissionPoints={onSubmitSaveEmissionPoints}
+      />
     </>
   );
 };
