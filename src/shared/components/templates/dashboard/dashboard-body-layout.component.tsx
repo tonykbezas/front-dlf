@@ -56,7 +56,7 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
 
   return session && !loading ? (
     <>
-      {showLoadingCoversScreen && (
+      {/* {showLoadingCoversScreen && (
         <ProgressSpinnerComponent
           progressSpinnerContainerProps={{
             className:
@@ -82,7 +82,7 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
           }}
           showMessage={true}
         />
-      )}
+      )} */}
       {!hideMenu && (
         <MainHeaderComponent
           setHideMenu={setHideMenu}
@@ -96,7 +96,7 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
           className="relative"
           // innerClassName="porModificar"
           title={
-            <a href={appInformation?.rootPath || '/dashboard'}>
+            <a href={appInformation?.rootPath || '/'}>
               <TextComponent
                 textType="h1"
                 text="Deleyf"

@@ -12,7 +12,7 @@ export const ClientFormComponent = ({
   allIdentificationTypes: ICatalogValueProps[] | undefined;
   allClientTypes: ICatalogValueProps[] | undefined;
 }) => {
-  const { setValue, watch, register } = useFormClient;
+  const { setValue, watch } = useFormClient;
 
   return (
     <div className="flex flex-wrap w-full gap-4">

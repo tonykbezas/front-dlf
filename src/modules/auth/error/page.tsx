@@ -83,7 +83,7 @@ export default function AuthError() {
           disabled: loading,
           onClick: () => {
             setLoading(true);
-            router.push("/dashboard");
+            router.push('/');
           },
           label: "Volver a intentar",
         }}

@@ -31,7 +31,7 @@ export const ClientsSearchContainer = () => {
                 label: 'Nuevo',
                 icon: 'pi pi-plus',
                 onClick: () => {
-                  router.push('/admin/emission-point/create');
+                  router.push('/emission-point/create');
                 },
               }}
             />

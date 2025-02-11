@@ -9,12 +9,14 @@ const GetAuthModuleRoutes = ({
   return [
     {
       path: `${parentPath}/signin`,
-      render: () => (isAuthenticated ? <Redirect to="/" /> : <SigninPage />),
+      component: SigninPage,
+      // render: () => (isAuthenticated ? <Redirect to="/" /> : <SigninPage />),
     },
     {
       path: `${parentPath}/signup`,
-      render: () =>
-        isAuthenticated ? <Redirect to="/" /> : <h1>- Registro -</h1>,
+      component: () => <h1>- Registro -</h1>,
+      // render: () =>
+      //   isAuthenticated ? <Redirect to="/" /> : <h1>- Registro -</h1>,
     },
   ];
 };

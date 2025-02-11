@@ -95,7 +95,7 @@ const MainLayoutComponent = ({ children }: MainLayoutComponentProps): JSX.Elemen
           className="relative"
           // innerClassName="porModificar"
           title={
-            <a href={appInformation?.rootPath || '/dashboard'}>
+            <a href={appInformation?.rootPath || '/'}>
               <TextComponent
                 textType="h1"
                 text="Deleyf"

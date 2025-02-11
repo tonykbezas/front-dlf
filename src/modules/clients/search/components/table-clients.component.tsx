@@ -90,7 +90,7 @@ export const TableClientsComponent = ({
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              onClick={() => router.push('/admin/clients/edit/' + rowData?.clientId)}
+              onClick={() => router.push('/clients/edit/' + rowData?.clientId)}
               className="border py-2 border-{var(--primary-color)}"
             />
             {rowData?.status === '1' ? (

@@ -41,7 +41,7 @@ export const useCreateEmissionPoint = (): IEmissionPointSaveProps => {
       },
     });
     if (emissionPointData?.emissionPointId) {
-      router.push(`/admin/emission-point/edit/${emissionPointData?.emissionPointId}`);
+      router.push(`/emission-point/edit/${emissionPointData?.emissionPointId}`);
     }
   };
 

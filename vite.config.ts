@@ -63,4 +63,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/setupTests.ts",
   },
+  server: {
+    port: 3000, // Establecer el puerto a 3000
+  },
 });

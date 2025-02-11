@@ -60,7 +60,7 @@ export const TableEmissionPointsComponentCreate = ({
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              onClick={() => router.push('/admin/emission-point/edit/' + rowData?.emissionPointId)}
+              onClick={() => router.push('/emission-point/edit/' + rowData?.emissionPointId)}
               className="border py-2 border-{var(--primary-color)}"
             />
           </div>

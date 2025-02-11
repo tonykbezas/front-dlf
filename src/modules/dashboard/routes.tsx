@@ -11,7 +11,7 @@ const DashboardModuleRoutes: RouteProps[] = [
     component: Reportspage,
   },
   {
-    path: `${parentPath}/stadistics`,
+    path: `${parentPath}/statistics`,
     component: StadisticsPage,
   },
 ];

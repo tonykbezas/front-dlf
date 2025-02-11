@@ -1,4 +1,5 @@
 import { AppStateProvider } from "@contexts/app-state.context";
+import { SessionProvider } from "@contexts/session.context";
 import { ToastProvider } from "@contexts/toast.context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -15,13 +16,13 @@ const ClientProvider = ({ children }: { children: React.ReactNode }) => {
   });
 
   return (
-    // <SessionClientProvider session={session}>
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
-        <AppStateProvider> {children} </AppStateProvider>
+        <SessionProvider>
+          <AppStateProvider> {children} </AppStateProvider>
+        </SessionProvider>
       </ToastProvider>
     </QueryClientProvider>
-    // </SessionClientProvider>
   );
 };
 

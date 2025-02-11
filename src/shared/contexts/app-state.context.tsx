@@ -2,8 +2,9 @@ import { Capacitor } from "@capacitor/core";
 import { menuData } from "@dataTest/menu-items.data";
 import { userDataTest } from "@dataTest/user.data";
 import { useMediaQueryStyle } from "@utils/helpers/use-media-query-style.hook";
-import React, { createContext, useContext, useState } from "react";
-import { useLocation } from "react-router";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { useSession } from "@contexts/session.context";
+import { useHistory } from "react-router";
 
 export interface ITitlesPathProps {
   title: string;
@@ -58,8 +59,8 @@ export interface IAppStateContextProps {
   setUserData: React.Dispatch<
     React.SetStateAction<typeof userDataTest | undefined>
   >;
-  isAuthenticated: boolean;
-  setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>;
+  // isAuthenticated: boolean;
+  // setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export interface IMenuItemProps {
@@ -80,7 +81,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
   // const { pathname } = useLocation();
   // const searchParams = useSearchParams();
   const isMobile = useMediaQueryStyle("(max-width: 800px)");
-  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(localStorage.getItem('isAuthenticated')));
+  const { session } = useSession();
+  // const [isAuthenticated, setIsAuthenticated] = useState(
+  //   session ? true : false
+  // );
+  const history = useHistory();
 
   const [statusBarProps, setStatusBarProps] = useState<IStatusbarProps>();
   const [showLoadingScreen, setShowLoadingScreen] = useState<boolean>(false);
@@ -122,6 +127,11 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
   //   return `${pathname}${queryParams ? "?" + queryParams : ""}`;
   // }, [pathname, searchParams]);
 
+  // useEffect(() => {
+  //   console.log({ session });
+  //   setIsAuthenticated(session ? true : false);
+  // }, [session]);
+
   return (
     <AppStateContext.Provider
       value={{
@@ -155,8 +165,8 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
         currentItemSelected,
         setUserData,
         userData,
-        isAuthenticated,
-        setIsAuthenticated,
+        // isAuthenticated,
+        // setIsAuthenticated,
       }}
     >
       {children}
@@ -167,7 +177,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useAppState = () => {
   const context = useContext(AppStateContext);
   if (!context) {
-    throw new Error("useAppState debe ser usado dentro de un ToastProvider");
+    throw new Error("useAppState debe ser usado dentro de un AppStateProvider");
   }
   return context;
 };

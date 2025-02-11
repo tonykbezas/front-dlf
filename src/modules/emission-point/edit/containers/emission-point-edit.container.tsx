@@ -26,8 +26,8 @@ export const EmissionPointEditContainer = () => {
   const statusBar = {
     currentPath: currentPathname,
     pageTitle: 'Información del punto de emisión',
-    titlesPath: [{ title: 'Buscar puntos de emisión', path: '/admin/emission-point/search/' }],
-    goBackRoute: '/admin/emission-point/search',
+    titlesPath: [{ title: 'Buscar puntos de emisión', path: '/emission-point/search/' }],
+    goBackRoute: '/emission-point/search',
     showGoBackButton: true,
     statusBarChildren: (
       <Button

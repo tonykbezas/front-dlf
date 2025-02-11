@@ -1,7 +1,7 @@
 export const appInformation = {
   appName: "Deleyf",
   logoName: "deleyf",
-  rootPath: "/dashboard",
+  rootPath: "",
 };
 
 export const defaultHttpMessage =

@@ -1,15 +1,16 @@
 import { IonPage } from "@ionic/react";
-// import "../../../styles/globals.styles.css";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import DashboardBodyLayoutComponent from "./dashboard-body-layout.component";
 import { useAppState } from "@contexts/app-state.context";
+// import { useHistory } from "react-router";
 
 const DashboardLayoutComponent = ({ children }: { children: ReactNode }) => {
   const { platform, hideMenu } = useAppState();
   const [hydrated, setHydrated] = useState(false);
+  // const history = useHistory();
 
   useEffect(() => {
-    setHydrated(true); // Marca cuando el cliente está completamente hidratado
+    setHydrated(true);
   }, []);
 
   const pageClass = useMemo(() => {

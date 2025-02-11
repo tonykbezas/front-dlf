@@ -1,4 +1,4 @@
-import { useAppState } from '@contexts/app-state.context';
+// import { useAppState } from '@contexts/app-state.context';
 // import { useState } from 'react';
 
 // const SignIn = () => {
@@ -50,26 +50,46 @@ import { useAppState } from '@contexts/app-state.context';
 
 // export default SignIn;
 
-import SigninContainer from './containers/signin.container';
-import { useEffect, useMemo, useState } from 'react';
-import { useMediaQueryStyle } from '@utils/helpers/use-media-query-style.hook';
-import { Capacitor } from '@capacitor/core';
+import SigninContainer from "./containers/signin.container";
+import { useEffect, useMemo, useState } from "react";
+import { useMediaQueryStyle } from "@utils/helpers/use-media-query-style.hook";
+import { Capacitor } from "@capacitor/core";
+import { useSession } from "@contexts/session.context";
+import { useHistory } from "react-router";
 
 const SigninPage = () => {
   // const [credentials, setCredentials] = useState({ username: '', password: '' });
   // const { userData, platform } = useAppState();
-  const isMobile = useMediaQueryStyle('(max-width: 800px)');
+
+  const history = useHistory();
+  const { isAuthenticated } = useSession();
+  const isMobile = useMediaQueryStyle("(max-width: 800px)");
   const [platform, setPlatform] = useState(
-    Capacitor.getPlatform() === 'web' ? (isMobile ? 'android' : 'web') : Capacitor.getPlatform(),
+    Capacitor.getPlatform() === "web"
+      ? isMobile
+        ? "android"
+        : "web"
+      : Capacitor.getPlatform()
   );
+
+  const isWebPlatform = useMemo(() => platform === "web", [platform]);
 
   useEffect(() => {
     setPlatform(
-      Capacitor.getPlatform() === 'web' ? (isMobile ? 'android' : 'web') : Capacitor.getPlatform(),
+      Capacitor.getPlatform() === "web"
+        ? isMobile
+          ? "android"
+          : "web"
+        : Capacitor.getPlatform()
     );
   }, [isMobile]);
 
-  const isWebPlatform = useMemo(() => platform === 'web', [platform]);
+  // useEffect(() => {
+  //   if (isAuthenticated) {
+  //     history.push("/");
+  //   }
+  // }, [isAuthenticated]);
+
   return <SigninContainer isWebPlatform={isWebPlatform} />;
   // return (
   //   <div className="flex justify-center items-center min-h-screen bg-gray-100">

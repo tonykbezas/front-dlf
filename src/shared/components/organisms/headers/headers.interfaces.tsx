@@ -1,10 +1,10 @@
-import { IHeaderElementProps, ILinkElementProps } from "@interfaces/global.interface";
+import { IDivElementProps, IHeaderElementProps, ILinkElementProps } from "@interfaces/global.interface";
 import { MenuItem } from "primereact/menuitem";
 import { Dispatch, SetStateAction } from "react";
 
 export interface MainHeaderComponentProps {
   headerProps?: IHeaderElementProps,
-  logoLinkContainer?: ILinkElementProps,
+  logoLinkContainer?: IDivElementProps,
 
   hideMenu: boolean;
   setHideMenu: (data: boolean) => void;

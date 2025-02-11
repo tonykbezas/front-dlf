@@ -7,49 +7,52 @@ import CustomButtonComponent from "@atoms/buttons/custom-button.component";
 import PasswordInputComponent from "@molecules/data-inputs/password-input.component";
 import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
 import { useIonRouter } from "@ionic/react";
-import { useAppState } from "@contexts/app-state.context";
+import { useSignin } from "../hooks/use-signin.hook";
 
 const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
   //   const [showPassword, setShowPassword] = useState(false);
 
-  const router = useIonRouter();
-  const { setIsAuthenticated } = useAppState();
+  // const { setIsAuthenticated } = useAppState();
 
-  const [isLoadSignin, setIsLoadSignin] = useState(false);
+  const { useFormSignin, onSubmitSignin } = useSignin();
+
+  const [isPendingSignin, setIsLoadSignin] = useState(false);
   const [error, setError] = useState("");
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
+  const { setValue, watch, register } = useFormSignin;
+  // const [formData, setFormData] = useState({
+  //   username: "",
+  //   password: "",
+  // });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoadSignin(true);
-    setError("");
+  // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const { name, value } = e.target;
+  //   setFormData((prevData) => ({
+  //     ...prevData,
+  //     [name]: value,
+  //   }));
+  // };
 
-    // const result = await signIn('keycloak', {
-    //   redirect: false,
-    //   username: formData.username,
-    //   password: formData.password,
-    // });
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setIsLoadSignin(true);
+  //   setError("");
 
-    // if (result?.error) {
-    //   setError('Error de autenticación');
-    //   setIsLoadSignin(false);
-    // } else {
-    // Redirigir a la página principal o la página a la que quieres que accedan
-    // window.location.href = '/';
-    router.goBack();
-    // }
-  };
+  //   // const result = await signIn('keycloak', {
+  //   //   redirect: false,
+  //   //   username: formData.username,
+  //   //   password: formData.password,
+  //   // });
+
+  //   // if (result?.error) {
+  //   //   setError('Error de autenticación');
+  //   //   setIsLoadSignin(false);
+  //   // } else {
+  //   // Redirigir a la página principal o la página a la que quieres que accedan
+  //   // window.location.href = '/';
+  //   router.goBack();
+  //   // }
+  // };
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center login-background text-white">
@@ -151,10 +154,7 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
             />
           </div>
           <div className="pl-0 lg:pl-6 flex flex-col justify-center w-full gap-6 items-center">
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col gap-6 w-auto lg:w-full lg:max-w-md"
-            >
+            <div className="flex flex-col gap-6 w-auto lg:w-full lg:max-w-md">
               <TextInputComponent
                 onlyInput={true}
                 titleTextComponentProps={{
@@ -165,8 +165,14 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   name: "username",
                   placeholder: "Ej.: 1700012451001",
                   required: true,
-                  value: formData.username,
-                  onChange: handleChange,
+                  // value: formData.username,
+                  // onChange: () => setValue,
+                  onChange: (event) => {
+                    setValue("identificationNumber", event?.target?.value, {
+                      shouldDirty: true,
+                    });
+                  },
+                  value: watch("identificationNumber") || "",
                 }}
               />
               <PasswordInputComponent
@@ -182,8 +188,15 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   inputClassName: "w-full",
                   panelClassName: "panelClassName",
                   placeholder: "Ingrese una clave segura",
-                  value: formData.password,
-                  onChange: handleChange,
+                  // value: formData.password,
+                  // onChange: handleChange,
+
+                  onChange: (event) => {
+                    setValue("password", event?.target?.value, {
+                      shouldDirty: true,
+                    });
+                  },
+                  value: watch("password") || "",
                 }}
               />
 
@@ -194,13 +207,17 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   textProps={{ className: "w-full text-base text-center" }}
                 />
               )}
-              {!isLoadSignin && (
+              {!isPendingSignin && (
                 <CustomButtonComponent
                   customButtonContainerProps={{
                     className: "w-full flex justify-center pt-4",
                   }}
                   buttonProps={{
                     className: "bg-white border-white text-black",
+                    onClick: () => {
+                      console.log("clicc");
+                      onSubmitSignin();
+                    },
                     // onClick: () => {
                     //   setIsAuthenticated(true);
                     //   // const { isAuthenticated } = useAppState();
@@ -219,8 +236,8 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   }}
                 />
               )}
-            </form>
-            {isLoadSignin && (
+            </div>
+            {isPendingSignin && (
               <div className="flex flex-col">
                 <ProgressSpinnerComponent
                   progressSpinnerContainerProps={{
@@ -231,7 +248,7 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                 />
               </div>
             )}
-            {!isLoadSignin && (
+            {!isPendingSignin && (
               <CustomButtonComponent
                 customButtonContainerProps={{
                   className: "w-full flex justify-center",
