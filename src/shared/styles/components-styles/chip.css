@@ -1,0 +1,24 @@
+.p-chip .p-component{
+    display: inline-flex;
+    align-items: center;
+}
+
+.p-chip{
+    background-color: #e5e7eb;
+    color: #4b5563;
+    border-radius: 15px;
+    padding: 0.2rem 1.5rem;
+}
+
+.p-chip-active{
+    background-color: var(--white-color);
+    border: 1px solid #00AC8F;
+    color: #00AC8F;
+}
+
+.p-chip-inactive{
+    background-color: var(--white-color);
+    border-color: #FF8484;
+    border: 1px solid #FF8484;
+    color: #FF8484;
+}

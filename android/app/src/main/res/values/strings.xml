@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">deleyf-app</string>
+    <string name="title_activity_main">deleyf-app</string>
+    <string name="package_name">com.deleyf.app</string>
+    <string name="custom_url_scheme">com.deleyf.app</string>
+</resources>
