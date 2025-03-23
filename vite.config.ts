@@ -64,6 +64,6 @@ export default defineConfig({
     setupFiles: "./src/setupTests.ts",
   },
   server: {
-    port: 3000, // Establecer el puerto a 3000
+    port: 8000, // Establecer el puerto a 80
   },
 });
