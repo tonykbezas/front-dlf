@@ -1,0 +1,45 @@
+.p-inputtext {
+  color: var(--text-color);
+  background: var(--light-color);
+  /* padding: 0.5rem 0.5rem; */
+  border: 1px solid #ced4da;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+  appearance: none;
+  border-radius: 3px;
+  outline-color: transparent;
+  
+  padding: 4px 8px;
+}
+.p-inputtext:enabled:hover {
+  border-color: var(--primary-color);
+}
+.p-inputtext:enabled:focus {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.2rem var(--secondary-background-color-step-100);
+  border-color: var(--primary-color);
+}
+.p-inputtext.p-invalid.p-component {
+  border-color: #f44336;
+}
+.p-inputtext.p-variant-filled {
+  background-color: var(--light-color);
+}
+.p-inputtext.p-variant-filled:enabled:hover {
+  background-color: var(--light-color);
+}
+.p-inputtext.p-variant-filled:enabled:focus {
+  background-color: var(--light-color);
+}
+.p-inputtext.p-inputtext-sm {
+  font-size: 0.875rem;
+  padding: 0.4375rem 0.4375rem;
+}
+.p-inputtext.p-inputtext-lg {
+  font-size: 1.25rem;
+  padding: 0.625rem 0.625rem;
+}

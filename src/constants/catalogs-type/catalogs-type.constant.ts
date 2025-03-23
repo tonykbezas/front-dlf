@@ -1,0 +1,36 @@
+export const CatalogTypeCodes = {
+  TAX_TYPE_CODE: 'TIM',
+  CLIENT_TYPE_CODE: 'TC',
+  IDENTIFICATION_TYPE_CODE: 'TDG',
+  PORDUCT_TYPE_CODE: 'TP',
+  ELECTRONIC_DOCUMENT_TYPE_CODE: 'TDE',
+  PAYMENT_METHODS_CODE: 'DLF-CAT-TYP-PYM'
+};
+
+export const TaxTypeCode = {
+  IVA: 'TIM-IVA',
+};
+
+export const TaxValue = {
+  IVA_0: 'IVA-0',
+  NO_OBJETO_IMPUESTO: 'IVA-NOI',
+  EXCENTO_IVA: 'IVA-EXI',
+  RETENCION_EN_0: 'RIVA-R0',
+  NO_PROCEDE_RETENCION: 'RIVA-NPR',
+  IVA_12: 'IVA-12',
+  IVA_15: 'IVA-15',
+  IVA_5: 'IVA-5',
+  IVA_14: 'IVA-14',
+  IVA_13: 'IVA-13',
+  RETENCION_IVA_10: 'RIVA-R10',
+  RETENCION_IVA_20: 'RIVA-R20',
+  RETENCION_IVA_30: 'RIVA-R30',
+  RETENCION_IVA_50: 'RIVA-R50',
+  RETENCION_IVA_70: 'RIVA-R70',
+  RETENCION_IVA_100: 'RIVA-R100',
+};
+
+
+export const ElectronicDocumentTypeCode = {
+  BILL: 'TDE-F',
+};

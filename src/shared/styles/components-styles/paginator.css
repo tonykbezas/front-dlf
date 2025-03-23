@@ -1,0 +1,70 @@
+.p-paginator-bottom {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+
+  .pagination-table-description {
+    color: var(--text-color);
+    user-select: none;
+    margin-right: auto;
+  }
+
+  .p-paginator-page {
+    font-weight: 500;
+    padding: 2px 8px;
+  }
+
+  .p-paginator-pages {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    .p-current-page {
+      border-bottom: 0.01rem solid;
+      font-weight: 800;
+    }
+  }
+
+  .pagination-table-number {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .pagination-table-prev-button {
+    width: 76px;
+    padding: 2px 8px;
+  }
+
+  .pagination-table-next-button {
+    width: 76px;
+    padding: 2px 8px;
+  }
+}
+
+@media only screen and (max-width: 933px) {
+  .p-paginator-pages {
+    left: 45% !important;
+  }
+}
+
+@media only screen and (max-width: 833px) {
+  .p-paginator-bottom {
+    display: flex;
+    flex-direction: column;
+
+    .pagination-table-description {
+        margin-right: 0;
+    }
+
+    .p-paginator-pages {
+      position: static;
+      transform: none;
+    }
+  }
+}

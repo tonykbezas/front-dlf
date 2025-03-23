@@ -1,0 +1,30 @@
+.p-breadcrumb {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+}
+
+.p-breadcrumb-list {
+  /* background: var(--background-color); */
+  color: var(--text-color);
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem
+}
+
+.p-menuitem-separator {
+}
+
+.p-breadcrumb-list li {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.p-breadcrumb-list li:first-child {
+  font-size: 18px;
+}
+
+.p-breadcrumb-list li:last-child {
+  font-weight: 500;
+  pointer-events: none;
+}
