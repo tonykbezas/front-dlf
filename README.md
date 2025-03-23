@@ -5,6 +5,11 @@ Este proyecto está configurado para ejecutarse dentro de un contenedor Docker. 
 ## Requisitos Previos
 
 - Docker instalado.
+- AWS instalado y configurado:
+    AWS Access Key ID
+    AWS Secret Access Key
+    Default region name
+    Default output format
 
 ## Instrucciones
 
@@ -19,7 +24,7 @@ Para construir la imagen de Docker, navega hasta la raíz de tu proyecto y ejecu
 Para construir la imagen de Docker, navega hasta la raíz de tu proyecto y ejecuta el siguiente comando:
 
 ```bash
-#Build docker
+# Build docker
 docker build -t front-deleyf:1.0.1 -f deploy/dockerfile .
 
 # Run docker
@@ -32,7 +37,25 @@ docker rm front-deleyf
 docker push front-deleyf:1.0.1
 ```
 
-### 2.  Running the app
+### 2. Construir la Imagen de Docker Deploy
+
+Para construir la imagen de Docker, navega hasta la raíz de tu proyecto y ejecuta el siguiente comando:
+
+```bash
+# Amazon Authentication 
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 091548965793.dkr.ecr.us-east-1.amazonaws.com
+
+# Build docker
+docker build -t front-deleyf:1.0.1 -f deploy/dockerfile .
+
+# Tag create
+docker tag front-deleyf:1.0.1 091548965793.dkr.ecr.us-east-1.amazonaws.com/front-deleyf:1.0.1
+
+# Push docker image
+docker push 091548965793.dkr.ecr.us-east-1.amazonaws.com/front-deleyf:1.0.1
+```
+
+### 3. Running the app
 
 ```bash
 # development
