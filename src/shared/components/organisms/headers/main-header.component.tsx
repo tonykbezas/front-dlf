@@ -17,6 +17,7 @@ export const MainHeaderComponent = ({
   hideMenu,
   showMobileMenu,
   setShowMobileMenu,
+  insets,
 }: MainHeaderComponentProps) => {
   const history = useHistory();
   const { platform } = useAppState();
@@ -76,14 +77,22 @@ export const MainHeaderComponent = ({
       side="left"
       opened={showMobileMenu}
       onBackdropClick={() => setShowMobileMenu(false)}
+      style={{
+        paddingTop: `${insets.top}px`,
+        // paddingBottom: `${insets.bottom}px`,
+        paddingBottom: '1rem',
+        paddingLeft: `${insets.left}px`,
+        // paddingRight: `${insets.right}px`,
+      }}
     >
       <Page
         className={
-          "items-stretch  max-h-screen overflow-hidden flex flex-col gap-1 justify-between"
+          "relative items-stretch max-h-screen overflow-hidden flex flex-col gap-1 justify-around"
         }
       >
         <Navbar
           className="relative"
+          titleClassName="!h-10 pb-2"
           title={
             <div {...logoLinkContainer} onClick={() => history.push("/")}>
               <TextComponent
@@ -110,7 +119,7 @@ export const MainHeaderComponent = ({
             </Button>
           }
         />
-        <NavbarMenuComponent />
+        <NavbarMenuComponent closeMobileMenu={() => setShowMobileMenu(false)} />
         <SummaryProfileCardComponent />
       </Page>
     </Panel>

@@ -1,19 +1,22 @@
-import { useState } from 'react';
-import { MainLayoutComponentProps } from '../templates.interface';
-import ProgressSpinnerComponent from '@atoms/progress-spinner/progress-spinner.component';
-import { MainHeaderComponent } from '@organisms/headers/main-header.component';
-import MenuSvgSprite from '@atoms/icons/menu-svg-sprite.component';
-import StatusBarComponent from '@molecules/bars/status-bar.component';
-import { Navbar } from 'konsta/react';
-import { Button } from 'primereact/button';
-import SvgIconsSprite from '@atoms/icons/svg-icons-sprite.component';
-import TextComponent from '@atoms/texts/text.component';
-import { appInformation } from '@constants/app.constants';
-import SummaryProfileCardComponent from '@molecules/cards/summary-profile-card.component';
-import { useIonRouter } from '@ionic/react';
-import { useAppState } from '@contexts/app-state.context';
+import { useState } from "react";
+import { MainLayoutComponentProps } from "../templates.interface";
+import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
+import { MainHeaderComponent } from "@organisms/headers/main-header.component";
+import MenuSvgSprite from "@atoms/icons/menu-svg-sprite.component";
+import StatusBarComponent from "@molecules/bars/status-bar.component";
+import { Navbar } from "konsta/react";
+import { Button } from "primereact/button";
+import SvgIconsSprite from "@atoms/icons/svg-icons-sprite.component";
+import TextComponent from "@atoms/texts/text.component";
+import { appInformation } from "@constants/app.constants";
+import SummaryProfileCardComponent from "@molecules/cards/summary-profile-card.component";
+import { useIonRouter } from "@ionic/react";
+import { useAppState } from "@contexts/app-state.context";
 
-const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): JSX.Element => {
+const DashboardDesktopLayoutComponent = ({
+  children,
+  insets,
+}: MainLayoutComponentProps): JSX.Element => {
   // const { data: session, status, update } = useSession();
   const {
     showLoadingScreen,
@@ -89,19 +92,21 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
           hideMenu={hideMenu}
           setShowMobileMenu={setShowMobileMenu}
           showMobileMenu={showMobileMenu}
+          insets={insets}
         />
       )}
-      {((hideMenu && platform === 'web') || (!showMobileMenu && platform !== 'web')) && (
+      {((hideMenu && platform === "web") ||
+        (!showMobileMenu && platform !== "web")) && (
         <Navbar
           className="relative"
           // innerClassName="porModificar"
           title={
-            <a href={appInformation?.rootPath || '/'}>
+            <a href={appInformation?.rootPath || "/"}>
               <TextComponent
                 textType="h1"
                 text="Deleyf"
                 textProps={{
-                  className: `${platform === 'web' ? 'logo' : 'small-logo'}`,
+                  className: `${platform === "web" ? "logo" : "small-logo"}`,
                 }}
               />
             </a>
@@ -114,8 +119,8 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
               }}
               className="primary-button px-2"
               style={{
-                height: platform === 'web' ? '40px' : '36px',
-                width: platform === 'web' ? '40px' : '36px',
+                height: platform === "web" ? "40px" : "36px",
+                width: platform === "web" ? "40px" : "36px",
               }}
             >
               <SvgIconsSprite id={`icon-menu`} height={24} width={24} />
@@ -123,25 +128,32 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
           }
           right={
             <SummaryProfileCardComponent
-              avatarProps={{ className: 'w-11 h-11' }}
+              avatarProps={{ className: "w-11 h-11" }}
               avatarContianerProps={{
-                className: 'flex flex-row-reverse gap-4 justify-center items-center',
+                className:
+                  "flex flex-row-reverse gap-4 justify-center items-center",
               }}
               nameProfileProps={{
-                className: `font-bold overflow-auto min-w-max text-right ${platform === 'web' ? '' : 'text-sm'}`,
+                className: `font-bold overflow-auto min-w-max text-right ${
+                  platform === "web" ? "" : "text-sm"
+                }`,
               }}
-              nameProfileText={'Jonathan Caiza'}
+              nameProfileText={"Jonathan Caiza"}
               rolProfileProps={{
-                className: `text-sm overflow-auto min-w-max text-right ${platform === 'web' ? '' : 'text-xs'}`,
+                className: `text-sm overflow-auto min-w-max text-right ${
+                  platform === "web" ? "" : "text-xs"
+                }`,
               }}
-              rolProfileText={'Administrador'}
+              rolProfileText={"Administrador"}
               hideProfileMenuButton={true}
             />
           }
         />
       )}
       <main
-        className={`w-full h-full overflow-auto flex flex-col gap-2 ${platform === 'web' ? ' py-5 px-8' : ' py-4 px-4'}`}
+        className={`w-full h-full overflow-auto flex flex-col gap-2 ${
+          platform === "web" ? " py-5 px-8" : " py-4 px-4"
+        }`}
       >
         <StatusBarComponent
           statusBarProps={statusBarProps}
@@ -156,10 +168,11 @@ const DashboardBodyLayoutComponent = ({ children }: MainLayoutComponentProps): J
   ) : (
     <ProgressSpinnerComponent
       progressSpinnerContainerProps={{
-        className: 'w-screen h-screen flex justify-center items-center flex-col gap-2',
+        className:
+          "w-screen h-screen flex justify-center items-center flex-col gap-2",
       }}
       showMessage={true}
     />
   );
 };
-export default DashboardBodyLayoutComponent;
+export default DashboardDesktopLayoutComponent;

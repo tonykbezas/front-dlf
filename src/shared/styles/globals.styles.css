@@ -1,19 +1,19 @@
-@import 'primeicons/primeicons.css';
-@import 'light-dark.colors.css';
-@import 'components-styles/calendar.css';
-@import 'components-styles/dropdown.css';
-@import 'components-styles/input-text.css';
-@import 'components-styles/switch.css';
-@import 'components-styles/datatable.css';
-@import 'components-styles/filter.css';
-@import 'components-styles/button.css';
-@import 'components-styles/progress-spinner.css';
-@import 'components-styles/bread-crumbs.css';
-@import 'components-styles/paginator.css';
-@import 'components-styles/toast.css';
-@import 'components-styles/sidebar.css';
-@import 'components-styles/chip.css';
-@import 'components-styles/password.css';
+@import "primeicons/primeicons.css";
+@import "light-dark.colors.css";
+@import "components-styles/calendar.css";
+@import "components-styles/dropdown.css";
+@import "components-styles/input-text.css";
+@import "components-styles/switch.css";
+@import "components-styles/datatable.css";
+@import "components-styles/filter.css";
+@import "components-styles/button.css";
+@import "components-styles/progress-spinner.css";
+@import "components-styles/bread-crumbs.css";
+@import "components-styles/paginator.css";
+@import "components-styles/toast.css";
+@import "components-styles/sidebar.css";
+@import "components-styles/chip.css";
+@import "components-styles/password.css";
 
 @tailwind components;
 @tailwind utilities;
@@ -23,24 +23,25 @@
   .text-balance {
     text-wrap: balance;
   }
+
   ::-webkit-scrollbar {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
+    background:  var(--secondary-color-step-100);
+    border-radius: 10px;
   }
 
-  ::-webkit-scrollbar-track {
-    border-radius: 100vh;
-    background: var(--secondary-color);
+  ::-webkit-scrollbar:hover {
+    /* background: var(--secondary-color-step-300); */
+    background: rgb(from var(--primary-color) r g b / 0.25);
+    border-radius: 10px;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
-    border-radius: 100vh;
-    border: 1px solid var(--secondary-color);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-color);
+ ::-webkit-scrollbar-thumb {
+    /* background: var(--primary-color-step-950); */
+    background: rgb(from var(--primary-color) r g b / 0.9);
+    border-radius: 10px;
+    /* border: 1px solid var(--secondary-color-step-500); */
   }
 }
 
@@ -268,12 +269,23 @@ textarea {
 }
 
 .login-background {
-  background: #0B0718;
-  background-image: linear-gradient(43deg, #0B0718 0%, #22154B 100%);
+  background: #0b0718;
+  background-image: linear-gradient(43deg, #0b0718 0%, #22154b 100%);
 }
 
 .loading-covers-screen {
   span {
     color: var(--light-color);
   }
+}
+
+.main-loading-covers-screen {
+  span {
+    color: var(--primary-color);
+  }
+}
+
+.header-md {
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
 }

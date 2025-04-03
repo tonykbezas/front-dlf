@@ -1,24 +1,30 @@
-import SvgIconsSprite from '@atoms/icons/svg-icons-sprite.component';
-import { IMenuItemProps, useAppState } from '@contexts/app-state.context';
-import { useIonRouter } from '@ionic/react';
-import { MenuListItem } from 'konsta/react';
-import { Fragment, useEffect, useState } from 'react';
+import SvgIconsSprite from "@atoms/icons/svg-icons-sprite.component";
+import { IMenuItemProps, useAppState } from "@contexts/app-state.context";
+import { useIonRouter } from "@ionic/react";
+import { MenuListItem } from "konsta/react";
+import { Fragment, useEffect, useState } from "react";
 
 const MenuItemsComponent = ({
   menuItems,
   parentData,
   level,
+  closeMobileMenu,
 }: {
   menuItems: IMenuItemProps[];
   parentData?: IMenuItemProps;
   level: number;
+  closeMobileMenu?: () => void;
 }) => {
   const router = useIonRouter();
   const [currentMenuData, setCurrentMenuData] = useState<IMenuItemProps>();
-  const { currentPathname, currentItemSelected, setCurrentItemSelected } = useAppState();
+  const { currentPathname, currentItemSelected, setCurrentItemSelected } =
+    useAppState();
 
   useEffect(() => {
-    setCurrentMenuData({ ...(parentData || { id: '', icon: '', label: '' }), items: menuItems });
+    setCurrentMenuData({
+      ...(parentData || { id: "", icon: "", label: "" }),
+      items: menuItems,
+    });
   }, [menuItems, parentData]);
 
   useEffect(() => {
@@ -77,13 +83,15 @@ const MenuItemsComponent = ({
           title={item.label}
           media={item?.icon && <SvgIconsSprite id={`icon-${item?.icon}`} />}
           onClick={() => {
-            if (currentItemSelected !== item?.id) {
-              selectItem(item?.id);
+            if (currentItemSelected !== item?.id) selectItem(item?.id);
+
+            if (!hasChildren) {
+              console.log({closeMobileMenu});
+              closeMobileMenu && closeMobileMenu();
+              router.push(item?.route || "#");
             }
-            !hasChildren && router.push(item?.route || '#');
-            if (item?.route) {
-              setCurrentItemSelected(item?.id);
-            }
+
+            if (item?.route) setCurrentItemSelected(item?.id);
           }}
           subtitle={
             hasChildren ? (
@@ -96,14 +104,20 @@ const MenuItemsComponent = ({
           }
           active={item?.selected}
           className={
-            'menuListItem ' + (!hasChildren && item?.selected ? '!pointer-events-none ' : '')
+            "menuListItem " +
+            (!hasChildren && item?.selected ? "!pointer-events-none " : "")
           }
           style={{
             paddingLeft: `${level}rem`,
           }}
         />
         {hasChildren && item?.selected && (
-          <MenuItemsComponent menuItems={item?.items} parentData={item} level={level + 1} />
+          <MenuItemsComponent
+            menuItems={item?.items}
+            parentData={item}
+            level={level + 1}
+            closeMobileMenu={closeMobileMenu}
+          />
         )}
       </Fragment>
     );

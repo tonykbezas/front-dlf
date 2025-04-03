@@ -1,4 +1,5 @@
-import { IDivElementProps, IHeaderElementProps, ILinkElementProps } from "@interfaces/global.interface";
+import { IDivElementProps, IHeaderElementProps } from "@interfaces/global.interface";
+import { ISafeArea } from "@templates/templates.interface";
 import { MenuItem } from "primereact/menuitem";
 import { Dispatch, SetStateAction } from "react";
 
@@ -11,4 +12,5 @@ export interface MainHeaderComponentProps {
   breadCrumbTitles?: MenuItem[] | undefined;
   setShowMobileMenu: Dispatch<SetStateAction<boolean>>;
   showMobileMenu: boolean;
+  insets: ISafeArea;
 }
