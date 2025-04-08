@@ -37,13 +37,28 @@ export const useMutationSignup = ({ onSuccess, onError }: IUseQueryProps) => {
   });
 };
 
-export const useMutationRefreshToken = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationRefreshToken = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<IRefreshTokenPayloadProps>) =>
       AxiosAuthRepository.refreshToken(
         queryHookData?.payload!,
         queryHookData?.serviceOptions
       ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};
+
+export const useMutationLogout = ({ onSuccess, onError }: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (queryHookData: IQueryHookProps<{}>) =>
+      AxiosAuthRepository.logout(queryHookData?.serviceOptions),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },

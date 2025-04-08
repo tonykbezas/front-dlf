@@ -1,7 +1,13 @@
-import _axios from './axios-config/axios-instance';
-import { IHttpResponse } from '@interfaces/global.interface';
-import { showMessageNotification } from './axios-config/response.interceptor';
-import { IAxiosQueryProps, IQueryProps } from './axios.interfaces';
+import _axios from "./axios-config/axios-instance";
+import { IHttpResponse } from "@interfaces/global.interface";
+import { showMessageAxiosNotification } from "./axios-config/response.interceptor";
+import {
+  IAxiosQueryProps,
+  IQueryProps,
+  IShowCustomMessage,
+} from "./axios.interfaces";
+import { _globalToastRef } from "@contexts/toast.context";
+import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
 
 class AxiosAdapterService {
   static generateEndpointURL<IQueryParamsProps>({
@@ -19,23 +25,35 @@ class AxiosAdapterService {
     showAlerMessage,
     successResponse,
     errorResponse,
+    customMessage,
   }: {
     showAlerMessage?: boolean;
     successResponse?: IHttpResponse;
     errorResponse?: IHttpResponse;
+    customMessage?: IShowCustomMessage;
   }) {
     if (showAlerMessage) {
+      if (customMessage) {
+        _globalToastRef?.current?.show({
+          ...customMessage,
+          severity: customMessage.severity,
+          summary: customMessage.summary,
+          detail: customMessage.detail,
+          life: ToastMessageDefaultProps.LIFE,
+        });
+        return;
+      }
       successResponse &&
-        showMessageNotification({
+        showMessageAxiosNotification({
           axiosResponseData: successResponse,
-          severityMessage: 'success',
-          summaryDescription: 'Éxito',
+          severityMessage: "success",
+          summaryDescription: "Éxito",
         });
       errorResponse &&
-        showMessageNotification({
+        showMessageAxiosNotification({
           axiosResponseData: errorResponse,
-          severityMessage: 'error',
-          summaryDescription: 'Error',
+          severityMessage: "error",
+          summaryDescription: "Error",
         });
     }
   }
@@ -45,17 +63,20 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
       const response = await _axios.get(endpointFullURL);
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
@@ -66,17 +87,23 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
-      const response = await _axios.post(endpointFullURL, serviceProps?.payload);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const response = await _axios.post(
+        endpointFullURL,
+        serviceProps?.payload
+      );
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
@@ -87,59 +114,83 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
-      const response = await _axios.postForm(endpointFullURL, serviceProps?.formData);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const response = await _axios.postForm(
+        endpointFullURL,
+        serviceProps?.formData
+      );
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
   }
 
-  static async patchWithQueryParamsAndPayload<IPayloadProps, IQueryParamsProps>({
+  static async patchWithQueryParamsAndPayload<
+    IPayloadProps,
+    IQueryParamsProps
+  >({
     queryProps,
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
-      const response = await _axios.patch(endpointFullURL, serviceProps?.payload);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const response = await _axios.patch(
+        endpointFullURL,
+        serviceProps?.payload
+      );
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
   }
 
-  static async patchWithQueryParamsAndFormdata<IPayloadProps, IQueryParamsProps>({
+  static async patchWithQueryParamsAndFormdata<
+    IPayloadProps,
+    IQueryParamsProps
+  >({
     queryProps,
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
-      const response = await _axios.patchForm(endpointFullURL, serviceProps?.formData);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const response = await _axios.patchForm(
+        endpointFullURL,
+        serviceProps?.formData
+      );
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
@@ -150,17 +201,20 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
       const response = await _axios.put(endpointFullURL, serviceProps?.payload);
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
@@ -171,17 +225,23 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
-      const response = await _axios.putForm(endpointFullURL, serviceProps?.formData);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const response = await _axios.putForm(
+        endpointFullURL,
+        serviceProps?.formData
+      );
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
@@ -192,17 +252,20 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
       const response = await _axios.delete(endpointFullURL);
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }
@@ -213,17 +276,20 @@ class AxiosAdapterService {
     serviceProps,
   }: IAxiosQueryProps<IQueryParamsProps, IPayloadProps>) {
     try {
-      const endpointFullURL = this.generateEndpointURL<IQueryParamsProps>(queryProps);
+      const endpointFullURL =
+        this.generateEndpointURL<IQueryParamsProps>(queryProps);
       const response = await _axios.options(endpointFullURL);
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         successResponse: response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       return response?.data;
     } catch (error: any) {
       this.validateShowAlertMessage({
         showAlerMessage: serviceProps?.options?.showAlertMessage,
         errorResponse: error?.response?.data,
+        customMessage: serviceProps?.options?.customMessage,
       });
       throw error?.response?.data;
     }

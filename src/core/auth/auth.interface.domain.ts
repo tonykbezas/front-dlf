@@ -38,4 +38,7 @@ export type IRepositoryProps = {
     refreshTokenPayload: IRefreshTokenPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<any>;
+  logout(
+    serviceAxiosOptions?: IAxiosOptionsProps,
+  ): Promise<any>;
 };

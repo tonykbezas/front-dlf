@@ -13,4 +13,5 @@ export interface MainHeaderComponentProps {
   setShowMobileMenu: Dispatch<SetStateAction<boolean>>;
   showMobileMenu: boolean;
   insets: ISafeArea;
+  logout?: () => void;
 }

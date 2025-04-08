@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { useAppState } from "@contexts/app-state.context";
 import SummaryProfileCardComponent from "@molecules/cards/summary-profile-card.component";
 import { useHistory } from "react-router";
+import { useSession } from "@contexts/session.context";
 
 export const MainHeaderComponent = ({
   headerProps,
@@ -18,6 +19,7 @@ export const MainHeaderComponent = ({
   showMobileMenu,
   setShowMobileMenu,
   insets,
+  logout,
 }: MainHeaderComponentProps) => {
   const history = useHistory();
   const { platform } = useAppState();
@@ -68,6 +70,7 @@ export const MainHeaderComponent = ({
           <SummaryProfileCardComponent
             rolProfileText={"Administrador"}
             nameProfileText={"Jonathan Caiza"}
+            logout={() => logout && logout()}
           />
         </>
       )}
@@ -80,7 +83,7 @@ export const MainHeaderComponent = ({
       style={{
         paddingTop: `${insets.top}px`,
         // paddingBottom: `${insets.bottom}px`,
-        paddingBottom: '1rem',
+        paddingBottom: "1rem",
         paddingLeft: `${insets.left}px`,
         // paddingRight: `${insets.right}px`,
       }}
@@ -120,7 +123,10 @@ export const MainHeaderComponent = ({
           }
         />
         <NavbarMenuComponent closeMobileMenu={() => setShowMobileMenu(false)} />
-        <SummaryProfileCardComponent />
+        <SummaryProfileCardComponent
+          rolProfileText={"Administrador"}
+          nameProfileText={"Jonathan Caiza"}
+        />
       </Page>
     </Panel>
   );

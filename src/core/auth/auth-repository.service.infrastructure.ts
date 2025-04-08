@@ -64,4 +64,20 @@ export const AxiosAuthRepository: IRepositoryProps = class {
       throw error;
     }
   }
+
+  static async logout(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ILoginResponseProps> {
+    try {
+      const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
+        queryProps: { endpoint: `${this._API}/singout` },
+        serviceProps: {
+          options: serviceAxiosOptions,
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  }
 };
