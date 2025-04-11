@@ -25,16 +25,16 @@ Para construir la imagen de Docker, navega hasta la raíz de tu proyecto y ejecu
 
 ```bash
 # Build docker
-docker build -t front-deleyf:1.0.1 -f deploy/dockerfile .
+docker build -t front-deleyf:1.0.2 -f deploy/dockerfile .
 
 # Run docker
-docker run -d -p 80:80 -e VITE_API_URL=http://44.199.46.112:3000 -e NODE_TLS_REJECT_UNAUTHORIZED=0 --name front-deleyf front-deleyf:1.0.1
+docker run -d -p 80:80 -e VITE_API_URL=http://44.199.46.112:3000 -e NODE_TLS_REJECT_UNAUTHORIZED=0 --name front-deleyf front-deleyf:1.0.2
 
 # Remove docker container
 docker rm front-deleyf
 
 # Push docker image
-docker push front-deleyf:1.0.1
+docker push front-deleyf:1.0.2
 ```
 
 ### 2. Construir la Imagen de Docker Deploy
@@ -46,13 +46,13 @@ Para construir la imagen de Docker, navega hasta la raíz de tu proyecto y ejecu
 aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 091548965793.dkr.ecr.us-east-1.amazonaws.com
 
 # Build docker
-docker build -t front-deleyf:1.0.1 -f deploy/dockerfile .
+docker build -t front-deleyf:1.0.2 -f deploy/dockerfile .
 
 # Tag create
-docker tag front-deleyf:1.0.1 091548965793.dkr.ecr.us-east-1.amazonaws.com/front-deleyf:1.0.1
+docker tag front-deleyf:1.0.2 091548965793.dkr.ecr.us-east-1.amazonaws.com/front-deleyf:1.0.2
 
 # Push docker image
-docker push 091548965793.dkr.ecr.us-east-1.amazonaws.com/front-deleyf:1.0.1
+docker push 091548965793.dkr.ecr.us-east-1.amazonaws.com/front-deleyf:1.0.2
 ```
 
 ### 3. Running the app
