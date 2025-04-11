@@ -126,6 +126,7 @@ export const MainHeaderComponent = ({
         <SummaryProfileCardComponent
           rolProfileText={"Administrador"}
           nameProfileText={"Jonathan Caiza"}
+          logout={() => logout && logout()}
         />
       </Page>
     </Panel>

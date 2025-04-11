@@ -96,8 +96,8 @@ const SummaryProfileCardComponent = ({
                         className: "p-menuitem-link !pt-[0.5rem] !pb-[0.5rem]",
                         onClick: (e: any) => {
                           logout && logout();
-                          profileMenu.current &&
-                            profileMenu?.current?.toggle(e);
+                          profileMenu?.current &&
+                            profileMenu.current.toggle(e);
                         },
                       }}
                       textComponentProps={{
