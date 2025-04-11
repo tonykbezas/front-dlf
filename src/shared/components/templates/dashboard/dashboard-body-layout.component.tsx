@@ -95,7 +95,7 @@ const DashboardDesktopLayoutComponent = ({
           setShowMobileMenu={setShowMobileMenu}
           showMobileMenu={showMobileMenu}
           insets={insets}
-          logout={() => logout()}
+          logout={() => logout && logout()}
         />
       )}
       {((hideMenu && platform === "web") ||
