@@ -12,6 +12,7 @@ import { appInformation } from "@constants/app.constants";
 import SummaryProfileCardComponent from "@molecules/cards/summary-profile-card.component";
 import { useIonRouter } from "@ionic/react";
 import { useAppState } from "@contexts/app-state.context";
+import { useSession } from "@contexts/session.context";
 
 const DashboardDesktopLayoutComponent = ({
   children,
@@ -32,7 +33,8 @@ const DashboardDesktopLayoutComponent = ({
   } = useAppState();
   const [loading, setLoading] = useState(false);
   const router = useIonRouter();
-  const session = true;
+  const { session, logout, loadingSession } = useSession();
+  // const session = true;
 
   // useEffect(() => {
   //   update();
@@ -57,7 +59,7 @@ const DashboardDesktopLayoutComponent = ({
   //   }
   // }, [session, status]);
 
-  return session && !loading ? (
+  return (
     <>
       {/* {showLoadingCoversScreen && (
         <ProgressSpinnerComponent
@@ -93,6 +95,7 @@ const DashboardDesktopLayoutComponent = ({
           setShowMobileMenu={setShowMobileMenu}
           showMobileMenu={showMobileMenu}
           insets={insets}
+          logout={() => logout()}
         />
       )}
       {((hideMenu && platform === "web") ||
@@ -165,14 +168,15 @@ const DashboardDesktopLayoutComponent = ({
       </main>
       <MenuSvgSprite />
     </>
-  ) : (
-    <ProgressSpinnerComponent
-      progressSpinnerContainerProps={{
-        className:
-          "w-screen h-screen flex justify-center items-center flex-col gap-2",
-      }}
-      showMessage={true}
-    />
   );
+  //  : (
+  //   <ProgressSpinnerComponent
+  //     progressSpinnerContainerProps={{
+  //       className:
+  //         "w-screen h-screen flex justify-center items-center flex-col gap-2",
+  //     }}
+  //     showMessage={true}
+  //   />
+  // );
 };
 export default DashboardDesktopLayoutComponent;

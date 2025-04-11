@@ -9,6 +9,7 @@ import { StorageService } from "@core/storage/storage-repository.service.infrast
 import { ILoginPayloadProps } from "@core/auth/auth.interface.domain";
 import {
   useMutationLogin,
+  useMutationLogout,
   useMutationRefreshToken,
 } from "@core/auth/use-queries.hook.application";
 
@@ -45,6 +46,9 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
 
   const { mutateAsync: asyncMutateSignin, isPending: isPendingSignin } =
     useMutationLogin({});
+
+  const { mutateAsync: asyncMutateLogout, isPending: isPendingLogout } =
+    useMutationLogout({});
 
   const {
     mutateAsync: asyncMutateRefreshToken,
@@ -94,19 +98,46 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
     setSessionState(newSession);
   };
 
-  const logout = async () => {
+  const cleanSession = () => {
+    setLoadingSession(true);
     setIsAuthenticated(false);
     setSession(null);
-    setLoadingSession(false);
+    setTimeout(() => {
+      setLoadingSession(false);
+    }, 500);
+  };
+
+  const logout = async () => {
+    // setLoadingSession(true);
+    // setIsAuthenticated(false);
+    // setSession(null);
+    // setTimeout(() => {
+    //   setLoadingSession(false);
+    // }, 500);
+    try {
+      const response = await asyncMutateLogout({
+        serviceOptions: {
+          showAlertMessage: true,
+          customMessage: {
+            severity: 'success',
+            summary: 'Sesión cerrada exitosamente'
+          }
+        },
+      });
+      cleanSession();
+    } catch (error) {
+      cleanSession();
+    }
   };
 
   const refreshAccessToken = async (
     _refreshToken: string | null | undefined
   ) => {
     if (!_refreshToken) {
-      logout();
+      cleanSession();
       return;
     }
+
     try {
       const response = await asyncMutateRefreshToken({
         payload: { refreshToken: _refreshToken },
@@ -116,20 +147,17 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       const newSession = { ...session, ...response };
       setSession(newSession);
       scheduleTokenRefresh(newSession);
-      console.log("Token is refreshed.");
+      // console.log("Token is refreshed.");
       setLoadingSession(false);
     } catch (error) {
-      console.error("Error al renovar token:", error);
+      // console.error("Error al renovar token:", error);
       logout();
     }
   };
 
   const scheduleTokenRefresh = (sessionData: SessionData) => {
-    const currentTime = Date.now() / 1000;
-    const timeToExpire = sessionData.expiresIn - currentTime;
-
-    if (timeToExpire < 300) {
-      const refreshTime = timeToExpire * 1000 - 300000;
+    if (sessionData.expiresIn < 300) {
+      const refreshTime = sessionData.expiresIn * 1000 - 300000;
       setTimeout(
         () => refreshAccessToken(sessionData.refreshToken),
         refreshTime

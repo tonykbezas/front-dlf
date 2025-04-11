@@ -62,6 +62,12 @@ const AppLayoutComponent = () => {
       </Switch>
     );
   }, [isAuthenticated]);
+  
+  // useEffect(()=>{
+  //   console.log({loadingSession});
+  // },[
+  //   isAuthenticated
+  // ]);
 
   return (
     <KonstaProvider theme="material" dark={false}>
