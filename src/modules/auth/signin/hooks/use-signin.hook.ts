@@ -43,21 +43,13 @@ export const useSignin = (): ISigninSaveProps => {
       password: formData.password,
     };
 
-    const loginResponse = await login(loginPayload);
-    console.log({ loginResponse });
+    login(loginPayload).then(() => {
+      setLoadingSession(true);
+      history.push("/");
+    });
   };
 
   const onSubmitSignin = useFormSignin.handleSubmit(handleSubmitSignin);
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      setLoadingSession(true);
-      setTimeout(() => {
-        history.push("/");
-        setLoadingSession(false);
-      }, 300);
-    }
-  }, [isAuthenticated]);
 
   return {
     useFormSignin,

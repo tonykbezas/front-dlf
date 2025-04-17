@@ -6,31 +6,27 @@ import {
   ReactNode,
 } from "react";
 import { StorageService } from "@core/storage/storage-repository.service.infrastructure";
-import { ILoginPayloadProps } from "@core/auth/auth.interface.domain";
+import {
+  ILoginPayloadProps,
+  ISessionDataProps,
+} from "@core/auth/auth.interface.domain";
 import {
   useMutationLogin,
   useMutationLogout,
   useMutationRefreshToken,
 } from "@core/auth/use-queries.hook.application";
 
-interface SessionData {
-  accessToken: string;
-  refreshToken: string;
-  expiresIn: number;
-  refreshExpiresIn: number;
-  tokenType: string;
-  sessionState: string;
-  scope: string;
-}
-
 interface AuthContextType {
-  session: SessionData | null;
+  session: ISessionDataProps | null;
   isAuthenticated: boolean;
   loadingSession: boolean;
   setLoadingSession: React.Dispatch<React.SetStateAction<boolean>>;
   setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>;
   login: (loginPayload: ILoginPayloadProps) => Promise<boolean>;
-  logout: () => void;
+  logout: () => Promise<void>;
+  refreshAccessToken: (
+    _refreshToken: string | null | undefined
+  ) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -39,7 +35,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
   const [loadingSession, setLoadingSession] = useState(true);
-  const [session, setSessionState] = useState<SessionData | null>(null);
+  const [session, setSessionState] = useState<ISessionDataProps | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(
     session ? true : false
   );
@@ -55,16 +51,6 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
     isPending: isPendingRefreshToken,
   } = useMutationRefreshToken({});
 
-  useEffect(() => {
-    setLoadingSession(true);
-    loadSession();
-  }, []);
-
-  const loadSession = async () => {
-    const refreshToken = await StorageService.getItem<string>("refreshToken");
-    refreshAccessToken(refreshToken);
-  };
-
   const login = async (loginPayload: ILoginPayloadProps) => {
     try {
       const response = await asyncMutateSignin({
@@ -73,22 +59,22 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
           showAlertMessage: true,
         },
       });
-      setSession(response);
+      await setSession(response);
+
       return true;
     } catch (error) {
       return false;
     }
   };
 
-  const setSession = async (newSession: SessionData | null) => {
+  const setSession = async (newSession: ISessionDataProps | null) => {
     if (newSession) {
       const refreshTokenEncripted = newSession?.refreshToken;
       const accesTokenEncripted = newSession?.accessToken;
-      await StorageService.setItem<string>(
-        "refreshToken",
-        refreshTokenEncripted
-      );
-      await StorageService.setItem<string>("accessToken", accesTokenEncripted);
+      const userData = newSession?.user;
+      await StorageService.setItem("id", userData?.userId);
+      await StorageService.setItem<string>("1", refreshTokenEncripted);
+      await StorageService.setItem<string>("0", accesTokenEncripted);
       scheduleTokenRefresh(newSession);
       setIsAuthenticated(true);
     } else {
@@ -96,6 +82,9 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       await StorageService.clear();
     }
     setSessionState(newSession);
+    setTimeout(() => {
+      setLoadingSession(false);
+    }, 5000);
   };
 
   const cleanSession = () => {
@@ -108,20 +97,14 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   };
 
   const logout = async () => {
-    // setLoadingSession(true);
-    // setIsAuthenticated(false);
-    // setSession(null);
-    // setTimeout(() => {
-    //   setLoadingSession(false);
-    // }, 500);
     try {
-      const response = await asyncMutateLogout({
+      await asyncMutateLogout({
         serviceOptions: {
           showAlertMessage: true,
           customMessage: {
-            severity: 'success',
-            summary: 'Sesión cerrada exitosamente'
-          }
+            severity: "success",
+            summary: "Sesión cerrada exitosamente",
+          },
         },
       });
       cleanSession();
@@ -144,18 +127,28 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
         serviceOptions: { showAlertMessage: false },
       });
 
-      const newSession = { ...session, ...response };
+      const userId = await StorageService.getItem("id");
+      const newSession = {
+        ...session,
+        user: {
+          ...session?.user,
+          userId,
+        },
+        ...response,
+      };
+
       setSession(newSession);
-      scheduleTokenRefresh(newSession);
+      // scheduleTokenRefresh(newSession);
+
       // console.log("Token is refreshed.");
-      setLoadingSession(false);
+      // setLoadingSession(false);
     } catch (error) {
       // console.error("Error al renovar token:", error);
       logout();
     }
   };
 
-  const scheduleTokenRefresh = (sessionData: SessionData) => {
+  const scheduleTokenRefresh = (sessionData: ISessionDataProps) => {
     if (sessionData.expiresIn < 300) {
       const refreshTime = sessionData.expiresIn * 1000 - 300000;
       setTimeout(
@@ -164,6 +157,22 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       );
     }
   };
+
+  const validateSession = async () => {
+    console.log('validate sesion');
+    const userId = await StorageService.getItem("id");
+    const refreshToken = await StorageService.getItem<string>("1");
+    const accessToken = await StorageService.getItem<string>("0");
+    if (!userId || !refreshToken || !accessToken) {
+      setLoadingSession(false);
+    } else {
+      setIsAuthenticated(true);
+    }
+  };
+
+  useEffect(() => {
+    validateSession();
+  }, []);
 
   return (
     <AuthContext.Provider
@@ -175,6 +184,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
         setIsAuthenticated,
         login,
         logout,
+        refreshAccessToken,
       }}
     >
       {children}

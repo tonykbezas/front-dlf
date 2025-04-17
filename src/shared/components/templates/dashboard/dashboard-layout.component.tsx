@@ -42,7 +42,7 @@ const DashboardLayoutComponent = ({ children }: { children: ReactNode }) => {
     }`;
   }, [platform, hideMenu, hydrated]);
 
-  return isPlatform("android") ? (
+  return isPlatform("android") && platform !== "web"? (
     <>
       <div
         style={{

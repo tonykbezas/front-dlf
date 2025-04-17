@@ -1,8 +1,8 @@
 import { Capacitor } from "@capacitor/core";
 import { menuData } from "@dataTest/menu-items.data";
-import { userDataTest } from "@dataTest/user.data";
 import { useMediaQueryStyle } from "@utils/helpers/use-media-query-style.hook";
 import React, { createContext, useContext, useState } from "react";
+import { IUserProps } from "@core/user/user.interface.domain";
 
 export interface ITitlesPathProps {
   title: string;
@@ -53,9 +53,9 @@ export interface IAppStateContextProps {
   setCurrentItemSelected: React.Dispatch<
     React.SetStateAction<string | undefined>
   >;
-  userData: typeof userDataTest | undefined;
+  userData: IUserProps | undefined | null;
   setUserData: React.Dispatch<
-    React.SetStateAction<typeof userDataTest | undefined>
+    React.SetStateAction<IUserProps | undefined | null>
   >;
 }
 
@@ -84,14 +84,12 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
   const [pathItems, setPathItems] = useState<Record<string, boolean>>({});
   const [menuItemIdSelected, setMenuItemIdSelected] = useState<string>();
   const [currentItemSelected, setCurrentItemSelected] = useState<string>();
-  const [userData, setUserData] = useState<typeof userDataTest | undefined>(
-    userDataTest
-  );
+  const [userData, setUserData] = useState<IUserProps | undefined | null>();
 
   const [hideMenu, setHideMenu] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-
-  const toggleMenuItem = ({ type, key, parentKey }: IToggleMenuItem) => {
+ 
+  const toggleMenuItem = ({ type, key }: IToggleMenuItem) => {
     if (type === "path") {
       setOpenItems({});
       setPathItems((prev) => {

@@ -11,6 +11,7 @@ export interface ICatalogValueProps {
   code: string;
   description: string;
   catalogTypeCode: string;
+  value?: string;
   status?: string;
 }
 

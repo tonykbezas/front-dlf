@@ -34,6 +34,7 @@ const SummaryProfileCardComponent = ({
   logout?: () => void;
 }): JSX.Element => {
   const profileMenu = useRef<TieredMenu | undefined>(null);
+
   return (
     <div
       {...summaryProfileCardComponentContianerProps}
@@ -66,7 +67,7 @@ const SummaryProfileCardComponent = ({
           <span
             {...nameProfileProps}
             className={
-              nameProfileProps?.className ?? "font-bold overflow-auto min-w-max"
+              nameProfileProps?.className ?? "font-bold w-[150px] whitespace-nowrap overflow-hidden text-ellipsis"
             }
           >
             {nameProfileText || "Invitado"}
@@ -74,7 +75,7 @@ const SummaryProfileCardComponent = ({
           <span
             {...rolProfileProps}
             className={
-              rolProfileProps?.className ?? "text-sm overflow-auto min-w-max"
+              rolProfileProps?.className ?? "text-sm w-[150px] whitespace-nowrap overflow-hidden text-ellipsis"
             }
           >
             {rolProfileText || "Invitado"}

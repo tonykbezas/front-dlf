@@ -1,18 +1,26 @@
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 
 export interface ILoginPayloadProps {
   username: string;
   password: string;
 }
 
-export interface ILoginResponseProps {
+export interface IUserSessionDataProps {
+  fullname: string | null;
+  identityNumber: string | null;
+  name: string | null;
+  status: string | null;
+  surname: string | null;
+  userId: string | null;
+  username: string | null;
+}
+
+export interface ISessionDataProps {
   accessToken: string;
+  refreshToken: string;
   expiresIn: number;
   refreshExpiresIn: number;
-  refreshToken: string;
-  tokenType: string;
-  sessionState: string;
-  scope: string;
+  user?: IUserSessionDataProps | null;
 }
 
 export interface ISingupPayloadProps {
@@ -28,17 +36,15 @@ export interface IRefreshTokenPayloadProps {
 export type IRepositoryProps = {
   login(
     loginPayload: ILoginPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ILoginResponseProps>;
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ISessionDataProps>;
   signup(
     signupPayload: ISingupPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any>;
   refreshToken(
     refreshTokenPayload: IRefreshTokenPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any>;
-  logout(
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<any>;
+  logout(serviceAxiosOptions?: IAxiosOptionsProps): Promise<any>;
 };
