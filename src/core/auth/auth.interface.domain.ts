@@ -1,5 +1,15 @@
 import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 
+export interface ISignupPayloadProps {
+  identityTypeId: number;
+  identityNumber: string;
+  name: string;
+  surname?: string;
+  fullname: string;
+  username: string;
+  password: string;
+}
+
 export interface ILoginPayloadProps {
   username: string;
   password: string;
@@ -23,12 +33,6 @@ export interface ISessionDataProps {
   user?: IUserSessionDataProps | null;
 }
 
-export interface ISingupPayloadProps {
-  email: string;
-  identificationTypeCode: string;
-  password: string;
-}
-
 export interface IRefreshTokenPayloadProps {
   refreshToken: string;
 }
@@ -39,7 +43,7 @@ export type IRepositoryProps = {
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<ISessionDataProps>;
   signup(
-    signupPayload: ISingupPayloadProps,
+    signupPayload: ISignupPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any>;
   refreshToken(

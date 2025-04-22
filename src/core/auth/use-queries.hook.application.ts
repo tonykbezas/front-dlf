@@ -4,7 +4,7 @@ import { AxiosAuthRepository } from "./auth-repository.service.infrastructure";
 import {
   ILoginPayloadProps,
   IRefreshTokenPayloadProps,
-  ISingupPayloadProps,
+  ISignupPayloadProps,
 } from "./auth.interface.domain";
 
 export const useMutationLogin = ({ onSuccess, onError }: IUseQueryProps) => {
@@ -24,7 +24,7 @@ export const useMutationLogin = ({ onSuccess, onError }: IUseQueryProps) => {
 
 export const useMutationSignup = ({ onSuccess, onError }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<ISingupPayloadProps>) =>
+    mutationFn: (queryHookData: IQueryHookProps<ISignupPayloadProps>) =>
       AxiosAuthRepository.signup(
         queryHookData?.payload!,
         queryHookData?.serviceOptions

@@ -8,34 +8,6 @@ import TitleDescriptionComponent from '@molecules/textset/title-description.comp
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { UseFormReturn } from 'react-hook-form';
 import { IElectronicDocumentFormDataProps } from '../hooks/use-bill-document.hook';
-// import { IClientTaxDocumentFormDataProps } from '../hooks/use-client-tax-document.hook';
-
-const optionsList = [
-  {
-    id: 1,
-    name: 'Ab',
-  },
-  {
-    id: 2,
-    name: 'Bc ',
-  },
-  {
-    id: 3,
-    name: 'Cd',
-  },
-  {
-    id: 4,
-    name: 'De',
-  },
-  {
-    id: 5,
-    name: 'ef',
-  },
-  {
-    id: 6,
-    name: 'fgh',
-  },
-];
 
 const ClientSectionComponent = ({
   isWebPlatform,

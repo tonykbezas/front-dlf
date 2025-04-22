@@ -6,6 +6,7 @@ import { ToastMessageDefaultProps } from "@constants/default-properties/toast-de
 import { _globalToastRef } from "@contexts/toast.context";
 import { IHttpResponse } from "@interfaces/global.interface";
 import { AxiosInstance } from "axios";
+import { MessageListComponent } from "../../../shared/components/atoms/lists/messages-list.component";
 
 export interface IAxiosResponse {
   axiosResponseData: IHttpResponse<unknown>;
@@ -52,8 +53,10 @@ export const showMessageAxiosNotification = ({
   _globalToastRef?.current?.show({
     severity: severityMessage,
     summary: summaryDescription || "",
-    detail: message,
-    life: ToastMessageDefaultProps.LIFE,
+    detail: Array.isArray(message)
+      ? MessageListComponent({ messages: message })
+      : message,
+    life: ToastMessageDefaultProps.LIFE * 1000,
   });
 };
 

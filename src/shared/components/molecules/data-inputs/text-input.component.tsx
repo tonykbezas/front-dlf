@@ -14,7 +14,7 @@ const TextInputComponent = ({
     <div
       {...componentContainerProps}
       className={
-        componentContainerProps?.className || `${!onlyInput && 'grid-column '} flex flex-col gap-px`
+        componentContainerProps?.className || `${!onlyInput ? 'grid-column ' : ' '} flex flex-col gap-px`
       }
     >
       <TextComponent

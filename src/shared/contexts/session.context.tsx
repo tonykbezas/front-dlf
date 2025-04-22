@@ -9,11 +9,13 @@ import { StorageService } from "@core/storage/storage-repository.service.infrast
 import {
   ILoginPayloadProps,
   ISessionDataProps,
+  ISignupPayloadProps,
 } from "@core/auth/auth.interface.domain";
 import {
   useMutationLogin,
   useMutationLogout,
   useMutationRefreshToken,
+  useMutationSignup,
 } from "@core/auth/use-queries.hook.application";
 
 interface AuthContextType {
@@ -23,6 +25,7 @@ interface AuthContextType {
   setLoadingSession: React.Dispatch<React.SetStateAction<boolean>>;
   setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>;
   login: (loginPayload: ILoginPayloadProps) => Promise<boolean>;
+  signup: (signupPayload: ISignupPayloadProps) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshAccessToken: (
     _refreshToken: string | null | undefined
@@ -40,8 +43,13 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
     session ? true : false
   );
 
-  const { mutateAsync: asyncMutateSignin, isPending: isPendingSignin } =
+  const { mutateAsync: asyncMutateLogin, isPending: isPendingLogin } =
     useMutationLogin({});
+
+    
+  const { mutateAsync: asyncMutateSignup, isPending: isPendingSignup } =
+  useMutationSignup({});
+
 
   const { mutateAsync: asyncMutateLogout, isPending: isPendingLogout } =
     useMutationLogout({});
@@ -52,8 +60,9 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   } = useMutationRefreshToken({});
 
   const login = async (loginPayload: ILoginPayloadProps) => {
+    console.log('login');
     try {
-      const response = await asyncMutateSignin({
+      const response = await asyncMutateLogin({
         payload: loginPayload,
         serviceOptions: {
           showAlertMessage: true,
@@ -62,6 +71,26 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       await setSession(response);
 
       return true;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  const signup = async (signinPayload: ISignupPayloadProps) => {
+    console.log('signup');
+    try {
+      const response = await asyncMutateSignup({
+        payload: signinPayload,
+        serviceOptions: {
+          showAlertMessage: true,
+        },
+      });
+      
+      console.log({response});
+      return await login({
+        username: signinPayload.username,
+        password: signinPayload.password,
+      });
     } catch (error) {
       return false;
     }
@@ -159,7 +188,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   };
 
   const validateSession = async () => {
-    console.log('validate sesion');
+    console.log("validate sesion");
     const userId = await StorageService.getItem("id");
     const refreshToken = await StorageService.getItem<string>("1");
     const accessToken = await StorageService.getItem<string>("0");
@@ -183,6 +212,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
         setLoadingSession,
         setIsAuthenticated,
         login,
+        signup,
         logout,
         refreshAccessToken,
       }}

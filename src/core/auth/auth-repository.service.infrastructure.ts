@@ -5,7 +5,7 @@ import {
   ISessionDataProps,
   IRefreshTokenPayloadProps,
   IRepositoryProps,
-  ISingupPayloadProps,
+  ISignupPayloadProps,
 } from "./auth.interface.domain";
 
 export const AxiosAuthRepository: IRepositoryProps = class {
@@ -30,12 +30,12 @@ export const AxiosAuthRepository: IRepositoryProps = class {
   }
 
   static async signup(
-    signupPayload: ISingupPayloadProps,
+    signupPayload: ISignupPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/signup` },
+        queryProps: { endpoint: `${this._API}/singup` },
         serviceProps: {
           payload: signupPayload,
           options: serviceAxiosOptions,
