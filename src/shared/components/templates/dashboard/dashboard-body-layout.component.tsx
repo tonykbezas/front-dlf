@@ -10,6 +10,7 @@ import { appInformation } from "@constants/app.constants";
 import SummaryProfileCardComponent from "@molecules/cards/summary-profile-card.component";
 import { useAppState } from "@contexts/app-state.context";
 import { useSession } from "@contexts/session.context";
+import { useIonRouter } from "@ionic/react";
 
 const DashboardDesktopLayoutComponent = ({
   children,
@@ -27,6 +28,7 @@ const DashboardDesktopLayoutComponent = ({
   } = useAppState();
   const { logout } = useSession();
   const { userData } = useAppState();
+  const router = useIonRouter();
 
   return (
     <>
@@ -49,15 +51,20 @@ const DashboardDesktopLayoutComponent = ({
         <Navbar
           className="relative"
           title={
-            <a href={appInformation?.rootPath || "/"}>
-              <TextComponent
-                textType="h1"
-                text="Deleyf"
-                textProps={{
-                  className: `${platform === "web" ? "logo" : "small-logo"}`,
-                }}
-              />
-            </a>
+            // <a href={appInformation?.rootPath || "/"}>
+            <TextComponent
+              textType="h1"
+              text="Deleyf"
+              textProps={{
+                className: `${
+                  platform === "web" ? "logo" : "small-logo "
+                } hover:bg-[var(--secondary-color-step-100)] rounded-lg py-1 px-2 hover:cursor-pointer`,
+                onClick: () => {
+                  router.push("/");
+                },
+              }}
+            />
+            // </a>
           }
           left={
             <Button
@@ -82,7 +89,9 @@ const DashboardDesktopLayoutComponent = ({
                   "flex flex-row-reverse gap-4 justify-center items-center",
               }}
               nameProfileProps={{
-                className: `font-bold ${ platform === "web" ? "min-w-max" : "w-[120px]"} whitespace-nowrap overflow-hidden text-ellipsis text-right ${
+                className: `font-bold ${
+                  platform === "web" ? "min-w-max" : "w-[120px]"
+                } whitespace-nowrap overflow-hidden text-ellipsis text-right ${
                   platform === "web" ? "" : "text-sm"
                 }`,
               }}
@@ -93,7 +102,9 @@ const DashboardDesktopLayoutComponent = ({
                 (userData?.userDetail?.surname || userData?.username || "")
               }
               rolProfileProps={{
-                className: `text-sm ${ platform === "web" ? "min-w-max" : "w-[120px]"} whitespace-nowrap overflow-hidden text-ellipsis text-right ${
+                className: `text-sm ${
+                  platform === "web" ? "min-w-max" : "w-[120px]"
+                } whitespace-nowrap overflow-hidden text-ellipsis text-right ${
                   platform === "web" ? "" : "text-xs"
                 }`,
               }}

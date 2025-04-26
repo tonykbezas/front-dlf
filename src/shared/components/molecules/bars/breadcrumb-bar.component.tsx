@@ -1,5 +1,6 @@
-import TextComponent from '@atoms/texts/text.component';
-import { ITitlesPathProps } from '@contexts/app-state.context';
+import TextComponent from "@atoms/texts/text.component";
+import { ITitlesPathProps } from "@contexts/app-state.context";
+import { useIonRouter } from "@ionic/react";
 import {
   Breadcrumbs,
   BreadcrumbsCollapsed,
@@ -8,21 +9,26 @@ import {
   List,
   ListItem,
   Popover,
-} from 'konsta/react';
-import { useMemo, useRef, useState } from 'react';
+} from "konsta/react";
+import { useMemo, useRef, useState } from "react";
 
 const BreadcrumbBarComponent = ({ items }: { items?: ITitlesPathProps[] }) => {
+  const router = useIonRouter();
   const popoverTargetRef = useRef(null);
   const [popoverOpened, setPopoverOpened] = useState(false);
 
-  const startRoute = useMemo(() => (items ? items.length > 0 && items[0] : undefined), [items]);
+  const startRoute = useMemo(
+    () => (items ? items.length > 0 && items[0] : undefined),
+    [items]
+  );
   const middleRoutes = useMemo(
-    () => (items && items.length > 1 ? items?.slice(1, items.length - 1) : undefined),
-    [items],
+    () =>
+      items && items.length > 1 ? items?.slice(1, items.length - 1) : undefined,
+    [items]
   );
   const lastRoute = useMemo(
     () => (items && items.length > 1 ? items[items.length - 1] : undefined),
-    [items],
+    [items]
   );
 
   const openPopover = (targetRef: any) => {
@@ -35,25 +41,36 @@ const BreadcrumbBarComponent = ({ items }: { items?: ITitlesPathProps[] }) => {
     items && (
       <>
         <Breadcrumbs>
-          <BreadcrumbsItem className="!p-0" active={!lastRoute || lastRoute === startRoute}>
+          <BreadcrumbsItem
+            className="!p-0"
+            active={!lastRoute || lastRoute === startRoute}
+          >
             <TextComponent
-              textType={!lastRoute || lastRoute === startRoute ? 'label' : 'Link'}
+              textType="label"
               text={startRoute?.title}
               textProps={{
-                href: startRoute?.path || '#',
-                className: 'py-1 px-3 truncate',
+                onClick: () => {
+                  router.push(startRoute?.path || "#");
+                },
+                className: `py-1 px-3 truncate ${
+                  !lastRoute || lastRoute === startRoute
+                    ? ""
+                    : "hover:bg-[var(--secondary-color-step-300)] hover:cursor-pointer"
+                }`,
               }}
             />
           </BreadcrumbsItem>
-          {middleRoutes && middleRoutes?.length > 0 && lastRoute !== middleRoutes[0] && (
-            <>
-              <BreadcrumbsSeparator />
-              <BreadcrumbsCollapsed
-                className="popover-breadcrumbs-collapsed"
-                onClick={() => openPopover('.popover-breadcrumbs-collapsed')}
-              />
-            </>
-          )}
+          {middleRoutes &&
+            middleRoutes?.length > 0 &&
+            lastRoute !== middleRoutes[0] && (
+              <>
+                <BreadcrumbsSeparator />
+                <BreadcrumbsCollapsed
+                  className="popover-breadcrumbs-collapsed"
+                  onClick={() => openPopover(".popover-breadcrumbs-collapsed")}
+                />
+              </>
+            )}
           {lastRoute && lastRoute !== startRoute && (
             <>
               <BreadcrumbsSeparator />
@@ -62,7 +79,7 @@ const BreadcrumbBarComponent = ({ items }: { items?: ITitlesPathProps[] }) => {
                   textType="label"
                   text={lastRoute?.title}
                   textProps={{
-                    className: 'py-1 px-3 truncate',
+                    className: "py-1 px-3 truncate",
                   }}
                 />
               </BreadcrumbsItem>
@@ -80,7 +97,7 @@ const BreadcrumbBarComponent = ({ items }: { items?: ITitlesPathProps[] }) => {
               {middleRoutes.map((item, index) => {
                 return (
                   <ListItem
-                    key={'middleItems-' + index}
+                    key={"middleItems-" + index}
                     link
                     title={item?.title}
                     className="truncate"

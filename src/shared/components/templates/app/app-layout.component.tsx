@@ -21,6 +21,7 @@ import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.c
 import { StorageService } from "@core/storage/storage-repository.service.infrastructure";
 import { useMutationFindUserById } from "@core/user/use-queries.hook.application";
 import { useAppState } from "@contexts/app-state.context";
+import UsersModuleRoutes from "@modules/users/routes";
 
 const AppLayoutComponent = () => {
   const {
@@ -43,6 +44,7 @@ const AppLayoutComponent = () => {
       ...ProductsModuleRoutes,
       ...TaxesModuleRoutes,
       ...TransmittersModuleRoutes,
+      ...UsersModuleRoutes,
     ],
     []
   );

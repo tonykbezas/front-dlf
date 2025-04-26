@@ -26,12 +26,12 @@ export const AxiosUserRepository: IUserRepositoryProps = class {
   }
 
   static async findById(
-    profileId: string,
+    userId: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IUserProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
-        queryProps: { endpoint: `${this._API}/${profileId}` },
+        queryProps: { endpoint: `${this._API}/${userId}` },
         serviceProps: {
           options: serviceAxiosOptions,
         },
@@ -42,22 +42,22 @@ export const AxiosUserRepository: IUserRepositoryProps = class {
     }
   }
 
-  static async findByCode(
-    catalogCode: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IUserProps> {
-    try {
-      const response = await AxiosAdapterService.getWithQueryParams({
-        queryProps: { endpoint: `${this._API}/code/${catalogCode}` },
-        serviceProps: {
-          options: serviceAxiosOptions,
-        },
-      });
-      return response.data;
-    } catch (error) {
-      throw error;
-    }
-  }
+  // static async findByCode(
+  //   catalogCode: string,
+  //   serviceAxiosOptions?: IAxiosOptionsProps,
+  // ): Promise<IUserProps> {
+  //   try {
+  //     const response = await AxiosAdapterService.getWithQueryParams({
+  //       queryProps: { endpoint: `${this._API}/code/${catalogCode}` },
+  //       serviceProps: {
+  //         options: serviceAxiosOptions,
+  //       },
+  //     });
+  //     return response.data;
+  //   } catch (error) {
+  //     throw error;
+  //   }
+  // }
 
   static async findWithPaginationByFilterData(
     { filterData, paginationData }: IFilterPaginationDataProps<IUserFilterDataProps>,
@@ -87,14 +87,14 @@ export const AxiosUserRepository: IUserRepositoryProps = class {
   }
 
   static async save(
-    profile: IUserPayload,
+    userData: IUserPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },
         serviceProps: {
-          payload: profile,
+          payload: userData,
           options: serviceAxiosOptions,
         },
       });
@@ -105,14 +105,16 @@ export const AxiosUserRepository: IUserRepositoryProps = class {
   }
 
   static async patch(
-    profile: IUserPayload,
+    userData: IUserPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse> {
     try {
+      const payloadData = { ...userData };
+      delete payloadData.id;
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/${profile.id}` },
+        queryProps: { endpoint: `${this._API}/${userData.id}` },
         serviceProps: {
-          payload: profile,
+          payload: payloadData,
           options: serviceAxiosOptions,
         },
       });
@@ -123,12 +125,12 @@ export const AxiosUserRepository: IUserRepositoryProps = class {
   }
 
   static async delete(
-    profileId: string,
+    id: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse<any>> {
     try {
       const response = await AxiosAdapterService.deleteWithQueryParams({
-        queryProps: { endpoint: `${this._API}/${profileId}` },
+        queryProps: { endpoint: `${this._API}/${id}` },
         serviceProps: {
           options: serviceAxiosOptions,
         },
@@ -140,12 +142,12 @@ export const AxiosUserRepository: IUserRepositoryProps = class {
   }
 
   static async active(
-    profileId: string,
+    id: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse<any>> {
     try {
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/active/${profileId}` },
+        queryProps: { endpoint: `${this._API}/active/${id}` },
         serviceProps: {
           options: serviceAxiosOptions,
         },

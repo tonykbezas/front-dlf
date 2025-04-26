@@ -30,7 +30,13 @@ export interface IUserFilterDataProps {
 }
 
 export interface IUserPayload {
-  id?: number;
+  id?: string;
+  username: string;
+  identityTypeId: number;
+  identityNumber: string;
+  name: string;
+  surname: string;
+  fullname: string;
 }
 
 export type IUserRepositoryProps = {
@@ -39,20 +45,20 @@ export type IUserRepositoryProps = {
     id: string,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IUserProps>;
-  findByCode(
-    code: string,
-    serviceAxiosOptions?: IAxiosOptionsProps
-  ): Promise<IUserProps>;
+  // findByCode(
+  //   code: string,
+  //   serviceAxiosOptions?: IAxiosOptionsProps
+  // ): Promise<IUserProps>;
   findWithPaginationByFilterData(
     filterPaginationData: IFilterPaginationDataProps<IUserFilterDataProps> | {},
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IUserProps[]>>;
   save(
-    profile: IUserPayload,
+    userData: IUserPayload,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse>;
   patch(
-    profile: IUserPayload,
+    userData: IUserPayload,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse>;
   delete(

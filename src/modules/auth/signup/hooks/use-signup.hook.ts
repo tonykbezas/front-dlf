@@ -61,7 +61,7 @@ export const useSignup = (): ISignupSaveProps => {
       fullname:
         formData.name + (formData.surname ? " " + formData.surname : ""),
       identityNumber: formData.identificationNumber,
-      identityTypeId: Number(formData.identificationType.id),
+      identityTypeId: Number(formData.identificationType.catalogueValueId),
       name: formData.name,
       surname: formData.surname,
       username: formData.email.toLowerCase(),

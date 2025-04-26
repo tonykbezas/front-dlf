@@ -56,7 +56,7 @@ export const showMessageAxiosNotification = ({
     detail: Array.isArray(message)
       ? MessageListComponent({ messages: message })
       : message,
-    life: ToastMessageDefaultProps.LIFE * 1000,
+    life: ToastMessageDefaultProps.LIFE,
   });
 };
 

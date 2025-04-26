@@ -208,9 +208,9 @@ const SignupContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   options: [
                     {
                       label: "Cédula",
-                      value: 1,
+                      value: 8,
                       name: "Cédula",
-                      id: 1,
+                      id: 8,
                     },
                   ],
                   optionLabel: "name",
