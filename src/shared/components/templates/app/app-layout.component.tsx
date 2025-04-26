@@ -18,9 +18,20 @@ import StadisticsPage from "@modules/dashboard/stadistics/page";
 import NotFoundPage from "@modules/not-found/page";
 import { useSession } from "@contexts/session.context";
 import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
+import { StorageService } from "@core/storage/storage-repository.service.infrastructure";
+import { useMutationFindUserById } from "@core/user/use-queries.hook.application";
+import { useAppState } from "@contexts/app-state.context";
+import UsersModuleRoutes from "@modules/users/routes";
 
 const AppLayoutComponent = () => {
-  const { loadingSession, isAuthenticated } = useSession();
+  const {
+    loadingSession,
+    isAuthenticated,
+    setLoadingSession,
+    refreshAccessToken,
+    logout,
+  } = useSession();
+  const { setUserData } = useAppState();
   const authenticatedRoutes = useMemo(
     () => [
       ...DashboardModuleRoutes,
@@ -33,6 +44,7 @@ const AppLayoutComponent = () => {
       ...ProductsModuleRoutes,
       ...TaxesModuleRoutes,
       ...TransmittersModuleRoutes,
+      ...UsersModuleRoutes,
     ],
     []
   );
@@ -62,12 +74,44 @@ const AppLayoutComponent = () => {
       </Switch>
     );
   }, [isAuthenticated]);
-  
-  // useEffect(()=>{
-  //   console.log({loadingSession});
-  // },[
-  //   isAuthenticated
-  // ]);
+
+  const {
+    mutateAsync: asyncMutateFindUserById,
+    isPending: isPendingFindUserById,
+  } = useMutationFindUserById({});
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadSession();
+    }
+  }, [isAuthenticated]);
+
+  const loadSession = async () => {
+    setLoadingSession(true);
+    const userId = await StorageService.getItem<string>("id");
+    if (!userId) {
+      setLoadingSession(false);
+      return;
+    }
+
+    const refreshToken = await StorageService.getItem<string>("1");
+    try {
+      await refreshAccessToken(refreshToken);
+      setLoadingSession(true);
+
+      const userData = await asyncMutateFindUserById({
+        payload: {
+          id: userId,
+        },
+      });
+      setUserData(userData);
+      setLoadingSession(false);
+    } catch (error) {
+      logout();
+      setUserData(undefined);
+      setLoadingSession(false);
+    }
+  };
 
   return (
     <KonstaProvider theme="material" dark={false}>

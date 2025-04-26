@@ -36,7 +36,7 @@ export interface IEmissionPointEditProps {
   openSecuencialForm: boolean;
   setOpenSecuencialForm: Dispatch<SetStateAction<boolean>>;
   onSubmitEditEmissionPoints: (e?: React.BaseSyntheticEvent) => Promise<void>;
-  onSubmitSaveEmissionPoints: (e?: React.BaseSyntheticEvent) => Promise<void>;
+  onSubmitSaveEmissionPointsSecuencial: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 
 export const useEditEmissionPoint = (): IEmissionPointEditProps => {
@@ -109,7 +109,7 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
     handleSubmitUpdateEmissionPoints
   );
 
-  const handleSubmitSaveEmissionPoints = async () => {
+  const handleSubmitSaveEmissionPointsSecuencial = async () => {
     const formData: ISecuencialFormProps = useFormSecuencial?.getValues();
 
     if (!emissionPointData?.emissionPointId) {
@@ -146,8 +146,8 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
     } catch (error) {}
   };
 
-  const onSubmitSaveEmissionPoints = useFormEditEmissionPoint.handleSubmit(
-    handleSubmitSaveEmissionPoints
+  const onSubmitSaveEmissionPointsSecuencial = useFormEditEmissionPoint.handleSubmit(
+    handleSubmitSaveEmissionPointsSecuencial
   );
 
   const loadInitData = async (emissionPointData: IEmissionPointProps) => {
@@ -220,6 +220,6 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
     openSecuencialForm,
     setOpenSecuencialForm,
     onSubmitEditEmissionPoints,
-    onSubmitSaveEmissionPoints,
+    onSubmitSaveEmissionPointsSecuencial,
   };
 };

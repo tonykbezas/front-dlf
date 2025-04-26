@@ -12,13 +12,13 @@ export const SecuencialFormFormComponent = ({
   useFormSecuencial,
   allElectronicDocumentTypes,
   setOpenSecuencialForm,
-  onSubmitSaveEmissionPoints,
+  onSubmitSaveEmissionPointsSecuencial,
 }: {
   isSavingSecuencialData: boolean;
   useFormSecuencial: UseFormReturn<ISecuencialFormProps>;
   allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
   setOpenSecuencialForm: Dispatch<SetStateAction<boolean>>;
-  onSubmitSaveEmissionPoints: (e?: React.BaseSyntheticEvent) => Promise<void>;
+  onSubmitSaveEmissionPointsSecuencial: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }) => {
   const { platform } = useAppState();
   const { setValue, watch, register } = useFormSecuencial;
@@ -81,7 +81,7 @@ export const SecuencialFormFormComponent = ({
             label: 'Guardar',
             className: platform === 'web' ? undefined : 'w-full',
             disabled: isSavingSecuencialData,
-            onClick: onSubmitSaveEmissionPoints,
+            onClick: onSubmitSaveEmissionPointsSecuencial,
           }}
         />
       </div>

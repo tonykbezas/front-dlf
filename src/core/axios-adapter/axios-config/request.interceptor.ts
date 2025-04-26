@@ -6,8 +6,8 @@ const RequestInterceptors = async (_axios: AxiosInstance) => {
     // const session = await getSession();
     // const accessToken = session?.access_token;
 
-    const accessToken = await StorageService.getItem<string>("accessToken");
-    const refreshToken = await StorageService.getItem<string>("refreshToken");
+    const accessToken = await StorageService.getItem<string>("0");
+    const refreshToken = await StorageService.getItem<string>("1");
 
     // if (session?.error === 'RefreshAccessTokenError') {
     //   showMessageNotification({

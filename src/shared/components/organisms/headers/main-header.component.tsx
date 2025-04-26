@@ -1,6 +1,5 @@
 import TextComponent from "@atoms/texts/text.component";
 import { MainHeaderComponentProps } from "./headers.interfaces";
-import { appInformation } from "@constants/app.constants";
 import NavbarMenuComponent from "@molecules/bars/navbar-menu.component";
 import { Button } from "primereact/button";
 import SvgIconsSprite from "@atoms/icons/svg-icons-sprite.component";
@@ -9,7 +8,6 @@ import { useEffect } from "react";
 import { useAppState } from "@contexts/app-state.context";
 import SummaryProfileCardComponent from "@molecules/cards/summary-profile-card.component";
 import { useHistory } from "react-router";
-import { useSession } from "@contexts/session.context";
 
 export const MainHeaderComponent = ({
   headerProps,
@@ -22,7 +20,7 @@ export const MainHeaderComponent = ({
   logout,
 }: MainHeaderComponentProps) => {
   const history = useHistory();
-  const { platform } = useAppState();
+  const { platform, userData } = useAppState();
 
   useEffect(() => {
     console.log({ platform });
@@ -69,7 +67,12 @@ export const MainHeaderComponent = ({
           <NavbarMenuComponent />
           <SummaryProfileCardComponent
             rolProfileText={"Administrador"}
-            nameProfileText={"Jonathan Caiza"}
+            nameProfileText={
+              (userData?.userDetail?.name
+                ? userData?.userDetail?.name + " "
+                : "") +
+              (userData?.userDetail?.surname || userData?.username || "")
+            }
             logout={() => logout && logout()}
           />
         </>
@@ -125,7 +128,12 @@ export const MainHeaderComponent = ({
         <NavbarMenuComponent closeMobileMenu={() => setShowMobileMenu(false)} />
         <SummaryProfileCardComponent
           rolProfileText={"Administrador"}
-          nameProfileText={"Jonathan Caiza"}
+          nameProfileText={
+            (userData?.userDetail?.name
+              ? userData?.userDetail?.name + " "
+              : "") +
+            (userData?.userDetail?.surname || userData?.username || "")
+          }
           logout={() => logout && logout()}
         />
       </Page>

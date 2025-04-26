@@ -29,6 +29,7 @@ export interface IDropdownOptions {
 export interface ImageUploadComponentProps {
   imageProps?: ImageProps;
   inputDataComponentProps?: FileUploadProps;
+  defaultImageUrl: string | null | undefined;
   onImageUpload?: (file: File | null) => void;
 }
 

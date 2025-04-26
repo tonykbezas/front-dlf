@@ -28,7 +28,7 @@
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
-    background:  var(--secondary-color-step-100);
+    background: var(--secondary-color-step-100);
     border-radius: 10px;
   }
 
@@ -38,11 +38,26 @@
     border-radius: 10px;
   }
 
- ::-webkit-scrollbar-thumb {
+  ::-webkit-scrollbar-thumb {
     /* background: var(--primary-color-step-950); */
     background: rgb(from var(--primary-color) r g b / 0.9);
     border-radius: 10px;
     /* border: 1px solid var(--secondary-color-step-500); */
+  }
+
+  .scroll-access::-webkit-scrollbar {
+    background: rgb(from var(--dark-color) r g b / 0.25) !important;
+  }
+
+  .scroll-access::-webkit-scrollbar:hover {
+    background: rgb(from var(--dark-color) r g b / 1) !important;
+  }
+
+  .scroll-access::-webkit-scrollbar-thumb {
+    background: rgb(from var(--white-color) r g b / 0.7) !important;
+  }
+  .scroll-access::-webkit-scrollbar-thumb:hover {
+    background: rgb(from var(--white-color) r g b / 1) !important;
   }
 }
 

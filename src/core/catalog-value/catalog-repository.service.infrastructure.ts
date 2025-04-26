@@ -128,7 +128,7 @@ export const AxiosCatalogValueRepository: ICatalogValueRepositoryProps = class {
   ): Promise<IHttpResponse<any>> {
     try {
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/${catalogValue.id}` },
+        queryProps: { endpoint: `${this._API}/${catalogValue.catalogueValueId}` },
         serviceProps: { payload: catalogValue, options: serviceAxiosOptions },
       });
       return response.data;

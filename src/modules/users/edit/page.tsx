@@ -1,7 +1,14 @@
-import { ProfileEditContainer } from './containers/profile-edit.container';
+import { useParams } from "react-router";
+import { EditUserProfileContainer } from "./containers/edit-user-profile.container";
 
-const ProfileEditPage = () => {
-  return <ProfileEditContainer />;
+const EditUserPage = () => {
+  const params = useParams<{ id: string }>();
+
+  if (params.id) {
+    return <EditUserProfileContainer userId={params.id} />;
+  } else {
+    return <EditUserProfileContainer />;
+  }
 };
 
-export default ProfileEditPage;
+export default EditUserPage;

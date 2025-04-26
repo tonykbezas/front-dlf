@@ -1,24 +1,36 @@
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
+
+export interface ISignupPayloadProps {
+  identityTypeId: number;
+  identityNumber: string;
+  name: string;
+  surname?: string;
+  fullname: string;
+  username: string;
+  password: string;
+}
 
 export interface ILoginPayloadProps {
   username: string;
   password: string;
 }
 
-export interface ILoginResponseProps {
-  accessToken: string;
-  expiresIn: number;
-  refreshExpiresIn: number;
-  refreshToken: string;
-  tokenType: string;
-  sessionState: string;
-  scope: string;
+export interface IUserSessionDataProps {
+  fullname: string | null;
+  identityNumber: string | null;
+  name: string | null;
+  status: string | null;
+  surname: string | null;
+  userId: string | null;
+  username: string | null;
 }
 
-export interface ISingupPayloadProps {
-  email: string;
-  identificationTypeCode: string;
-  password: string;
+export interface ISessionDataProps {
+  accessToken: string;
+  refreshToken: string;
+  expiresIn: number;
+  refreshExpiresIn: number;
+  user?: IUserSessionDataProps | null;
 }
 
 export interface IRefreshTokenPayloadProps {
@@ -28,17 +40,15 @@ export interface IRefreshTokenPayloadProps {
 export type IRepositoryProps = {
   login(
     loginPayload: ILoginPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ILoginResponseProps>;
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ISessionDataProps>;
   signup(
-    signupPayload: ISingupPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    signupPayload: ISignupPayloadProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any>;
   refreshToken(
     refreshTokenPayload: IRefreshTokenPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any>;
-  logout(
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<any>;
+  logout(serviceAxiosOptions?: IAxiosOptionsProps): Promise<any>;
 };

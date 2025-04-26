@@ -58,7 +58,8 @@ export const useCreateClient = (): IClientSaveProps => {
     const formData: IClientFormProps = useFormClient?.getValues();
 
     const newCliendData: IClientPayloadProps = {
-      transmitterId: Number(userData?.defaultTrasnmiterId),
+      // transmitterId: Number(userData?.defaultTrasnmiterId),
+      transmitterId: 1,
       clientTypeCode: formData?.clientTypeCode || '',
       identificationTypeCode: formData?.identificationTypeCode || '',
       identityNumber: formData?.identificationNumber || '',

@@ -17,12 +17,13 @@ import {
   IonToolbar,
 } from "@ionic/react";
 import { useAppState } from "@contexts/app-state.context";
+import { useSession } from "@contexts/session.context";
 
 const DashboardAndroidLayoutComponent = ({
   children,
   insets,
 }: MainLayoutComponentProps): JSX.Element => {
-  // const { data: session, status, update } = useSession();
+  const { logout } = useSession();
   const {
     showLoadingScreen,
     showLoadingCoversScreen,
@@ -34,6 +35,7 @@ const DashboardAndroidLayoutComponent = ({
     statusBarProps,
     setStatusBarProps,
     currentPathname,
+    userData,
   } = useAppState();
   // const [loading, setLoading] = useState(false);
   const session = true;
@@ -44,7 +46,7 @@ const DashboardAndroidLayoutComponent = ({
       style={{
         // paddingTop: `${insets.top}px`,
         // paddingBottom: `${insets.bottom}px`,
-        paddingBottom: '0.5rem',
+        paddingBottom: "0.5rem",
         paddingLeft: `${insets.left}px`,
         paddingRight: `${insets.right}px`,
       }}
@@ -56,6 +58,10 @@ const DashboardAndroidLayoutComponent = ({
           setShowMobileMenu={setShowMobileMenu}
           showMobileMenu={showMobileMenu}
           insets={insets}
+          logout={async () => {
+            await logout();
+            setHideMenu(true);
+          }}
         />
       )}
       <IonHeader>
@@ -75,7 +81,7 @@ const DashboardAndroidLayoutComponent = ({
               <SvgIconsSprite id={`icon-menu`} height={24} width={24} />
             </Button>
           </IonButtons>
-          <IonTitle>
+          <IonTitle className="px-2">
             <a href={appInformation?.rootPath || "/"}>
               <TextComponent
                 textType="h1"
@@ -88,19 +94,27 @@ const DashboardAndroidLayoutComponent = ({
           </IonTitle>
           <IonButtons slot="end">
             <SummaryProfileCardComponent
+              summaryProfileCardComponentContianerProps={{
+                className: `flex justify-between gap-4 ${platform === "web" ? "h-20 pl-[18px] py-4 px-3" : "h-16 py-1 px-2"}  relative`
+              }}
               avatarProps={{ className: "w-11 h-11" }}
               avatarContianerProps={{
                 className:
                   "flex flex-row-reverse gap-4 justify-center items-center",
               }}
               nameProfileProps={{
-                className: `font-bold overflow-auto min-w-max text-right ${
+                className: `font-bold ${ platform === "web" ? "min-w-max" : "w-[108px]"} whitespace-nowrap overflow-hidden text-ellipsis text-right ${
                   platform === "web" ? "" : "text-sm"
                 }`,
               }}
-              nameProfileText={"Jonathan Caiza"}
+              nameProfileText={
+                (userData?.userDetail?.name
+                  ? userData?.userDetail?.name + " "
+                  : "") +
+                (userData?.userDetail?.surname || userData?.username || "")
+              }
               rolProfileProps={{
-                className: `text-sm overflow-auto min-w-max text-right ${
+                className: `text-sm ${ platform === "web" ? "min-w-max" : "w-[108px]"} whitespace-nowrap overflow-hidden text-ellipsis text-right ${
                   platform === "web" ? "" : "text-xs"
                 }`,
               }}
@@ -111,7 +125,7 @@ const DashboardAndroidLayoutComponent = ({
         </IonToolbar>
       </IonHeader>
 
-      <IonContent >
+      <IonContent>
         <div
           className={
             " w-full h-full overflow-auto flex flex-col gap-2 py-4 px-4"

@@ -97,7 +97,7 @@ export interface IInputElementProps
 export interface IHttpResponse<T = unknown> {
   data?: T;
   statusCode: number;
-  message?: string;
+  message?: string | string[];
   messageData?: string;
   error?: string;
 }

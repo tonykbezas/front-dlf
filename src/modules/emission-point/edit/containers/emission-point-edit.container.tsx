@@ -20,7 +20,7 @@ export const EmissionPointEditContainer = () => {
     openSecuencialForm,
     setOpenSecuencialForm,
     onSubmitEditEmissionPoints,
-    onSubmitSaveEmissionPoints,
+    onSubmitSaveEmissionPointsSecuencial,
   } = useEditEmissionPoint();
 
   const statusBar = {
@@ -65,7 +65,7 @@ export const EmissionPointEditContainer = () => {
         allElectronicDocumentTypes={allElectronicDocumentTypes}
         openSecuencialForm={openSecuencialForm}
         setOpenSecuencialForm={setOpenSecuencialForm}
-        onSubmitSaveEmissionPoints={onSubmitSaveEmissionPoints}
+        onSubmitSaveEmissionPointsSecuencial={onSubmitSaveEmissionPointsSecuencial}
       />
     </>
   );

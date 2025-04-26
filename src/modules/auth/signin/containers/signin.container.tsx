@@ -10,49 +10,11 @@ import { useIonRouter } from "@ionic/react";
 import { useSignin } from "../hooks/use-signin.hook";
 
 const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
-  //   const [showPassword, setShowPassword] = useState(false);
-
-  // const { setIsAuthenticated } = useAppState();
-
+  const router = useIonRouter();
   const { useFormSignin, onSubmitSignin } = useSignin();
-
   const [isPendingSignin, setIsLoadSignin] = useState(false);
   const [error, setError] = useState("");
-
   const { setValue, watch, register } = useFormSignin;
-  // const [formData, setFormData] = useState({
-  //   username: "",
-  //   password: "",
-  // });
-
-  // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   const { name, value } = e.target;
-  //   setFormData((prevData) => ({
-  //     ...prevData,
-  //     [name]: value,
-  //   }));
-  // };
-
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   setIsLoadSignin(true);
-  //   setError("");
-
-  //   // const result = await signIn('keycloak', {
-  //   //   redirect: false,
-  //   //   username: formData.username,
-  //   //   password: formData.password,
-  //   // });
-
-  //   // if (result?.error) {
-  //   //   setError('Error de autenticación');
-  //   //   setIsLoadSignin(false);
-  //   // } else {
-  //   // Redirigir a la página principal o la página a la que quieres que accedan
-  //   // window.location.href = '/';
-  //   router.goBack();
-  //   // }
-  // };
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center login-background text-white">
@@ -153,7 +115,14 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
               }}
             />
           </div>
-          <div className="pl-0 lg:pl-6 flex flex-col justify-center w-full gap-6 items-center">
+          <div className="pl-0 lg:pl-6 flex flex-col justify-center w-full gap-6 items-center gap-2">
+            <TextComponent
+              textType="h3"
+              text="Iniciar sesión"
+              textProps={{
+                className: "w-full font-bold text-xl text-center",
+              }}
+            />
             <div className="flex flex-col gap-6 w-auto lg:w-full lg:max-w-md">
               <TextInputComponent
                 onlyInput={true}
@@ -161,18 +130,16 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   text: "Identificación (RUC, Pasaporte, CI): *",
                 }}
                 inputDataComponentProps={{
-                  id: "username",
-                  name: "username",
-                  placeholder: "Ej.: 1700012451001",
+                  id: "email",
+                  name: "email",
+                  placeholder: "Ej.: deleyf@deleyf.com",
                   required: true,
-                  // value: formData.username,
-                  // onChange: () => setValue,
                   onChange: (event) => {
-                    setValue("identificationNumber", event?.target?.value, {
+                    setValue("email", event?.target?.value, {
                       shouldDirty: true,
                     });
                   },
-                  value: watch("identificationNumber") || "",
+                  value: watch("email") || "",
                 }}
               />
               <PasswordInputComponent
@@ -214,14 +181,10 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   }}
                   buttonProps={{
                     className: "bg-white border-white text-black",
-                    onClick: () => {
+                    onClick: (e) => {
                       console.log("clicc");
-                      onSubmitSignin();
+                      onSubmitSignin(e);
                     },
-                    // onClick: () => {
-                    //   setIsAuthenticated(true);
-                    //   // const { isAuthenticated } = useAppState();
-                    // },
                   }}
                   iconTextComponentProps={{
                     iconTextContainerProps: {
@@ -230,7 +193,7 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                     textComponentProps: {
                       text: "Ingresar",
                       textProps: {
-                        className: "text-sm font-bold pt-1 px-4",
+                        className: "text-sm font-bold px-4",
                       },
                     },
                   }}
@@ -255,6 +218,9 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                 }}
                 buttonProps={{
                   className: "bg-transparent border-white",
+                  onClick: () => {
+                    router.push("/auth/signup");
+                  },
                 }}
                 iconTextComponentProps={{
                   iconTextContainerProps: {
@@ -263,7 +229,7 @@ const SigninContainer = ({ isWebPlatform }: { isWebPlatform: boolean }) => {
                   textComponentProps: {
                     text: "Registrarse",
                     textProps: {
-                      className: "text-sm font-bold pt-1 px-4",
+                      className: "text-sm font-bold px-4",
                     },
                   },
                 }}

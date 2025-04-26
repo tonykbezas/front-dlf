@@ -5,6 +5,7 @@ import {
   ILabelElementProps,
   ISpanElementProps,
 } from "@interfaces/global.interface";
+import { useIonRouter } from "@ionic/react";
 import { Avatar, AvatarProps } from "primereact/avatar";
 import { Button, ButtonProps } from "primereact/button";
 import { TieredMenu } from "primereact/tieredmenu";
@@ -34,6 +35,8 @@ const SummaryProfileCardComponent = ({
   logout?: () => void;
 }): JSX.Element => {
   const profileMenu = useRef<TieredMenu | undefined>(null);
+  const router = useIonRouter();
+
   return (
     <div
       {...summaryProfileCardComponentContianerProps}
@@ -45,12 +48,12 @@ const SummaryProfileCardComponent = ({
       <div
         {...avatarContianerProps}
         className={
-          (hideProfileMenuButton ? "cursor-pointer " : "") +
+          "hover:bg-[var(--secondary-color-step-100)] rounded-lg py-1 px-2 hover:cursor-pointer " +
           (avatarContianerProps?.className ??
             "flex flex-row gap-4 justify-center items-center")
         }
         onClick={() => {
-          hideProfileMenuButton && console.log("Click avatar");
+           router.push("/profile");
         }}
       >
         <Avatar
@@ -66,7 +69,8 @@ const SummaryProfileCardComponent = ({
           <span
             {...nameProfileProps}
             className={
-              nameProfileProps?.className ?? "font-bold overflow-auto min-w-max"
+              nameProfileProps?.className ??
+              "font-bold w-[150px] whitespace-nowrap overflow-hidden text-ellipsis"
             }
           >
             {nameProfileText || "Invitado"}
@@ -74,7 +78,8 @@ const SummaryProfileCardComponent = ({
           <span
             {...rolProfileProps}
             className={
-              rolProfileProps?.className ?? "text-sm overflow-auto min-w-max"
+              rolProfileProps?.className ??
+              "text-sm w-[150px] whitespace-nowrap overflow-hidden text-ellipsis"
             }
           >
             {rolProfileText || "Invitado"}
@@ -96,8 +101,7 @@ const SummaryProfileCardComponent = ({
                         className: "p-menuitem-link !pt-[0.5rem] !pb-[0.5rem]",
                         onClick: (e: any) => {
                           logout && logout();
-                          profileMenu?.current &&
-                            profileMenu.current.toggle(e);
+                          profileMenu?.current && profileMenu.current.toggle(e);
                         },
                       }}
                       textComponentProps={{
