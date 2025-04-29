@@ -12,7 +12,7 @@ export const ClientCreateContainer = () => {
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
-      pageTitle: 'Información del nuevo punto de emisión',
+      pageTitle: 'Información del nuevo cliente',
       titlesPath: [{ title: 'Buscar puntos de emisión', path: '/emission-point/search/' }],
       goBackRoute: '/emission-point/search',
       showGoBackButton: true,

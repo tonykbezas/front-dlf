@@ -53,7 +53,8 @@ export const useCreateEmissionPoint = (): IEmissionPointSaveProps => {
     if (userData?.userId) {
       findAllEstablishmentsByTransmitterId({
         payload: {
-          transmitterId: userData.defaultTrasnmiterId,
+          // transmitterId: userData.defaultTrasnmiterId,
+          transmitterId: '6',
         },
       });
     }
