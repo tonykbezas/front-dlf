@@ -40,8 +40,6 @@ export interface IEmissionPointEditProps {
 }
 
 export const useEditEmissionPoint = (): IEmissionPointEditProps => {
-  // const params = useParams();
-
   const params = useParams<{ id: string }>();
   const useFormEditEmissionPoint = useForm<IEmissionPointFormProps>();
   const useFormSecuencial = useForm<ISecuencialFormProps>();
