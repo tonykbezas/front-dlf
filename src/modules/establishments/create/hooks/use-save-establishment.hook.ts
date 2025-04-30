@@ -20,22 +20,20 @@ export interface IEstablishmentSaveProps {
 }
 
 const defaulEstablishmentData: IEstablishmentFormProps = {
-  code: '',
-  establishmentTypeCode: '',
-  mainStreet: '',
-  name: '',
-  transmitterId: '',
-  houseNumber: '',
-  secondaryStreet: '',
-  urlWeb: ''
-}
+  code: "",
+  establishmentTypeCode: "",
+  mainStreet: "",
+  name: "",
+  transmitterId: "",
+  houseNumber: "",
+  secondaryStreet: "",
+  urlWeb: "",
+};
 
 export const useEstablishment = (): IEstablishmentSaveProps => {
   const { userData } = useAppState();
   const useFormEstablishment = useForm<IEstablishmentFormProps>({
-    defaultValues: {
-
-    },
+    defaultValues: {},
     resolver: zodResolver(EstablishmentFormSchema),
   });
 
@@ -51,8 +49,7 @@ export const useEstablishment = (): IEstablishmentSaveProps => {
     isPending: isPendingAllTransmitterByUserId,
   } = useQueryFindAllTransmitterByUserId({
     payload: {
-      // userId: userData?.userId,
-      userId: "7",
+      userId: userData?.userId,
     },
   });
 
@@ -61,26 +58,23 @@ export const useEstablishment = (): IEstablishmentSaveProps => {
     isPending: isPendingSaveEstablishment,
   } = useMutationSaveEstablishment({});
 
-  const handleSubmitSaveEstablishment = async (
-    formData: IEstablishmentFormProps
-  ) => {
-    console.log({ formData });
-
-    // mutateSaveEstablishment({
-    //   payload: {
-    //     transmitterId: formData.transmitterId,
-    //     establishmentTypeCode: formData.establishmentTypeCode,
-    //     code: formData.code,
-    //     name: formData.name,
-    //     mainStreet: formData.mainStreet,
-    //     secondaryStreet: formData.secondaryStreet,
-    //     houseNumber: formData.houseNumber,
-    //     urlWeb: formData.urlWeb,
-    //   },
-    //   serviceOptions: {
-    //     showAlertMessage: true,
-    //   },
-    // });
+  const handleSubmitSaveEstablishment = async () => {
+    const formData = useFormEstablishment.getValues();
+    mutateSaveEstablishment({
+      payload: {
+        transmitterId: Number(formData.transmitterId),
+        establishmentTypeCode: formData.establishmentTypeCode,
+        code: formData.code,
+        name: formData.name,
+        mainStreet: formData.mainStreet,
+        secondaryStreet: formData.secondaryStreet,
+        houseNumber: formData.houseNumber,
+        urlWeb: formData.urlWeb,
+      },
+      serviceOptions: {
+        showAlertMessage: true,
+      },
+    });
   };
 
   const onSubmitSaveEstablishment = useFormEstablishment.handleSubmit(

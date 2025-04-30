@@ -18,7 +18,7 @@ export const EstablishmentFormSchema = z.object({
     .string({
       required_error: "El código del establecimiento es obligatorio",
     })
-    .min(1, { message: "El campo es obligatorio y no puede estar vacío" })
+    .regex(/^\d{3}$/, "El código debe tener exactamente 3 dígitos numéricos")
     .refine((value) => value.trim().length > 0, {
       message: "Ingrese un valor válido",
     }),

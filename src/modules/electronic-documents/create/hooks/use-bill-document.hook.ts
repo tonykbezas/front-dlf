@@ -29,7 +29,7 @@ import {
 } from '../schemas/tax-document-form.schema';
 import { useMutationSaveElectronicDocuments } from '@core/electronic-documents/use-queries.hook.application';
 import { IEmissionPointProps } from '@core/emission-point/emission-point.interface.domain';
-import { ISecuentialEmissionPointProps } from '@core/secuential-emission-point/secuential-emission-point.interface.domain';
+import { ISecuentialEmissionPointProps } from '@core/sequential-emission-point/sequential-emission-point.interface.domain';
 // import { IClientTaxDocumentFormDataProps } from './use-client-tax-document.hook';
 
 export interface IUseCreateTaxDocumentProps {
@@ -45,7 +45,7 @@ export interface IUseCreateTaxDocumentProps {
   transmitterUserSelected: ITransmitterUserProps | undefined;
   establishmentSelected: IEstablishmentProps | undefined;
   emissionPointSelected: IEmissionPointProps | undefined;
-  currentSecuencial: ISecuentialEmissionPointProps | undefined;
+  currentsequential: ISecuentialEmissionPointProps | undefined;
   allClientesByNameOrIdentification: IClientValueProps[] | undefined;
   isPendingAllClientesByNameOrIdentification: boolean;
   // clientData: IClientValueProps | IClientTaxDocumentFormDataProps | undefined;
@@ -55,7 +55,7 @@ export interface IUseCreateTaxDocumentProps {
   setTransmitterSelected: Dispatch<SetStateAction<ITransmitterUserProps | undefined>>;
   setEstablishmentSelected: Dispatch<SetStateAction<IEstablishmentProps | undefined>>;
   setEmissionPointSelected: Dispatch<SetStateAction<IEmissionPointProps | undefined>>;
-  setCurrentSecuencial: Dispatch<SetStateAction<ISecuentialEmissionPointProps | undefined>>;
+  setCurrentsequential: Dispatch<SetStateAction<ISecuentialEmissionPointProps | undefined>>;
   searchClienteByText: (searchClienteText: string) => void;
   // setClientData: Dispatch<SetStateAction<IClientValueProps | IClientTaxDocumentFormDataProps | undefined>>;
   handleSubmitBillDocumentData: (formData: any) => {};
@@ -153,7 +153,7 @@ export const useBillDocument = ({
   const [transmitterUserSelected, setTransmitterSelected] = useState<ITransmitterUserProps>();
   const [establishmentSelected, setEstablishmentSelected] = useState<IEstablishmentProps>();
   const [emissionPointSelected, setEmissionPointSelected] = useState<IEmissionPointProps>();
-  const [currentSecuencial, setCurrentSecuencial] = useState<ISecuentialEmissionPointProps>();
+  const [currentsequential, setCurrentsequential] = useState<ISecuentialEmissionPointProps>();
 
   const useFormBillDocument = useForm<IElectronicDocumentFormDataProps>({
     resolver: zodResolver(isNewClient ? TaxDocumentWithClientFormSchema : TaxDocumentFormSchema),
@@ -444,7 +444,7 @@ export const useBillDocument = ({
     allClientesByNameOrIdentification,
     isPendingAllClientesByNameOrIdentification,
     // clientData,
-    currentSecuencial,
+    currentsequential,
     emissionPointSelected,
     establishmentSelected,
     transmitterUserSelected,
@@ -453,7 +453,7 @@ export const useBillDocument = ({
     setTransmitterSelected,
     setEstablishmentSelected,
     setEmissionPointSelected,
-    setCurrentSecuencial,
+    setCurrentsequential,
     searchClienteByText,
     // setClientData,
     handleSubmitBillDocumentData,

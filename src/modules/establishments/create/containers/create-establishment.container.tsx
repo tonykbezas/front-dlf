@@ -24,7 +24,7 @@ export const EstablishmentCreateContainer = () => {
           title: "Establecimientos",
           path: "/establishments/search",
         },
-        { title: "Nuevo establecimiento", path: "/establishments/create" },
+        { title: "Nuevo establecimiento"},
       ],
       goBackRoute: "/establishments/search",
       showGoBackButton: true,

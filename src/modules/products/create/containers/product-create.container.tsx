@@ -1,9 +1,10 @@
-import { useProduct } from '../hooks/use-product.hook';
-import { ProductSharedContainer } from '../../shared/containers/product-shared.container';
-import { IProductPayload } from '@core/product/product.interface.domain';
-import { Button } from 'primereact/button';
-import { useEffect } from 'react';
-import { useAppState } from '@contexts/app-state.context';
+import { useProduct } from "../hooks/use-product.hook";
+import { IProductPayload } from "@core/product/product.interface.domain";
+import { Button } from "primereact/button";
+import { useEffect } from "react";
+import { useAppState } from "@contexts/app-state.context";
+import { ProductFormComponent } from "@modules/products/shared/components/product-form.component";
+import { IProductFormProps } from "@modules/products/shared/interfaces/product-form.interface";
 
 export const ProductCreateContainer = () => {
   const { useFormProduct, mutateSaveProduct } = useProduct();
@@ -12,20 +13,20 @@ export const ProductCreateContainer = () => {
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
-      pageTitle: 'Información del nuevo producto',
+      pageTitle: "Información del nuevo producto",
       titlesPath: [
-        { title: 'Productos', path: '/products/search/' },
-        { title: 'Nuevo Producto' },
+        { title: "Productos", path: "/products/search/" },
+        { title: "Nuevo Producto" },
       ],
-      goBackRoute: '/products/search/',
+      goBackRoute: "/products/search/",
       showGoBackButton: true,
       statusBarChildren: (
         <>
           <Button
-            className={` ${platform === 'web' ? '' : 'min-w-full'}`}
+            className={` ${platform === "web" ? "" : "min-w-full"}`}
             label="Guardar"
             icon="pi-save"
-            onClick={useFormProduct.handleSubmit((data: IProductPayload) => {
+            onClick={useFormProduct.handleSubmit((data: IProductFormProps) => {
               mutateSaveProduct({
                 payload: {
                   ...data,
@@ -40,9 +41,14 @@ export const ProductCreateContainer = () => {
       ),
     });
   }, []);
+  
   return (
     <div>
-      <ProductSharedContainer useFormProduct={useFormProduct} />
+      <ProductFormComponent
+        useFormProduct={useFormProduct}
+        allProductTypes={[]}
+        allTaxes={[]}
+      />
     </div>
   );
 };

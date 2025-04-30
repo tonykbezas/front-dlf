@@ -1,17 +1,17 @@
-import { TableComponent } from '@molecules/tables/table.component';
+import { TableComponent } from "@molecules/tables/table.component";
 import {
   IColumnComponentProps,
   IPaginatedDataProps,
-} from '@interfaces/global.interface';
-import { Button } from 'primereact/button';
-import { IProductProps } from '@core/product/product.interface.domain';
-import { Chip } from 'primereact/chip';
+} from "@interfaces/global.interface";
+import { Button } from "primereact/button";
+import { IProductProps } from "@core/product/product.interface.domain";
+import { Chip } from "primereact/chip";
 import {
   numberToMoneyAdapter,
   numberToPercentageAdapter,
-} from '@utils/adapters/number-value.adapter';
-import { UseMutateAsyncFunction } from '@tanstack/react-query';
-import { useIonRouter } from '@ionic/react';
+} from "@utils/adapters/number-value.adapter";
+import { UseMutateAsyncFunction } from "@tanstack/react-query";
+import { useIonRouter } from "@ionic/react";
 
 export const ProductTableComponent = ({
   productPaginated,
@@ -29,40 +29,47 @@ export const ProductTableComponent = ({
   const router = useIonRouter();
   const columns: IColumnComponentProps[] = [
     {
-      header: 'Tipo',
+      header: "Tipo",
       body: (rowData: IProductProps) => {
         return <p>{rowData?.type?.name}</p>;
       },
     },
     {
-      header: 'Codigo',
+      header: "Codigo",
       body: (rowData: IProductProps) => {
-        return <p>{rowData?.code}</p>;
+        return <p className="min-w-max">{rowData?.code}</p>;
       },
     },
     {
-      header: 'Nombre',
+      header: "Nombre",
       body: (rowData: IProductProps) => {
-        return <p>{rowData?.name}</p>;
+        return <p className="min-w-[256px]">{rowData?.name}</p>;
       },
     },
     {
-      header: 'Descripción',
+      header: "Descripción",
       body: (rowData: IProductProps) => {
-        return <p>{rowData?.description}</p>;
+        return <p className="min-w-[256px]">{rowData?.description}</p>;
       },
     },
     {
-      header: 'Precio',
-      body: (rowData: IProductProps) => {
-        return <p>{numberToMoneyAdapter({ value: rowData?.value, numberOfDecimals: 2 })}</p>;
-      },
-    },
-    {
-      header: 'Impuestos',
+      header: "Precio",
       body: (rowData: IProductProps) => {
         return (
-          <p>
+          <p className="text-right">
+            {numberToMoneyAdapter({
+              value: rowData?.value,
+              numberOfDecimals: 2,
+            })}
+          </p>
+        );
+      },
+    },
+    {
+      header: "Impuestos",
+      body: (rowData: IProductProps) => {
+        return (
+          <p className="text-right">
             {numberToPercentageAdapter({
               decimalValue: +rowData?.productTax[0]?.tax?.value,
               numberOfDecimals: 2,
@@ -72,10 +79,10 @@ export const ProductTableComponent = ({
       },
     },
     {
-      header: 'Precio Final',
+      header: "Precio Final",
       body: (rowData: IProductProps) => {
         return (
-          <p>
+          <p className="text-right">
             {numberToMoneyAdapter({
               value: +rowData?.productTax[0]?.tax?.value + +rowData.value,
               numberOfDecimals: 2,
@@ -85,30 +92,34 @@ export const ProductTableComponent = ({
       },
     },
     {
-      header: 'Estado',
+      header: "Estado",
       body: (rowData: IProductProps) => {
         return (
           <Chip
-            label={rowData?.status === '1' ? 'Activo' : 'Inactivo'}
-            className={rowData?.status === '1' ? 'p-chip-active' : 'p-chip-inactive'}
+            label={rowData?.status === "1" ? "Activo" : "Inactivo"}
+            className={
+              rowData?.status === "1" ? "p-chip-active" : "p-chip-inactive"
+            }
           />
         );
       },
-      bodyClassName: 'max-w-min',
+      bodyClassName: "max-w-min",
     },
     {
-      header: 'Acciones',
-      align: 'center',
+      header: "Acciones",
+      align: "center",
       body: (rowData: IProductProps) => {
         return (
           <div className="flex flex-row justify-center gap-4">
             <Button
               title=""
               icon="pi pi-pencil"
-              onClick={() => router.push('/products/edit/' + rowData?.productId)}
+              onClick={() =>
+                router.push("/products/edit/" + rowData?.productId)
+              }
               className="border py-2 border-{var(--primary-color)}"
             />
-            {rowData?.status === '1' ? (
+            {rowData?.status === "1" ? (
               <Button
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
@@ -138,11 +149,15 @@ export const ProductTableComponent = ({
       },
     },
   ];
+
   return (
     <TableComponent
       columns={columns}
       meta={productPaginated?.meta}
-      dataTableProps={{ value: productPaginated, loading: isPendingProductPaginated }}
+      dataTableProps={{
+        value: productPaginated,
+        loading: isPendingProductPaginated,
+      }}
       onPageChange={onSubmitFilterProduct}
     />
   );

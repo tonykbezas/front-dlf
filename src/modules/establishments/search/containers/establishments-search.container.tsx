@@ -19,6 +19,7 @@ export const EstablishmentSearchContainer = () => {
   } = useEstablishments();
   const { setStatusBarProps, currentPathname } = useAppState();
   const { platform } = useAppState();
+
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
@@ -45,6 +46,7 @@ export const EstablishmentSearchContainer = () => {
       ),
     });
   }, []);
+  
   return (
     <div className="flex flex-col justify-between gap-4">
       <FilterEstablishmentComponent

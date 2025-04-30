@@ -5,32 +5,32 @@ import DialogComponent from "@molecules/dialog/dialog.component";
 import { TableComponent } from "@molecules/tables/table.component";
 import TitleActionComponent from "@molecules/textset/title-action.component";
 import { Button } from "primereact/button";
-import { SecuencialFormFormComponent } from "./secuencial-form.component";
 import { UseFormReturn } from "react-hook-form";
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
-import { ISecuencialFormProps } from "../interface/secuencial-form.interface";
-import { ISecuentialEmissionPointProps } from "@core/secuential-emission-point/secuential-emission-point.interface.domain";
 import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
 import { Dispatch, SetStateAction } from "react";
+import { ISequentialFormProps } from "../interface/sequential-form.interface";
+import { ISequentialEmissionPointProps } from "@core/sequential-emission-point/sequential-emission-point.interface.domain";
+import { SequentialFormFormComponent } from "./sequential-form.component";
 
-export const SecuencialTableComponent = ({
-  isSavingSecuencialData,
-  allEmissionPointsSecuencials,
-  isPendingAllEmissionPointsSecuencials,
-  useFormSecuencial,
+export const SequentialTableComponent = ({
+  isSavingSequentialData,
+  allEmissionPointsSequential,
+  isPendingAllEmissionPointsSequential,
+  useFormSequential,
   allElectronicDocumentTypes,
-  onSubmitSaveEmissionPointsSecuencial,
-  openSecuencialForm,
-  setOpenSecuencialForm,
+  onSubmitSaveEmissionPointsSequential,
+  openSequentialForm,
+  setOpenSequentialForm,
 }: {
-  isSavingSecuencialData: boolean;
-  allEmissionPointsSecuencials: ISecuentialEmissionPointProps[] | undefined;
-  isPendingAllEmissionPointsSecuencials: boolean;
-  useFormSecuencial: UseFormReturn<ISecuencialFormProps>;
+  isSavingSequentialData: boolean;
+  allEmissionPointsSequential: ISequentialEmissionPointProps[] | undefined;
+  isPendingAllEmissionPointsSequential: boolean;
+  useFormSequential: UseFormReturn<ISequentialFormProps>;
   allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
-  openSecuencialForm: boolean;
-  setOpenSecuencialForm: Dispatch<SetStateAction<boolean>>;
-  onSubmitSaveEmissionPointsSecuencial: (
+  openSequentialForm: boolean;
+  setOpenSequentialForm: Dispatch<SetStateAction<boolean>>;
+  onSubmitSaveEmissionPointsSequential: (
     e?: React.BaseSyntheticEvent
   ) => Promise<void>;
 }) => {
@@ -39,7 +39,7 @@ export const SecuencialTableComponent = ({
   const columns: IColumnComponentProps[] = [
     {
       header: "Tipo de comprobante",
-      body: (rowData: ISecuentialEmissionPointProps) => {
+      body: (rowData: ISequentialEmissionPointProps) => {
         return <p>{rowData?.electronicDocumentType?.name || ""}</p>;
       },
     },
@@ -47,26 +47,26 @@ export const SecuencialTableComponent = ({
       header: "Secuencial",
       headerClassName: "flex justify-center",
       bodyClassName: "flex justify-center",
-      body: (rowData: ISecuentialEmissionPointProps) => {
+      body: (rowData: ISequentialEmissionPointProps) => {
         return <p>{rowData?.secuential || ""}</p>;
       },
     },
     {
       header: "Acciones",
       align: "center",
-      body: (rowData: ISecuentialEmissionPointProps) => {
+      body: (rowData: ISequentialEmissionPointProps) => {
         return (
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
               onClick={() => {
-                useFormSecuencial.reset({
+                useFormSequential.reset({
                   electronicDocumentTypeCode:
                     rowData.electronicDocumentType.code,
-                  secuential: rowData.secuential,
-                  secuentialEmissionPointId: rowData.secuentialEmissionPointId,
+                  sequential: rowData.secuential,
+                  sequentialEmissionPointId: rowData.secuentialEmissionPointId,
                 });
-                setOpenSecuencialForm(true);
+                setOpenSequentialForm(true);
               }}
               className="border py-2 border-{var(--primary-color)}"
             />
@@ -82,23 +82,23 @@ export const SecuencialTableComponent = ({
         className={`${
           platform === "web" ? "min-w-max flex flex-col" : "w-full"
         } text-base rounded-lg`}
-        opened={openSecuencialForm}
-        onBackdropClick={setOpenSecuencialForm}
+        opened={openSequentialForm}
+        onBackdropClick={setOpenSequentialForm}
         title="Información del secuencial"
         titleFontSizeMaterial="text-lg font-bold"
         titleFontSizeIos="text-lg font-bold"
         content={
-          <SecuencialFormFormComponent
+          <SequentialFormFormComponent
             allElectronicDocumentTypes={allElectronicDocumentTypes}
-            useFormSecuencial={useFormSecuencial}
-            isSavingSecuencialData={isSavingSecuencialData}
-            setOpenSecuencialForm={setOpenSecuencialForm}
-            onSubmitSaveEmissionPointsSecuencial={onSubmitSaveEmissionPointsSecuencial}
+            useFormSequential={useFormSequential}
+            isSavingSequentialData={isSavingSequentialData}
+            setOpenSequentialForm={setOpenSequentialForm}
+            onSubmitSaveEmissionPointsSequential={onSubmitSaveEmissionPointsSequential}
           />
         }
       />
 
-      {isPendingAllEmissionPointsSecuencials ? (
+      {isPendingAllEmissionPointsSequential ? (
         <ProgressSpinnerComponent
           progressSpinnerContainerProps={{
             className:
@@ -139,14 +139,14 @@ export const SecuencialTableComponent = ({
                   buttonProps={{
                     label: "Crear secuencial",
                     icon: "pi pi-save",
-                    disabled: isPendingAllEmissionPointsSecuencials,
+                    disabled: isPendingAllEmissionPointsSequential,
                     onClick: () => {
-                      useFormSecuencial.reset({
+                      useFormSequential.reset({
                         electronicDocumentTypeCode: "",
-                        secuential: "",
-                        secuentialEmissionPointId: undefined,
+                        sequential: "",
+                        sequentialEmissionPointId: undefined,
                       });
-                      setOpenSecuencialForm(true);
+                      setOpenSequentialForm(true);
                     },
                   }}
                 />
@@ -156,8 +156,8 @@ export const SecuencialTableComponent = ({
           <TableComponent
             columns={columns}
             dataTableProps={{
-              value: allEmissionPointsSecuencials || [],
-              loading: isPendingAllEmissionPointsSecuencials,
+              value: allEmissionPointsSequential || [],
+              loading: isPendingAllEmissionPointsSequential,
             }}
           />
         </div>

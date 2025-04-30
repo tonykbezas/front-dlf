@@ -23,9 +23,10 @@ export const EstablishmentFormComponent = ({
   const {
     setValue,
     watch,
-    register,
     formState: { errors },
   } = useFormEstablishment;
+
+  console.log({allTransmitterByUserId});
 
   return (
     <div className="grid-row-columns">
@@ -38,7 +39,7 @@ export const EstablishmentFormComponent = ({
           options: allTransmitterByUserId,
           optionLabel: "transmitter.businessName",
           optionValue: "transmitterId",
-          disabled: allTransmitterByUserId?.length === 1,
+          // disabled: allTransmitterByUserId?.length === 1,
           valueTemplate: (item) => {
             if (!item) {
               return (
@@ -92,7 +93,7 @@ export const EstablishmentFormComponent = ({
           text: "Código del establecimiento: *",
         }}
         inputDataComponentProps={{
-          placeholder: "Ej.: DLFMATRZ001",
+          placeholder: "Ej.: 001",
           onChange: (event) => {
             setValue("code", event?.target?.value);
           },
@@ -118,7 +119,7 @@ export const EstablishmentFormComponent = ({
           text: "Calle principal: *",
         }}
         inputDataComponentProps={{
-          placeholder: "Ej.: IMP001",
+          placeholder: "Ej.: Av. 12 de Octubre",
           onChange: (event) => {
             setValue("mainStreet", event?.target?.value);
           },
@@ -131,7 +132,7 @@ export const EstablishmentFormComponent = ({
           text: "Calle secundaria:",
         }}
         inputDataComponentProps={{
-          placeholder: "Ej.: Impuesto a la renta",
+          placeholder: "Ej.: Avenida Patria",
           onChange: (data) => {
             setValue("secondaryStreet", data?.target?.value);
           },

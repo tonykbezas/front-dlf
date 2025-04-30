@@ -1,4 +1,5 @@
-import { EmissionPointSearchContainer } from './containers/emissionpoint-search.container';
+import { EmissionPointSearchContainer } from './containers/emission-point-search.container';
+
 const EmissionPointsSearch = () => {
   return <EmissionPointSearchContainer />;
 };

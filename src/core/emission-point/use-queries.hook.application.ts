@@ -140,3 +140,21 @@ export const useMutationFindEmissionPointByEstablishmentId = ({
     retry: false,
   });
 };
+
+export const useMutationFindEmissionPointById = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (queryHookData: IQueryHookProps<{ emissionPoint: string }>) =>
+      AxiosEmissionPointRepository.findById(
+        queryHookData?.payload!.emissionPoint,
+        queryHookData?.serviceOptions,
+      ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};

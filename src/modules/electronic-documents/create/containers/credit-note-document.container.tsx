@@ -60,7 +60,7 @@ const CredditNoteDocumentContainer = () => {
         panelsData={[
           {
             header: <label className="font-bold">Emisor</label>,
-            children: <EmitterSectionComponent transmitterUserSelected={undefined} establishmentSelected={undefined} emissionPointSelected={undefined} currentSecuencial={undefined} />,
+            children: <EmitterSectionComponent transmitterUserSelected={undefined} establishmentSelected={undefined} emissionPointSelected={undefined} currentsequential={undefined} />,
           },
           {
             header: <label className="font-bold">Comprobantes</label>,

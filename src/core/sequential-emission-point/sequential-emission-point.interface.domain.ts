@@ -1,7 +1,7 @@
 import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
 import { ICatalogValueProps } from '@core/catalog-value/catalogue-value.interface.domain';
 
-export interface ISecuentialEmissionPointProps {
+export interface ISequentialEmissionPointProps {
   status: string;
   secuentialEmissionPointId: string;
   emissionPointId: string;
@@ -10,32 +10,32 @@ export interface ISecuentialEmissionPointProps {
   electronicDocumentType: ICatalogValueProps;
 }
 
-export interface ISecuentialEmissionPointPayloadProps {
+export interface ISequentialEmissionPointPayloadProps {
   secuentialEmissionPointId?: string;
   emissionPointId: number;
   electronicDocumentTypeCode: string;
   secuential: string;
 }
 
-export type ISecuentialEmissionPointRepositoryProps = {
+export type ISequentialEmissionPointRepositoryProps = {
   findById(
     id: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps>;
+  ): Promise<ISequentialEmissionPointProps>;
   findByEmissionPointId(
     emissionPointId?: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps[] | undefined>;
+  ): Promise<ISequentialEmissionPointProps[] | undefined>;
   save(
-    secuencialEmissionPointPayload: ISecuentialEmissionPointPayloadProps,
+    sequentialEmissionPointPayload: ISequentialEmissionPointPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps>;
+  ): Promise<ISequentialEmissionPointProps>;
   patch(
-    secuencialEmissionPointPayload: ISecuentialEmissionPointPayloadProps,
+    sequentialEmissionPointPayload: ISequentialEmissionPointPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps>;
+  ): Promise<ISequentialEmissionPointProps>;
   delete(
     id: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps>;
+  ): Promise<ISequentialEmissionPointProps>;
 };

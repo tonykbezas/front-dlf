@@ -8,6 +8,8 @@ import { useIonRouter } from '@ionic/react';
 
 export const ProductSearchContainer = () => {
   const [visible, setVisible] = useState<boolean>(false);
+  const { setStatusBarProps, currentPathname } = useAppState();
+  const { platform } = useAppState();
   const router = useIonRouter();
   const {
     productPaginated,
@@ -19,8 +21,7 @@ export const ProductSearchContainer = () => {
     mutateDeleteProduct
 
   } = useProduct();
-  const { setStatusBarProps, currentPathname } = useAppState();
-  const { platform } = useAppState();
+
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
@@ -49,6 +50,7 @@ export const ProductSearchContainer = () => {
       ),
     });
   }, []);
+  
   return (
     <div className="flex flex-col justify-between gap-4">
       <ProductFilterComponent

@@ -5,7 +5,7 @@ import {
 } from '@interfaces/global.interface';
 import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
 import { IEstablishmentProps } from '@core/establishment/establishment.interface.domain';
-import { ISecuentialEmissionPointProps } from '@core/secuential-emission-point/secuential-emission-point.interface.domain';
+import { ISecuentialEmissionPointProps } from '@core/sequential-emission-point/sequential-emission-point.interface.domain';
 
 export interface IEmissionPointProps {
   emissionPointId: string;

@@ -1,12 +1,12 @@
 import { IQueryHookProps, IUseQueryProps } from '@interfaces/global.interface';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosSecuentialEmissionPointRepository } from './secuential-emission-point-repository.service.infrastructure';
-import { ISecuentialEmissionPointPayloadProps } from './secuential-emission-point.interface.domain';
+import { AxiosSequentialEmissionPointRepository } from './sequential-emission-point-repository.service.infrastructure';
+import { ISequentialEmissionPointPayloadProps } from './sequential-emission-point.interface.domain';
 
-export const useMutationSaveSecuentialEmissionPoint = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationSaveSequentialEmissionPoint = ({ onSuccess, onError }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<ISecuentialEmissionPointPayloadProps>) =>
-      AxiosSecuentialEmissionPointRepository.save(
+    mutationFn: (queryHookData: IQueryHookProps<ISequentialEmissionPointPayloadProps>) =>
+      AxiosSequentialEmissionPointRepository.save(
         queryHookData?.payload!,
         queryHookData?.serviceOptions,
       ),
@@ -18,13 +18,13 @@ export const useMutationSaveSecuentialEmissionPoint = ({ onSuccess, onError }: I
   });
 };
 
-export const useQueryFindSecuentialEmissionPointById = (
+export const useQueryFindSequentialEmissionPointById = (
   queryHookData: IQueryHookProps<{ id: string }>,
 ) => {
   return useQuery({
     queryKey: [queryHookData.queryKey || 'getEmissionPointById', queryHookData],
     queryFn: () =>
-      AxiosSecuentialEmissionPointRepository.findById(
+      AxiosSequentialEmissionPointRepository.findById(
         queryHookData?.payload!.id,
         queryHookData?.serviceOptions,
       ),
@@ -33,10 +33,10 @@ export const useQueryFindSecuentialEmissionPointById = (
   });
 };
 
-export const useMutationPatchSecuentialEmissionPoint = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationPatchSequentialEmissionPoint = ({ onSuccess, onError }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<ISecuentialEmissionPointPayloadProps>) =>
-      AxiosSecuentialEmissionPointRepository.patch(
+    mutationFn: (queryHookData: IQueryHookProps<ISequentialEmissionPointPayloadProps>) =>
+      AxiosSequentialEmissionPointRepository.patch(
         queryHookData?.payload!,
         queryHookData?.serviceOptions,
       ),
@@ -48,13 +48,13 @@ export const useMutationPatchSecuentialEmissionPoint = ({ onSuccess, onError }: 
   });
 };
 
-export const useMutationDeleteSecuentialEmissionPoint = ({
+export const useMutationDeleteSequentialEmissionPoint = ({
   onSuccess,
   onError,
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
-      AxiosSecuentialEmissionPointRepository.delete(
+      AxiosSequentialEmissionPointRepository.delete(
         queryHookData?.payload!.id,
         queryHookData?.serviceOptions,
       ),
@@ -66,13 +66,13 @@ export const useMutationDeleteSecuentialEmissionPoint = ({
   });
 };
 
-export const useMutationFindAllSecuentialsByEmissionPointId = ({
+export const useMutationFindAllSequentialByEmissionPointId = ({
   onSuccess,
   onError,
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<{ emissionPointId: string }>) =>
-      AxiosSecuentialEmissionPointRepository.findByEmissionPointId(
+      AxiosSequentialEmissionPointRepository.findByEmissionPointId(
         queryHookData?.payload!.emissionPointId,
         queryHookData?.serviceOptions,
       ),

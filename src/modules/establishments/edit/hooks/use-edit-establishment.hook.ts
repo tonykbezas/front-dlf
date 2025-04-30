@@ -59,8 +59,7 @@ export const useEditEstablishment = (): IEstablishmentSaveProps => {
     isPending: isPendingAllTransmitterByUserId,
   } = useQueryFindAllTransmitterByUserId({
     payload: {
-      // userId: userData?.userId,
-      userId: "7", //7 es id de transmitter actualizar api
+      userId: userData?.userId,
     },
   });
 
@@ -84,8 +83,8 @@ export const useEditEstablishment = (): IEstablishmentSaveProps => {
       await resetFormData({
         code: findEstablishmentDataResponse.code,
         establishmentTypeCode:
-          findEstablishmentDataResponse?.establishmentType.code,
-        mainStreet: findEstablishmentDataResponse.location?.mainStreet,
+          findEstablishmentDataResponse.establishmentType.code,
+        mainStreet: findEstablishmentDataResponse.location?.mainStreet || "",
         name: findEstablishmentDataResponse.name,
         transmitterId: findEstablishmentDataResponse.transmitterId,
         houseNumber: findEstablishmentDataResponse.location?.houseNumber,
@@ -96,12 +95,12 @@ export const useEditEstablishment = (): IEstablishmentSaveProps => {
     }
   };
 
-  const handleSubmitUpdateEstablishment = (
-    formData: IEstablishmentFormProps
-  ) => {
+  const handleSubmitUpdateEstablishment = () => {
+    const formData: IEstablishmentFormProps = useFormEstablishment.getValues();
+
     mutateUpdateEstablishment({
       payload: {
-        transmitterId: formData.transmitterId,
+        transmitterId: Number(formData.transmitterId),
         establishmentTypeCode: formData.establishmentTypeCode,
         code: formData.code,
         name: formData.name,

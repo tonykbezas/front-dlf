@@ -1,18 +1,18 @@
 import AxiosAdapterService from '@core/axios-adapter/axios-adapter.service';
 import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
 import {
-  ISecuentialEmissionPointPayloadProps,
-  ISecuentialEmissionPointProps,
-  ISecuentialEmissionPointRepositoryProps,
-} from './secuential-emission-point.interface.domain';
+  ISequentialEmissionPointPayloadProps,
+  ISequentialEmissionPointRepositoryProps,
+  ISequentialEmissionPointProps,
+} from './sequential-emission-point.interface.domain';
 
-export const AxiosSecuentialEmissionPointRepository: ISecuentialEmissionPointRepositoryProps = class {
+export const AxiosSequentialEmissionPointRepository: ISequentialEmissionPointRepositoryProps = class {
   static readonly _API = '/deleyf/api/v1/secuential-emission-points';
 
   static async findById(
     id: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps> {
+  ): Promise<ISequentialEmissionPointProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: `${this._API}/${id}` }, //cambiar por la url de
@@ -29,7 +29,7 @@ export const AxiosSecuentialEmissionPointRepository: ISecuentialEmissionPointRep
   static async findByEmissionPointId(
     emissionPointId?: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps[] | undefined> {
+  ): Promise<ISequentialEmissionPointProps[] | undefined> {
     try {
       if (!emissionPointId) {
         return;
@@ -48,9 +48,9 @@ export const AxiosSecuentialEmissionPointRepository: ISecuentialEmissionPointRep
   }
 
   static async save(
-    secuentialEmissionPointPayload: ISecuentialEmissionPointPayloadProps,
+    secuentialEmissionPointPayload: ISequentialEmissionPointPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps> {
+  ): Promise<ISequentialEmissionPointProps> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },
@@ -66,9 +66,9 @@ export const AxiosSecuentialEmissionPointRepository: ISecuentialEmissionPointRep
   }
 
   static async patch(
-    secuentialEmissionPointPayload: ISecuentialEmissionPointPayloadProps,
+    secuentialEmissionPointPayload: ISequentialEmissionPointPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps> {
+  ): Promise<ISequentialEmissionPointProps> {
     try {
       const payloadData = { ...secuentialEmissionPointPayload };
       delete payloadData.secuentialEmissionPointId;
@@ -90,7 +90,7 @@ export const AxiosSecuentialEmissionPointRepository: ISecuentialEmissionPointRep
   static async delete(
     emissionPointId: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<ISecuentialEmissionPointProps> {
+  ): Promise<ISequentialEmissionPointProps> {
     try {
       const response = await AxiosAdapterService.deleteWithQueryParams({
         queryProps: { endpoint: `${this._API}/${emissionPointId}` },
