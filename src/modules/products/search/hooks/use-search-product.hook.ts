@@ -1,30 +1,51 @@
-import { IProductFilterDataProps, IProductProps } from '@core/product/product.interface.domain';
+import {
+  IProductFilterDataProps,
+  IProductProps,
+} from "@core/product/product.interface.domain";
 import {
   useMutationActiveProduct,
   useMutationDeleteProduct,
   useMutationFindProductWithPaginationByFilterData,
   useQueryGetAllProduct,
-} from '@core/product/use-queries.hook.application';
-import { IHttpResponse, IPaginatedDataProps } from '@interfaces/global.interface';
-import { UseMutateAsyncFunction } from '@tanstack/react-query';
-import { useEffect } from 'react';
-import { useForm, UseFormReturn } from 'react-hook-form';
+} from "@core/product/use-queries.hook.application";
+import {
+  IHttpResponse,
+  IPaginatedDataProps,
+  IQueryHookProps,
+} from "@interfaces/global.interface";
+import { UseMutateAsyncFunction } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useForm, UseFormReturn } from "react-hook-form";
 
 export interface IProductSearchProps {
   productPaginated: IPaginatedDataProps<IProductProps[]> | undefined;
   isPendingProductPaginated: boolean;
-  onSubmitFilterProduct: (page?: number) => Promise<void>;
   useFormFilterProduct: UseFormReturn<IProductFilterDataProps>;
-  onCleanFilterProduct: () => Promise<void>;
   allProduct: IProductProps[] | undefined;
   isPendingAllProduct: boolean;
   isPendingActiveProduct: boolean;
-  mutateDeleteProduct: UseMutateAsyncFunction<IHttpResponse, Error, any, unknown>;
-  mutateActiveProduct: UseMutateAsyncFunction<IHttpResponse, Error, any, unknown>;
   isPendingDeleteProduct: boolean;
+  onSubmitFilterProduct: (page?: number) => Promise<void>;
+  onCleanFilterProduct: () => Promise<void>;
+  mutateDeleteProduct: UseMutateAsyncFunction<
+    IHttpResponse,
+    Error,
+    IQueryHookProps<{
+      id: string;
+    }>,
+    unknown
+  >;
+  mutateActiveProduct: UseMutateAsyncFunction<
+    IHttpResponse,
+    Error,
+    IQueryHookProps<{
+      id: string;
+    }>,
+    unknown
+  >;
 }
 
-export const useProduct = (): IProductSearchProps => {
+export const useSearchProduct = (): IProductSearchProps => {
   const useFormFilterProduct = useForm<IProductFilterDataProps>();
   const {
     data: productPaginated,
@@ -35,10 +56,6 @@ export const useProduct = (): IProductSearchProps => {
   const getProductPaginated = async (): Promise<void> => {
     await mutateProductPaginated({});
   };
-
-  useEffect(() => {
-    getProductPaginated();
-  }, []);
 
   const onSubmitFilterProduct = async (page?: number): Promise<void> => {
     const formData: IProductFilterDataProps = useFormFilterProduct.getValues();
@@ -57,13 +74,22 @@ export const useProduct = (): IProductSearchProps => {
     useFormFilterProduct.reset();
   };
 
-  const { data: allProduct, isPending: isPendingAllProduct } = useQueryGetAllProduct({});
+  const { data: allProduct, isPending: isPendingAllProduct } =
+    useQueryGetAllProduct({});
 
-  const { mutateAsync: mutateDeleteProduct, isPending: isPendingDeleteProduct } =
-    useMutationDeleteProduct({});
+  const {
+    mutateAsync: mutateDeleteProduct,
+    isPending: isPendingDeleteProduct,
+  } = useMutationDeleteProduct({});
 
-  const { mutateAsync: mutateActiveProduct, isPending: isPendingActiveProduct } =
-    useMutationActiveProduct({});
+  const {
+    mutateAsync: mutateActiveProduct,
+    isPending: isPendingActiveProduct,
+  } = useMutationActiveProduct({});
+
+  useEffect(() => {
+    getProductPaginated();
+  }, []);
 
   return {
     productPaginated,
@@ -76,6 +102,6 @@ export const useProduct = (): IProductSearchProps => {
     mutateDeleteProduct,
     mutateActiveProduct,
     isPendingDeleteProduct,
-    isPendingActiveProduct
+    isPendingActiveProduct,
   };
 };

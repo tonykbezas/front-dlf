@@ -152,7 +152,7 @@ export const ProductTableComponent = ({
       },
     },
   ];
-
+  console.log({ productPaginated });
   return (
     <TableComponent
       columns={columns}

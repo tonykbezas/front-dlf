@@ -6,6 +6,7 @@ import { ProductFormComponent } from "@modules/products/shared/components/produc
 import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
 
 export const ProductCreateContainer = () => {
+  const { setStatusBarProps, currentPathname, platform } = useAppState();
   const {
     useFormProduct,
     allEstablishmentByTransmitterId,
@@ -16,7 +17,6 @@ export const ProductCreateContainer = () => {
     onSubmitCreateProduct,
     findEstablishmentByTransmitterSelected,
   } = useProduct();
-  const { setStatusBarProps, currentPathname, platform } = useAppState();
 
   useEffect(() => {
     setStatusBarProps({

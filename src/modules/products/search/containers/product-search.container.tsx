@@ -1,56 +1,50 @@
-import { useEffect, useState } from 'react';
-import { useProduct } from '../hooks/use-product.hook';
-import { ProductTableComponent } from '../components/product-table.component';
-import { ProductFilterComponent } from '../components/product-filter.component';
-import { Button } from 'primereact/button';
-import { useAppState } from '@contexts/app-state.context';
-import { useIonRouter } from '@ionic/react';
+import { useEffect, useState } from "react";
+import { useSearchProduct } from "../hooks/use-search-product.hook";
+import { ProductTableComponent } from "../components/product-table.component";
+import { ProductFilterComponent } from "../components/product-filter.component";
+import { Button } from "primereact/button";
+import { useAppState } from "@contexts/app-state.context";
+import { useIonRouter } from "@ionic/react";
 
 export const ProductSearchContainer = () => {
-  const [visible, setVisible] = useState<boolean>(false);
-  const { setStatusBarProps, currentPathname } = useAppState();
-  const { platform } = useAppState();
   const router = useIonRouter();
+  const { currentPathname, platform, setStatusBarProps } = useAppState();
+  const [visible, setVisible] = useState<boolean>(false);
   const {
     productPaginated,
     isPendingProductPaginated,
-    onCleanFilterProduct,
-    onSubmitFilterProduct,
     useFormFilterProduct,
     mutateActiveProduct,
-    mutateDeleteProduct
-
-  } = useProduct();
+    mutateDeleteProduct,
+    onCleanFilterProduct,
+    onSubmitFilterProduct,
+  } = useSearchProduct();
 
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
-      pageTitle: 'Tabla de productos',
-      titlesPath: [
-        { title: 'Productos', path: '/products/search/' },
-      ],
-      goBackRoute: '/products/search/',
-      showGoBackButton: true,
+      pageTitle: "Tabla de productos",
+      titlesPath: [{ title: "Productos", path: "/products/search/" }],
+      showGoBackButton: false,
       statusBarChildren: (
         <>
           <Button
-            className={` ${platform === 'web' ? '' : 'min-w-full'}`}
+            className={` ${platform === "web" ? "" : "min-w-full"}`}
             label="Nuevo"
             icon="pi-plus"
-            onClick={() => router.push('/products/create')}
+            onClick={() => router.push("/products/create")}
           />
           <Button
-            className={` ${platform === 'web' ? '' : 'min-w-full'}`}
+            className={` ${platform === "web" ? "" : "min-w-full"}`}
             label="Filtrar"
             icon="pi-filter"
             onClick={() => setVisible(!visible)}
           />
-          
         </>
       ),
     });
   }, []);
-  
+
   return (
     <div className="flex flex-col justify-between gap-4">
       <ProductFilterComponent
