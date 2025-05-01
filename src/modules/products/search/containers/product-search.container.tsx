@@ -58,7 +58,6 @@ export const ProductSearchContainer = () => {
         visible={visible}
         onSubmitFilterProduct={onSubmitFilterProduct}
         onCleanFilterProduct={onCleanFilterProduct}
-        allProduct={[]}
         useFormFilterProduct={useFormFilterProduct}
       />
       <ProductTableComponent

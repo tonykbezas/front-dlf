@@ -14,45 +14,10 @@ export const ProductEditContainer = () => {
     allTaxes,
     allTransmitterByUserId,
     allEstablishmentByTransmitterId,
+    findEstablishmentByTransmitterSelected,
     onSubmitUpdateProduct,
   } = useEditProduct();
 
-  // useEffect(() => {
-  //   setStatusBarProps({
-  //     currentPath: currentPathname,
-  //     pageTitle: 'Información del producto',
-  //     titlesPath: [
-  //       { title: 'Productos', path: '/products/search/' },
-  //       { title: 'Editar Producto' },
-  //     ],
-  //     goBackRoute: '/products/search/',
-  //     showGoBackButton: true,
-  //     statusBarChildren: (
-  //       <>
-  //         <Button
-  //           className={` ${platform === 'web' ? '' : 'min-w-full'}`}
-  //           label="Editar"
-  //           icon="pi-save"
-  //           onClick={useFormEditProduct.handleSubmit((data: any) => {
-  //             mutateUpdateProduct({
-  //               payload: {
-  //                 establishmentId: data?.establishmentId,
-  //                 transmitterId: Number(data?.transmitterId),
-  //                 productTypeCode: data?.productTypeCode,
-  //                 name: data?.name,
-  //                 code: data?.code,
-  //                 auxiliaryCode: data?.auxiliaryCode,
-  //                 value: data?.value,
-  //                 description: data?.description,
-  //                 primaryTax: data?.primaryTax,
-  //               },
-  //               serviceOptions: { showAlertMessage: true },
-  //             })})}
-  //         />
-  //       </>
-  //     ),
-  //   });
-  // }, []);
   const statusBar = {
     currentPath: currentPathname,
     pageTitle: "Información del producto",
@@ -96,6 +61,9 @@ export const ProductEditContainer = () => {
       allEstablishmentsByTransmitterId={allEstablishmentByTransmitterId || []}
       allTransmittersByUserId={allTransmitterByUserId || []}
       isUpdate={true}
+      findEstablishmentByTransmitterSelected={
+        findEstablishmentByTransmitterSelected
+      }
     />
   );
 };

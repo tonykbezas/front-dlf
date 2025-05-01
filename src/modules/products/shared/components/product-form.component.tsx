@@ -3,13 +3,17 @@ import { UseFormReturn } from "react-hook-form";
 import SelectOptionInputComponent from "@molecules/data-inputs/select-option-input.component";
 import TitleDescriptionComponent from "@molecules/textset/title-description.component";
 import { Chip } from "primereact/chip";
-import { calculateWithTaxAdapter } from "@utils/adapters/number-value.adapter";
+import {
+  calculateValueDollarWithTax,
+  numberToPercentageAdapter,
+} from "@utils/adapters/number-value.adapter";
 import { IProductFormProps } from "../interfaces/product-form.interface";
 import { ITaxProps } from "@core/tax/tax.interface.domain";
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
 import TextComponent from "@atoms/texts/text.component";
+import NumberInputComponent from "@molecules/data-inputs/number-input.component";
 
 export const ProductFormComponent = ({
   allTaxes,
@@ -18,6 +22,7 @@ export const ProductFormComponent = ({
   allTransmittersByUserId,
   isUpdate,
   useFormProduct,
+  findEstablishmentByTransmitterSelected,
 }: {
   allTaxes: ITaxProps[];
   allProductTypes: ICatalogValueProps[];
@@ -25,6 +30,9 @@ export const ProductFormComponent = ({
   allEstablishmentsByTransmitterId: IEstablishmentProps[];
   isUpdate?: boolean;
   useFormProduct: UseFormReturn<IProductFormProps>;
+  findEstablishmentByTransmitterSelected: (
+    transmitterId: string
+  ) => Promise<void>;
 }) => {
   const {
     setValue,
@@ -39,11 +47,12 @@ export const ProductFormComponent = ({
           titleTextComponentProps={{
             text: "Emisor: *",
           }}
-          errorComponentProps={{ text: errors?.transmitter?.message }}
+          errorComponentProps={{ text: errors?.transmitterId?.message }}
           inputDataComponentProps={{
             options: allTransmittersByUserId,
             optionLabel: "transmitter.businessName",
-            disabled: allTransmittersByUserId?.length === 1,
+            optionValue: "transmitterId",
+            // disabled: allTransmittersByUserId?.length === 1,
             valueTemplate: (item) => {
               if (!item) {
                 return (
@@ -69,11 +78,10 @@ export const ProductFormComponent = ({
             },
             placeholder: "Seleccionar...",
             onChange: (data) => {
-              // setTransmitterSelected(data?.value);
-              setValue("transmitter", data?.value);
+              setValue("transmitterId", data?.value);
+              findEstablishmentByTransmitterSelected(data?.value);
             },
-            useOptionAsValue: true,
-            value: watch("transmitter"),
+            value: watch("transmitterId"),
             filter: true,
           }}
         />
@@ -81,13 +89,13 @@ export const ProductFormComponent = ({
           titleTextComponentProps={{
             text: "Establecimiento: *",
           }}
-          errorComponentProps={{ text: errors?.establishment?.message }}
+          errorComponentProps={{ text: errors?.establishmentId?.message }}
           inputDataComponentProps={{
             options: allEstablishmentsByTransmitterId,
-            optionLabel: "label",
-            disabled:
-              allEstablishmentsByTransmitterId?.length === 1 ||
-              !Boolean(watch("transmitter")),
+            optionValue: "establishmentId",
+            // disabled:
+            //   allEstablishmentsByTransmitterId?.length === 1 ||
+            //   !Boolean(watch("establishmentId")),
             valueTemplate: (item) => {
               if (!item) {
                 return (
@@ -97,27 +105,20 @@ export const ProductFormComponent = ({
               return <span>{item.code + " - " + item.name}</span>;
             },
             itemTemplate: (item) => {
-              return (
-                <span>
-                  {item.transmitter.rucNumber +
-                    " - " +
-                    item.transmitter.businessName}
-                </span>
-              );
+              return <span>{item.code + " - " + item.name}</span>;
             },
             placeholder: "Seleccionar...",
             onChange: (data) => {
-              // setEstablishmentSelected(data?.value);
-              setValue("establishment", data?.value);
+              setValue("establishmentId", data?.value);
             },
-            useOptionAsValue: true,
-            value: watch("establishment"),
+            value: watch("establishmentId"),
             filter: true,
           }}
         />
       </div>
       <div className="grid-row-columns">
         <SelectOptionInputComponent
+          errorComponentProps={{ text: errors?.productTypeCode?.message }}
           titleTextComponentProps={{
             text: "Tipo:",
           }}
@@ -127,13 +128,13 @@ export const ProductFormComponent = ({
             optionValue: "code",
             placeholder: "Seleccionar...",
             onChange: (data) => {
-              console.log({ data });
               setValue("productTypeCode", data?.value);
             },
-            value: watch("productTypeCode"),
+            value: watch("productTypeCode") || "",
           }}
         />
         <TextInputComponent
+          errorComponentProps={{ text: errors?.code?.message }}
           titleTextComponentProps={{
             text: "Código: *",
           }}
@@ -142,65 +143,71 @@ export const ProductFormComponent = ({
             onChange: (data) => {
               setValue("code", data?.target?.value);
             },
-            value: watch("code"),
+            value: watch("code") || "",
           }}
         />
         <TextInputComponent
+          errorComponentProps={{ text: errors?.auxiliaryCode?.message }}
           titleTextComponentProps={{
             text: "Código Auxiliar:",
           }}
           inputDataComponentProps={{
             placeholder: "Ej.: DLFPROD001",
             onChange: (data) => {
-              setValue("auxiliaryCode", data?.target?.value);
+              setValue("auxiliaryCode", data?.target?.value, {
+                shouldDirty: true,
+              });
             },
-            value: watch("auxiliaryCode") || '',
+            value: watch("auxiliaryCode") || "",
           }}
         />
         <TextInputComponent
+          errorComponentProps={{ text: errors?.name?.message }}
           titleTextComponentProps={{
             text: "Nombre:*",
           }}
           inputDataComponentProps={{
-            placeholder: "Ej.: IMP001",
+            placeholder: "Ej.: Facturación electrónica",
             onChange: (data) => {
               setValue("name", data?.target?.value);
             },
-            value: watch("name"),
+            value: watch("name") || "",
           }}
         />
         <TextInputComponent
+          errorComponentProps={{ text: errors?.description?.message }}
           titleTextComponentProps={{
-            text: "Descripción: *",
+            text: "Descripción:",
           }}
           inputDataComponentProps={{
-            placeholder: "Ej.: Impuesto a la renta",
+            placeholder: "Ej.: Servicio de facturación",
             onChange: (data) => {
-              setValue("description", data?.target?.value);
+              setValue("description", data?.target?.value, {
+                shouldDirty: true,
+              });
             },
-            value: watch("description"),
+            value: watch("description") || "",
           }}
         />
         <SelectOptionInputComponent
+          errorComponentProps={{ text: errors?.taxCatalogValue?.message }}
           titleTextComponentProps={{
             text: "Impuesto:*",
           }}
           inputDataComponentProps={{
             options: allTaxes,
             optionLabel: "name",
-            // optionValue: "code",
+            optionValue: "code",
             placeholder: "Seleccionar...",
             useOptionAsValue: true,
             onChange: (data) => {
-              // const selectedTax = allTaxes?.find(
-              //   (tax) => tax.code === data?.value
-              // );
               setValue("taxCatalogValue", data?.value);
             },
-            value: watch("taxCatalogValue"),
+            value: watch("taxCatalogValue") || "",
           }}
         />
-        <TextInputComponent
+        <NumberInputComponent
+          errorComponentProps={{ text: errors?.price?.message }}
           titleTextComponentProps={{
             text: "Precio unitario: *",
           }}
@@ -209,10 +216,14 @@ export const ProductFormComponent = ({
             onChange: (data) => {
               setValue(
                 "price",
-                +data?.target?.value === undefined ? 0.0 : +data?.target?.value
+                data?.value === undefined || data?.value === null
+                  ? 0.0
+                  : data?.value
               );
             },
-            value: String(watch("price") ? watch("price") : 0),
+            mode: "currency",
+            currency: "USD",
+            value: Number(watch("price") ? watch("price") : 0),
           }}
         />
 
@@ -235,14 +246,14 @@ export const ProductFormComponent = ({
       <div className="grid-row-columns">
         <TitleDescriptionComponent
           titleTextComponentProps={{
-            text: "Valor impuestos:",
+            text: "Valor impuesto:",
           }}
           descriptionTextComponentProps={{
-            text: String(
-              watch("taxCatalogValue.value")
+            text: numberToPercentageAdapter({
+              decimalValue: watch("taxCatalogValue.value")
                 ? watch("taxCatalogValue.value")
-                : 0
-            ),
+                : 0,
+            }),
           }}
         />
         <TitleDescriptionComponent
@@ -250,14 +261,12 @@ export const ProductFormComponent = ({
             text: "Precio final con impuestos:",
           }}
           descriptionTextComponentProps={{
-            text: String(
-              calculateWithTaxAdapter({
-                value: watch("price") ? watch("price") : 0,
-                percentage: watch("taxCatalogValue.value")
-                  ? watch("taxCatalogValue.value")
-                  : 0,
-              })
-            ),
+            text: calculateValueDollarWithTax({
+              value: watch("price") ? watch("price") : 0,
+              percentage: watch("taxCatalogValue.value")
+                ? watch("taxCatalogValue.value")
+                : 0,
+            }),
           }}
         />
       </div>

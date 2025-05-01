@@ -7,6 +7,7 @@ import { Button } from "primereact/button";
 import { IProductProps } from "@core/product/product.interface.domain";
 import { Chip } from "primereact/chip";
 import {
+  calculateValueDollarWithTax,
   numberToMoneyAdapter,
   numberToPercentageAdapter,
 } from "@utils/adapters/number-value.adapter";
@@ -83,9 +84,11 @@ export const ProductTableComponent = ({
       body: (rowData: IProductProps) => {
         return (
           <p className="text-right">
-            {numberToMoneyAdapter({
-              value: +rowData?.productTax[0]?.tax?.value + +rowData.value,
-              numberOfDecimals: 2,
+            {calculateValueDollarWithTax({
+              value: rowData.value ? rowData.value : 0,
+              percentage: +rowData?.productTax[0]?.tax?.value
+                ? +rowData?.productTax[0]?.tax?.value
+                : 0,
             })}
           </p>
         );

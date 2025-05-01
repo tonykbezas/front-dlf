@@ -112,11 +112,13 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
           options: serviceAxiosOptions,
         },
       });
+
       const transmitterUserDetailByUser = (
         response?.data as ITransmitterUserProps[]
       )?.filter((item) => {
         return item.userId === userId;
       });
+      
       return transmitterUserDetailByUser;
     } catch (error) {
       throw error;

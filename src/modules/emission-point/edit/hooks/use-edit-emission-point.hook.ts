@@ -144,7 +144,6 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
         transmitterId: transmitterId,
       },
     });
-    console.log({ allTransmittersByUserId });
 
     useFormEditEmissionPoint.reset({
       transmitterId: transmitterId,

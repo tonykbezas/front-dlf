@@ -13,7 +13,6 @@ export interface IProductFilterProps {
   onHide: () => void;
   onSubmitFilterProduct: (page?: number) => Promise<void>;
   onCleanFilterProduct: () => Promise<void>;
-  allProduct: any[] | undefined;
   useFormFilterProduct: UseFormReturn<IProductFilterDataProps>;
 }
 
@@ -22,7 +21,6 @@ export const ProductFilterComponent = ({
   onHide,
   onSubmitFilterProduct,
   onCleanFilterProduct,
-  allProduct,
   useFormFilterProduct,
 }: IProductFilterProps) => {
   const { data: productType } = useQueryGetCatalogueByCode({

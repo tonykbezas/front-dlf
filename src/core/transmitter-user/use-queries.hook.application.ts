@@ -140,7 +140,7 @@ export const useMutationFindAllTransmitterByUserId = ({
   onError,
 }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<{ userId: string }>) =>
+    mutationFn: (queryHookData: IQueryHookProps<{ userId?: string }>) =>
       AxiosTransmitterUserRepository.findAllByUserId(
         queryHookData?.payload?.userId,
         queryHookData?.serviceOptions

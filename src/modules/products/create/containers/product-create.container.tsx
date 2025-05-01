@@ -1,15 +1,23 @@
 import { useProduct } from "../hooks/use-product.hook";
-import { IProductPayload } from "@core/product/product.interface.domain";
 import { Button } from "primereact/button";
 import { useEffect } from "react";
 import { useAppState } from "@contexts/app-state.context";
 import { ProductFormComponent } from "@modules/products/shared/components/product-form.component";
-import { IProductFormProps } from "@modules/products/shared/interfaces/product-form.interface";
+import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
 
 export const ProductCreateContainer = () => {
-  const { useFormProduct, mutateSaveProduct } = useProduct();
-  const { setStatusBarProps, currentPathname } = useAppState();
-  const { platform } = useAppState();
+  const {
+    useFormProduct,
+    allEstablishmentByTransmitterId,
+    allProductTypes,
+    allTaxes,
+    allTransmitterByUserId,
+    isLoading,
+    onSubmitCreateProduct,
+    findEstablishmentByTransmitterSelected,
+  } = useProduct();
+  const { setStatusBarProps, currentPathname, platform } = useAppState();
+
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
@@ -26,29 +34,30 @@ export const ProductCreateContainer = () => {
             className={` ${platform === "web" ? "" : "min-w-full"}`}
             label="Guardar"
             icon="pi-save"
-            onClick={useFormProduct.handleSubmit((data: IProductFormProps) => {
-              mutateSaveProduct({
-                payload: {
-                  ...data,
-                  establishmentId: 12,
-                  transmitterId: 6,
-                },
-                serviceOptions: { showAlertMessage: true },
-              });
-            })}
+            onClick={onSubmitCreateProduct}
           />
         </>
       ),
     });
   }, []);
-  
-  return (
-    <div>
-      <ProductFormComponent
-        useFormProduct={useFormProduct}
-        allProductTypes={[]}
-        allTaxes={[]}
-      />
-    </div>
+
+  return isLoading ? (
+    <ProgressSpinnerComponent
+      progressSpinnerContainerProps={{
+        className:
+          "w-full h-full flex justify-center items-center flex-col gap-2",
+      }}
+      showMessage={true}
+    />
+  ) : (
+    <ProductFormComponent
+      useFormProduct={useFormProduct}
+      allProductTypes={allProductTypes || []}
+      allTaxes={allTaxes || []}
+      allEstablishmentsByTransmitterId={allEstablishmentByTransmitterId || []}
+      allTransmittersByUserId={allTransmitterByUserId || []}
+      isUpdate={false}
+      findEstablishmentByTransmitterSelected={findEstablishmentByTransmitterSelected}
+    />
   );
 };

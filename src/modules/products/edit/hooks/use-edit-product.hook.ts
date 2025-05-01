@@ -1,20 +1,21 @@
 import { CatalogTypeCodes } from "@constants/catalogs-type/catalogs-type.constant";
+import { useAppState } from "@contexts/app-state.context";
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 import { useQueryGetCatalogueByCode } from "@core/catalog-value/use-queries.hook.application";
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
 import {
   useMutationFindAllEstablishmentsByTransmitterId,
-  useMutationFindEstablishmentById,
 } from "@core/establishment/use-queries.hook.application";
 import {
   useMutationFindProductById,
   useMutationPatchProduct,
 } from "@core/product/use-queries.hook.application";
 import { ITaxProps } from "@core/tax/tax.interface.domain";
-import { useQueryGetAllTaxes } from "@core/tax/use-queries.hook.application";
+import {
+  useMutationGetAllTaxes,
+} from "@core/tax/use-queries.hook.application";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
 import { useMutationFindAllTransmitterByUserId } from "@core/transmitter-user/use-queries.hook.application";
-import { useMutationFindTransmitterById } from "@core/transmitter/use-queries.hook.application";
 import { IProductFormProps } from "@modules/products/shared/interfaces/product-form.interface";
 import { useEffect, useMemo, useState } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
@@ -27,21 +28,21 @@ export interface IProductEditProps {
   allProductTypes: ICatalogValueProps[] | undefined;
   allEstablishmentByTransmitterId: IEstablishmentProps[] | undefined;
   allTransmitterByUserId: ITransmitterUserProps[] | undefined;
+  findEstablishmentByTransmitterSelected: (
+    transmitterId: string
+  ) => Promise<void>;
   onSubmitUpdateProduct: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 
 export const useEditProduct = (): IProductEditProps => {
   const params = useParams<{ id: string }>();
+  const { userData } = useAppState();
   const [loadingUpdateForm, setLoadingUpdateForm] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
   const useFormEditProduct = useForm<IProductFormProps>({
     defaultValues: {},
   });
-
-  const { data: allTaxes, isPending: isPendingAllTaxes } = useQueryGetAllTaxes(
-    {}
-  );
 
   const { data: allProductTypes, isPending: isPendingAllProductTypes } =
     useQueryGetCatalogueByCode({
@@ -52,6 +53,12 @@ export const useEditProduct = (): IProductEditProps => {
     mutateAsync: mutateAsyncFindProduct,
     isPending: isPendingFindProduct,
   } = useMutationFindProductById({});
+
+  const {
+    data: allTaxes,
+    mutateAsync: mutationAsyncGetAllTaxes,
+    isPending: isPendingGetAllTaxes,
+  } = useMutationGetAllTaxes({});
 
   const {
     mutateAsync: mutateAsyncUpdateProduct,
@@ -65,16 +72,6 @@ export const useEditProduct = (): IProductEditProps => {
   } = useMutationFindAllTransmitterByUserId({});
 
   const {
-    isPending: isPendingTransmitterDataById,
-    mutateAsync: mutateAsyncTransmitterDataById,
-  } = useMutationFindTransmitterById({});
-
-  const {
-    isPending: isPendingEstablishmentById,
-    mutateAsync: mutateAsyncFindAllEstablishmentById,
-  } = useMutationFindEstablishmentById({});
-
-  const {
     data: allEstablishmentByTransmitterId,
     mutateAsync: mutateAsyncFindAllEstablishmentsByTransmitterId,
     mutate: mutateFindAllEstablishmentsByTransmitterId,
@@ -82,6 +79,21 @@ export const useEditProduct = (): IProductEditProps => {
 
   const loadInitData = async () => {
     setIsInitialLoading(true);
+    const allTaxesList = await mutationAsyncGetAllTaxes({
+      serviceOptions: {
+        showAlertMessage: false,
+      },
+    });
+
+    await mutateAsyncFindAllTransmitterByUserId({
+      payload: {
+        userId: userData?.userId,
+      },
+      serviceOptions: {
+        showAlertMessage: false,
+      },
+    });
+
     const productDataResponse = await mutateAsyncFindProduct({
       payload: {
         id: params.id,
@@ -91,66 +103,56 @@ export const useEditProduct = (): IProductEditProps => {
       },
     });
 
-    await mutateAsyncFindAllTransmitterByUserId({
+    if (productDataResponse) {
+      await mutateAsyncFindAllEstablishmentsByTransmitterId({
+        payload: {
+          transmitterId: productDataResponse.transmitterId,
+        },
+        serviceOptions: {
+          showAlertMessage: false,
+        },
+      });
+
+      const taxCatalogValue = allTaxesList?.find(
+        (item) => productDataResponse.productTax[0].tax.code === item.code
+      );
+
+      const formProductData: IProductFormProps = {
+        transmitterId: productDataResponse.transmitterId,
+        establishmentId: "19",
+        productTypeCode: productDataResponse.type.code,
+        code: productDataResponse.code,
+        auxiliaryCode: productDataResponse?.auxiliaryCode,
+        name: productDataResponse.name,
+        description: productDataResponse.description,
+        taxCatalogValue: taxCatalogValue!,
+        price: productDataResponse.value,
+        status: productDataResponse.status,
+      };
+
+      await resetFormData(formProductData);
+    }
+    setIsInitialLoading(false);
+  };
+
+  const findEstablishmentByTransmitterSelected = async (
+    transmitterId: string
+  ) => {
+    mutateFindAllEstablishmentsByTransmitterId({
       payload: {
-        userId: "7", //TODO Actualizar despues de corregir el api
+        transmitterId: transmitterId,
       },
       serviceOptions: {
         showAlertMessage: false,
       },
     });
-
-    if (productDataResponse) {
-      const transmitterData = await mutateAsyncTransmitterDataById({
-        payload: {
-          transmitterId: productDataResponse.transmitterId || "7",
-        },
-        serviceOptions: {
-          showAlertMessage: false,
-        },
-      });
-
-      await mutateAsyncFindAllEstablishmentsByTransmitterId({
-        payload: {
-          transmitterId: productDataResponse.transmitterId || "7",
-        },
-        serviceOptions: {
-          showAlertMessage: false,
-        },
-      });
-
-      const establishmentData = await mutateAsyncFindAllEstablishmentById({
-        payload: {
-          // establishmentId: productDataResponse.establishmentId || '',
-          establishmentId: "15", //TODO Actualizar despues de corregir el api
-        },
-        serviceOptions: {
-          showAlertMessage: false,
-        },
-      });
-
-      if (transmitterData && establishmentData) {
-        await resetFormData({
-          transmitter: transmitterData,
-          establishment: establishmentData,
-          productTypeCode: productDataResponse.type.code,
-          code: productDataResponse.code,
-          auxiliaryCode: productDataResponse?.auxiliaryCode,
-          name: productDataResponse.name,
-          description: productDataResponse.description,
-          taxCatalogValue: productDataResponse.productTax[0].tax,
-          price: productDataResponse.value,
-        });
-      }
-    }
-    setIsInitialLoading(false);
   };
 
   const handleSubmitUpdateProduct = (formData: IProductFormProps) => {
     mutateAsyncUpdateProduct({
       payload: {
-        transmitterId: Number(formData.transmitter.transmitterId),
-        establishmentId: Number(formData.establishment.establishmentId),
+        transmitterId: Number(formData.transmitterId),
+        establishmentId: Number(formData.establishmentId),
         productTypeCode: formData.productTypeCode,
         code: formData.code,
         auxiliaryCode: formData.auxiliaryCode,
@@ -176,8 +178,8 @@ export const useEditProduct = (): IProductEditProps => {
     setLoadingUpdateForm(true);
 
     useFormEditProduct.reset({
-      transmitter: _productData.transmitter,
-      establishment: _productData.establishment,
+      transmitterId: _productData.transmitterId,
+      establishmentId: _productData.establishmentId,
       productTypeCode: _productData.productTypeCode,
       code: _productData.code,
       auxiliaryCode: _productData?.auxiliaryCode,
@@ -185,6 +187,7 @@ export const useEditProduct = (): IProductEditProps => {
       description: _productData.description,
       taxCatalogValue: _productData.taxCatalogValue,
       price: _productData.price,
+      status: _productData.status,
     });
     setTimeout(() => {
       setLoadingUpdateForm(false);
@@ -195,24 +198,18 @@ export const useEditProduct = (): IProductEditProps => {
     return (
       isPendingFindProduct ||
       isPendingUpdateProduct ||
-      isPendingAllTaxes ||
+      isPendingGetAllTaxes ||
       isPendingAllProductTypes ||
       loadingUpdateForm ||
-      isPendingEstablishmentById ||
-      isPendingTransmitterDataById ||
-      // isPendingAllEstablishmentData ||
       isPendingAllTransmitterByUserId ||
       isInitialLoading
     );
   }, [
     isPendingFindProduct,
     isPendingUpdateProduct,
-    isPendingAllTaxes,
+    isPendingGetAllTaxes,
     isPendingAllProductTypes,
     loadingUpdateForm,
-    isPendingEstablishmentById,
-    isPendingTransmitterDataById,
-    // isPendingAllEstablishmentData,
     isPendingAllTransmitterByUserId,
     isInitialLoading,
   ]);
@@ -223,19 +220,6 @@ export const useEditProduct = (): IProductEditProps => {
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (useFormEditProduct.watch("transmitter")) {
-  //     mutateFindAllEstablishmentsByTransmitterId({
-  //       payload: {
-  //         transmitterId: useFormEditProduct.watch("transmitter").transmitterId,
-  //       },
-  //       serviceOptions: {
-  //         showAlertMessage: false,
-  //       },
-  //     });
-  //   }
-  // }, [useFormEditProduct.watch("transmitter")]);
-
   return {
     isLoading,
     useFormEditProduct,
@@ -243,6 +227,7 @@ export const useEditProduct = (): IProductEditProps => {
     allProductTypes,
     allEstablishmentByTransmitterId,
     allTransmitterByUserId,
+    findEstablishmentByTransmitterSelected,
     onSubmitUpdateProduct,
   };
 };
