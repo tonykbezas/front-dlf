@@ -1,4 +1,4 @@
-import { useTaxDocumentDetailItems } from '../hooks/use-tax-document.hook';
+import { useElectronicDocumentDetail } from '../hooks/use-electronic-document-detail.hook';
 import CustomButtonComponent from '@atoms/buttons/custom-button.component';
 import ProgressSpinnerComponent from '@atoms/progress-spinner/progress-spinner.component';
 import { useEffect } from 'react';
@@ -7,7 +7,7 @@ import { useAppState } from '@contexts/app-state.context';
 
 const CredditNoteDocumentContainer = () => {
   // const { taxDocumentDetailItems, amountsData, setTaxDocumentDetailItems, totalValue } =
-  useTaxDocumentDetailItems();
+  // useElectronicDocumentDetail();
   // const { useFormBillDocument, onSubmitBillDocumentData } = useBillDocument({});
   const { setStatusBarProps, currentPathname } = useAppState();
   const { platform } = useAppState();

@@ -1,13 +1,15 @@
-import { IPromotionTypeProps } from '@core/product/product.interface.domain';
-import { ITaxProps } from '@core/tax/tax.interface.domain';
+import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
+import { ITaxProps } from "@core/tax/tax.interface.domain";
 
 export interface IElectronicDocumentDetailItemProps {
   itemCode: string;
+  itemAuxiliaryCode?: string;
   itemId: string;
   itemDescription: string;
   itemName: string;
   itemUnitValue: number;
   quantity: number;
+  itemPrice: number;
   subtotal: number;
   itemDiscounts: IDiscountProps[];
   discountTotalValue: number;
@@ -33,7 +35,7 @@ export interface IAmmountData {
   isTipValue?: boolean;
   description: string;
   value: number;
-  type: 'money' | 'percentage';
+  type: "money" | "percentage";
   prefixSimbol?: string;
   suffixSimbol?: string;
 }
@@ -60,5 +62,5 @@ export interface IDiscountProps {
   promotionDescription: string;
   promotionPercentage?: number | null;
   promotionValue?: number | null;
-  promotionType?: IPromotionTypeProps | null;
+  promotionType?: ICatalogValueProps | null;
 }

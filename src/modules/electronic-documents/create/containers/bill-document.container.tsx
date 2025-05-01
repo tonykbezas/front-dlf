@@ -1,20 +1,20 @@
-import AccordionPanelComponent from '@molecules/panels/accordion-panel.component';
-import ClientSectionComponent from '../components/client-section.component';
-import EmitterSectionComponent from '../components/emitter-section.component';
-import TaxDocumentDetailSectionComponent from '../components/tax-document-detail-section.component';
-import TaxDocumentInformationSectionComponent from '../components/tax-document-information-section.component';
-import { useTaxDocumentDetailItems } from '../hooks/use-tax-document.hook';
-import CustomButtonComponent from '@atoms/buttons/custom-button.component';
-import { useBillDocument } from '../hooks/use-bill-document.hook';
-import ProgressSpinnerComponent from '@atoms/progress-spinner/progress-spinner.component';
-import { useEffect } from 'react';
-import EmitterSelectionDataComponent from '../components/emitter-selection-data.component';
-import { ElectronicDocumentTypeCode } from '@constants/catalogs-type/catalogs-type.constant';
-import { useClientTaxDocument } from '../hooks/use-client-tax-document.hook';
-import { useAppState } from '@contexts/app-state.context';
+import AccordionPanelComponent from "@molecules/panels/accordion-panel.component";
+import ClientSectionComponent from "../components/client-section.component";
+import EmitterSectionComponent from "../components/emitter-section.component";
+import TaxDocumentDetailSectionComponent from "../components/tax-document-detail-section.component";
+import TaxDocumentInformationSectionComponent from "../components/tax-document-information-section.component";
+import { useElectronicDocumentDetail } from "../hooks/use-electronic-document-detail.hook";
+import CustomButtonComponent from "@atoms/buttons/custom-button.component";
+import { useElectronicDocument } from "../hooks/use-electronic-document.hook";
+import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
+import { useEffect, useMemo } from "react";
+import EmitterSelectionDataComponent from "../components/emitter-selection-data.component";
+import { ElectronicDocumentTypeCode } from "@constants/catalogs-type/catalogs-type.constant";
+import { useClientTaxDocument } from "../hooks/use-electronic-document-client.hook";
+import { useAppState } from "@contexts/app-state.context";
 
 const BillDocumentContainer = () => {
-  const { setStatusBarProps, currentPathname } = useAppState();
+  const { setStatusBarProps, currentPathname, platform } = useAppState();
   const {
     taxDocumentDetailItems,
     amountsDataList,
@@ -27,24 +27,20 @@ const BillDocumentContainer = () => {
     addNewItem,
     searchProductByText,
     setTaxDocumentDetailItems,
-  } = useTaxDocumentDetailItems();
+  } = useElectronicDocumentDetail();
 
   const {
     allClientesByNameOrIdentification,
     clientSelected,
     isPendingAllClientesByNameOrIdentification,
-    // useFormClientTaxDocument,
     isNewClient,
-    // clientData,
     setIsNewClient,
-    // clearClienttaxDocumentForm,
-    // handleSubmitClientTaxDocumentData,
     searchClienteByText,
     setClientSelected,
   } = useClientTaxDocument();
 
   const {
-    isWebPlatform,
+    isLoading,
     allIdentification,
     allPaymentMethods,
     allEmissionPointByEstablishmentId,
@@ -52,32 +48,32 @@ const BillDocumentContainer = () => {
     allTransmitterByUserId,
     allClientTypes,
     useFormBillDocument,
-    emissionPointSelected,
-    establishmentSelected,
-    transmitterUserSelected,
-    setEmissionPointSelected,
-    setEstablishmentSelected,
-    setTransmitterSelected,
+    // emissionPointSelected,
+    // establishmentSelected,
+    // transmitterUserSelected,
     handleSubmitBillDocumentData,
-  } = useBillDocument({
+    findEstablishmentByTransmitterSelected,
+    findEmissionPointByEstablihsmentSelected,
+  } = useElectronicDocument({
     electronicDocumentTypeCode: ElectronicDocumentTypeCode.BILL,
     taxDocumentDetailItems,
     tipValue,
     totalDetails,
     totalValue,
     isNewClient,
-    // clientData,
   });
+
+  const isWebPlatform = useMemo(() => platform === "web", [platform]);
 
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
-      pageTitle: 'Detalle del comprobante',
+      pageTitle: "Detalle del comprobante",
       titlesPath: [
-        { title: 'Comprobantes', path: '/electronic-documents/search/' },
-        { title: 'Nueva factura' },
+        { title: "Comprobantes", path: "/electronic-documents/search/" },
+        { title: "Nueva factura" },
       ],
-      goBackRoute: '/electronic-documents/search',
+      goBackRoute: "/electronic-documents/search",
       showGoBackButton: true,
       // statusBarChildren: (
       //   <>
@@ -94,10 +90,11 @@ const BillDocumentContainer = () => {
     });
   }, []);
 
-  return false ? (
+  return isLoading ? (
     <ProgressSpinnerComponent
       progressSpinnerContainerProps={{
-        className: 'w-full h-full flex justify-center items-center flex-col gap-2',
+        className:
+          "w-full h-full flex justify-center items-center flex-col gap-2",
       }}
       showMessage={true}
     />
@@ -108,13 +105,16 @@ const BillDocumentContainer = () => {
         allTransmitterByUserId={allTransmitterByUserId}
         allEstablishmentByTransmitterId={allEstablishmentByTransmitterId}
         allEmissionPointByEstablishmentId={allEmissionPointByEstablishmentId}
-        transmitterUserSelected={transmitterUserSelected}
-        emissionPointSelected={emissionPointSelected}
-        establishmentSelected={establishmentSelected}
+        // transmitterUserSelected={transmitterUserSelected}
+        // emissionPointSelected={emissionPointSelected}
+        // establishmentSelected={establishmentSelected}
         useFormBillDocument={useFormBillDocument}
-        setEmissionPointSelected={setEmissionPointSelected}
-        setEstablishmentSelected={setEstablishmentSelected}
-        setTransmitterSelected={setTransmitterSelected}
+        findEstablishmentByTransmitterSelected={
+          findEstablishmentByTransmitterSelected
+        }
+        findEmissionPointByEstablihsmentSelected={
+          findEmissionPointByEstablihsmentSelected
+        }
       />
       <AccordionPanelComponent
         panelsData={[
@@ -123,9 +123,15 @@ const BillDocumentContainer = () => {
             children: (
               <EmitterSectionComponent
                 isWebPlatform={isWebPlatform}
-                emissionPointSelected={emissionPointSelected}
-                establishmentSelected={establishmentSelected}
-                transmitterUserSelected={transmitterUserSelected}
+                emissionPointSelected={
+                  useFormBillDocument.getValues().emissionPoint
+                }
+                establishmentSelected={
+                  useFormBillDocument.getValues().establishment
+                }
+                transmitterUserSelected={
+                  useFormBillDocument.getValues().transmitterUser
+                }
               />
             ),
           },
@@ -146,15 +152,15 @@ const BillDocumentContainer = () => {
                 isWebPlatform={isWebPlatform}
                 allIdentification={allIdentification}
                 useFormBillDocument={useFormBillDocument}
-                // useFormClientTaxDocument={useFormClientTaxDocument}
-                allClientesByNameOrIdentification={allClientesByNameOrIdentification}
+                allClientesByNameOrIdentification={
+                  allClientesByNameOrIdentification
+                }
                 searchClienteByText={searchClienteByText}
                 isPendingAllClientesByNameOrIdentification={
                   isPendingAllClientesByNameOrIdentification
                 }
                 clientSelected={clientSelected}
                 setClientSelected={setClientSelected}
-                // clearClienttaxDocumentForm={clearClienttaxDocumentForm}
                 isNewClient={isNewClient}
                 setIsNewClient={setIsNewClient}
                 allClientTypes={allClientTypes}
@@ -171,7 +177,9 @@ const BillDocumentContainer = () => {
                 taxDocumentDetailItems={taxDocumentDetailItems || []}
                 useFormBillDocument={useFormBillDocument}
                 allProductByTextSearch={allProductByTextSearch}
-                isPendingAllProductByTextSearch={isPendingAllProductByTextSearch}
+                isPendingAllProductByTextSearch={
+                  isPendingAllProductByTextSearch
+                }
                 tipValue={tipValue}
                 setTipValue={setTipValue}
                 searchProductByText={searchProductByText}
@@ -181,27 +189,36 @@ const BillDocumentContainer = () => {
             ),
           },
         ]}
-        AccordionElementProps={{ multiple: true, activeIndex: [0, 1, 2, 3, 4, 5, 6] }}
+        AccordionElementProps={{
+          multiple: true,
+          activeIndex: [0, 1, 2, 3, 4, 5, 6],
+        }}
       />
       <CustomButtonComponent
         customButtonContainerProps={{
-          className: `${isWebPlatform ? 'panel-container !flex-row justify-end' : 'justify-end pt-4 pb-2'} w-full `,
+          className: `${
+            isWebPlatform
+              ? "panel-container !flex-row justify-end"
+              : "justify-end pt-4 pb-2"
+          } w-full `,
         }}
         buttonProps={{
-          icon: 'pi pi-arrow-right',
-          className: `flex-row-reverse ${isWebPlatform ? 'py-2 px-6' : 'py-3 w-full'}`,
+          icon: "pi pi-arrow-right",
+          className: `flex-row-reverse ${
+            isWebPlatform ? "py-2 px-6" : "py-3 w-full"
+          }`,
           onClick: (e) => {
             handleSubmitBillDocumentData(e);
           },
         }}
         iconTextComponentProps={{
           iconTextContainerProps: {
-            className: 'w-full flex justify-center',
+            className: "w-full flex justify-center",
           },
           textComponentProps: {
-            text: 'Generar factura',
+            text: "Generar factura",
             textProps: {
-              className: 'text-base font-bold',
+              className: "text-base font-bold",
             },
           },
         }}

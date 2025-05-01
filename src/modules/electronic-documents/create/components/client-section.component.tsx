@@ -7,7 +7,7 @@ import TextInputComponent from '@molecules/data-inputs/text-input.component';
 import TitleDescriptionComponent from '@molecules/textset/title-description.component';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { UseFormReturn } from 'react-hook-form';
-import { IElectronicDocumentFormDataProps } from '../hooks/use-bill-document.hook';
+import { IElectronicDocumentFormDataProps } from '../hooks/use-electronic-document.hook';
 
 const ClientSectionComponent = ({
   isWebPlatform,

@@ -2,9 +2,9 @@ import {
   IFilterPaginationDataProps,
   IHttpResponse,
   IPaginatedDataProps,
-} from '@interfaces/global.interface';
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
-import { ICatalogValueProps } from '@core/catalog-value/catalogue-value.interface.domain';
+} from "@interfaces/global.interface";
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
+import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 
 export interface IElectronicDocumentFilterDataProps {
   code?: string;
@@ -85,40 +85,93 @@ export interface IElectronicDocumentItemDetailProps {
   total: number;
 }
 
-export interface IElectronicDocumentPayload {
-  // id?: number,
-  // name: string;
-  // typeCode: string;
-  // code: string;
-  // value: string;
-  // codePercentage: string;
+// export interface IElectronicDocumentPayload {
+// id?: number,
+// name: string;
+// typeCode: string;
+// code: string;
+// value: string;
+// codePercentage: string;
 
-  transmitterId: string;
-  electronicDocumentTypeCode: string;
-  saveClient?: boolean;
-  clientId?: string; // Opcional porque no se envía si saveClient es true
-  client?: IClientElectronicDocumentProps; // Opcional porque solo se envía si saveClient es true
-  establishmentId: string;
-  establishmentCode: string;
-  emissionPointId: string;
-  emissionPointCode: string;
-  emissionDate: string;
-  taxApplicated: string;
-  valueTaxApplicated: string;
-  paymentTypeCode: string;
-  additionalInformation?: string;
-  ivaValue: number;
-  subtotalWithTax: number;
-  totalPromotion: number;
-  subtotalZeroPercent: number;
-  irpbnrValue: number;
-  subtotalNoIvaObject: number;
-  subtotalIvaExempt: number;
-  subtotalIva: number;
-  iceValue: number;
-  tipValue: number;
-  total: number;
-  products: IProductDetailElectronicDocumentProps[];
+// transmitterId: string;
+// electronicDocumentTypeCode: string;
+// saveClient?: boolean;
+// clientId?: string; // Opcional porque no se envía si saveClient es true
+// client?: IClientElectronicDocumentProps; // Opcional porque solo se envía si saveClient es true
+// establishmentId: string;
+// establishmentCode: string;
+// emissionPointId: string;
+// emissionPointCode: string;
+// emissionDate: string;
+// taxApplicated: string;
+// valueTaxApplicated: string;
+// paymentTypeCode: string;
+// additionalInformation?: string;
+// ivaValue: number;
+// subtotalWithTax: number;
+// totalPromotion: number;
+// subtotalZeroPercent: number;
+// irpbnrValue: number;
+// subtotalNoIvaObject: number;
+// subtotalIvaExempt: number;
+// subtotalIva: number;
+// iceValue: number;
+// tipValue: number;
+// total: number;
+// products: IProductDetailElectronicDocumentProps[];
+// }
+
+export interface IElectronicDocumentPayload {
+  tributaryInformation: {
+    transmitterId: string;
+    documentCode: string;
+    establishmentId: string;
+    emissionPointId: string;
+  };
+  electronicDocumentInfo: {
+    emissionDate: string;
+    establishmentId: string;
+    transmitterId: string;
+    saveClient: Boolean;
+    clientId?: string; //este campo no se envia si el campo saveClient se envia en true
+    clientToSave?: {
+      // este objeto se envia cuando save client es true
+      buyerTypeCode: string;
+      buyerIdentificationTypeCode: string;
+      buyerIdentification: string;
+      buyerFullname: string;
+      buyerEmail: string;
+      buyerMobilePhone: string;
+      buyerAddress: string;
+    };
+    totalWithoutTaxes: number;
+    totalDiscount: number;
+    tip: number;
+    total: number;
+    currencyCode: string;
+    ivaRetentionValue: number;
+    rentRetentionValue: number;
+    totalWithTaxes: {
+      taxDetailTypeCode: string;
+      taxTypeCode: string; //Tabla CATALOGUE_VALUE: code: TIM-IVA,  catalogue_type_id: 1 --> code: TIM, name: Tipos de impuestos
+      taxCode: string; //Tabla TAXES - code: IVA-15
+      taxableBase: number;
+      taxValue: number;
+      rate: number;
+      additionalDiscount: number;
+    }[];
+    payments: {
+      paymentMethodCode: string; //Obligatorio
+      total: number; //Obligatorio
+      timeUnitCode?: string; //Opcional
+      paymentTerm?: string; //Opcional
+    }[];
+  };
+  detail: IProductDetailElectronicDocumentProps[];
+  additionalInformation: {
+    name: string;
+    value: string;
+  }[];
 }
 
 export interface IClientElectronicDocumentProps {
@@ -131,32 +184,63 @@ export interface IClientElectronicDocumentProps {
   completeAddress: string;
 }
 
+// export interface IProductDetailElectronicDocumentProps {
+//   productId: string;
+//   productName: string;
+//   productDescription: string;
+//   taxApplicated: string;
+//   valueTaxApplicated: string;
+//   quantity: number;
+//   discount: number;
+//   subtotalDiscount: number;
+//   subtotal: number;
+//   total: number;
+// }
+
 export interface IProductDetailElectronicDocumentProps {
-  productId: string;
-  productName: string;
-  productDescription: string;
-  taxApplicated: string;
-  valueTaxApplicated: string;
+  mainCode: string;
+  auxiliaryCode?: string;
+  description?: string;
+  itemCode: string;
   quantity: number;
+  unitPrice: number;
   discount: number;
-  subtotalDiscount: number;
-  subtotal: number;
-  total: number;
+  totalPriceWithoutTax: number;
+  additionalInformation?: {
+    name: string;
+    value: string;
+  }[];
+  taxDetails: {
+    taxDetailTypeCode: string;
+    taxTypeCode: string;
+    taxCode: string;
+    taxableBase: number;
+    taxValue: number;
+    rate: number;
+    additionalDiscount: number;
+  }[];
 }
 
 export type IElectronicDocumentsRepositoryProps = {
-  findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<IElectronicDocumentProps[]>;
-  findById(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IElectronicDocumentProps>;
+  findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IElectronicDocumentProps[]>;
+  findById(
+    id: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IElectronicDocumentProps>;
   findByCode(
     code: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IElectronicDocumentProps>;
   findWithPaginationByFilterData(
-    filterPaginationData: IFilterPaginationDataProps<IElectronicDocumentFilterDataProps> | {},
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    filterPaginationData:
+      | IFilterPaginationDataProps<IElectronicDocumentFilterDataProps>
+      | {},
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IElectronicDocumentProps[]>>;
   save(
     electronicDocumentPayload: IElectronicDocumentPayload,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse>;
 };
