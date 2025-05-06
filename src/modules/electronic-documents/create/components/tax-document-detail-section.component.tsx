@@ -14,7 +14,7 @@ const TaxDocumentDetailSectionComponent = ({
   taxDocumentDetailItems,
   amountsDataList,
   totalValue,
-  useFormBillDocument,
+  useFormElectronicDocument,
   allProductByTextSearch,
   isPendingAllProductByTextSearch,
   tipValue,
@@ -27,7 +27,7 @@ const TaxDocumentDetailSectionComponent = ({
   taxDocumentDetailItems: IElectronicDocumentDetailItemProps[];
   amountsDataList: IAmmountData[];
   totalValue: number;
-  useFormBillDocument: UseFormReturn<any>;
+  useFormElectronicDocument: UseFormReturn<any>;
   allProductByTextSearch: IProductProps[] | undefined;
   isPendingAllProductByTextSearch: boolean;
   tipValue: number;
@@ -36,7 +36,7 @@ const TaxDocumentDetailSectionComponent = ({
   searchProductByText: (productTextSearch: string) => void;
   setTaxDocumentDetailItems: (taxDocumentDetailItems: IElectronicDocumentDetailItemProps[]) => void;
 }): JSX.Element => {
-  const { setValue, watch } = useFormBillDocument;
+  const { setValue, watch } = useFormElectronicDocument;
   return (
     <div className="panel-container">
       <TaxDocumentDetailTableComponent

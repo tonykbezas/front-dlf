@@ -5,22 +5,20 @@ import SelectOptionInputComponent from '@molecules/data-inputs/select-option-inp
 import SwitchInputComponent from '@molecules/data-inputs/switch-input.component';
 import TextInputComponent from '@molecules/data-inputs/text-input.component';
 import TitleDescriptionComponent from '@molecules/textset/title-description.component';
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect } from 'react';
 import { UseFormReturn } from 'react-hook-form';
-import { IElectronicDocumentFormDataProps } from '../hooks/use-electronic-document.hook';
+import { IElectronicDocumentFormDataProps } from '../interfaces/electronic-document-form.interface';
 
 const ClientSectionComponent = ({
   isWebPlatform,
   allClientTypes = [],
   allIdentification = [],
-  useFormBillDocument,
-  // useFormClientTaxDocument,
+  useFormElectronicDocument,
   allClientesByNameOrIdentification,
   isPendingAllClientesByNameOrIdentification,
   clientSelected,
   isNewClient,
   setIsNewClient,
-  // clearClienttaxDocumentForm,
   setClientSelected,
   searchClienteByText,
 }: {
@@ -29,7 +27,7 @@ const ClientSectionComponent = ({
   isWebPlatform: boolean;
   allClientTypes: ICatalogValueProps[] | undefined;
   allIdentification: ICatalogValueProps[] | undefined;
-  useFormBillDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
+  useFormElectronicDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
   // useFormClientTaxDocument: UseFormReturn<IClientTaxDocumentFormDataProps>;
   clientSelected: IClientValueProps | undefined;
   isNewClient: boolean;
@@ -43,7 +41,7 @@ const ClientSectionComponent = ({
     watch,
     formState: { errors },
     clearErrors,
-  } = useFormBillDocument;
+  } = useFormElectronicDocument;
 
   // const {
   //   setValue: setValueClient,

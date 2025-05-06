@@ -1,5 +1,5 @@
 import { useLocation } from "react-router";
-import BillDocumentContainer from "./containers/bill-document.container";
+import BillDocumentContainer from "./containers/electronic-document.container";
 import CredditNoteDocumentContainer from "./containers/credit-note-document.container";
 import NotFoundMessageComponent from "@atoms/messages/not-fount-message.component";
 

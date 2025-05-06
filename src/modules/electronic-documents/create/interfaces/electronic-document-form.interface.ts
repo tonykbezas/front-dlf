@@ -3,9 +3,12 @@ import { IClientValueProps } from "@core/client/client-value.interface.domain";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
+import { IPaymentMethodFormProps } from "./payment-method-form.interface";
 
 export interface IElectronicDocumentFormDataProps {
-  paymentMethod: ICatalogValueProps | undefined;
+  electronicDocumentTypeCode: string | undefined;
+  currencyCode: string | undefined;
+  paymentMethod: IPaymentMethodFormProps[] | undefined;
   transmitterUser: ITransmitterUserProps | undefined;
   establishment: IEstablishmentProps | undefined;
   emissionPoint: IEmissionPointProps | undefined;

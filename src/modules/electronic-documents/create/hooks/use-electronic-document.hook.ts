@@ -20,6 +20,7 @@ import { ToastMessageDefaultProps } from "@constants/default-properties/toast-de
 import { _globalToastRef } from "@contexts/toast.context";
 import {
   IElectronicDocumentPayload,
+  IPaymentMethodPayloadProps,
   IProductDetailElectronicDocumentProps,
 } from "@core/electronic-documents/electronic-documents.interface.domain";
 import { format } from "@formkit/tempo";
@@ -33,7 +34,9 @@ import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-docum
 
 export interface IUseCreateTaxDocumentProps {
   isLoading: boolean;
-  useFormBillDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
+  useFormElectronicDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
+  allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
+  allCurrencyTypes: ICatalogValueProps[] | undefined;
   allPaymentMethods: ICatalogValueProps[] | undefined;
   allIdentification: ICatalogValueProps[] | undefined;
   allClientTypes: ICatalogValueProps[] | undefined;
@@ -89,16 +92,30 @@ export const useElectronicDocument = ({
 }): IUseCreateTaxDocumentProps => {
   const { userData } = useAppState();
 
-  const useFormBillDocument = useForm<IElectronicDocumentFormDataProps>({
+  const useFormElectronicDocument = useForm<IElectronicDocumentFormDataProps>({
     defaultValues: {},
     resolver: zodResolver(
       isNewClient ? TaxDocumentWithClientFormSchema : TaxDocumentFormSchema
     ),
   });
 
+  const {
+    data: allElectronicDocumentTypes,
+    isPending: isPendingAllElectronicDocumentTypes,
+  } = useQueryGetCatalogueByCode({
+    payload: {
+      catalogTypeCode: CatalogTypeCodes.ELECTRONIC_DOCUMENT_TYPE_CODE,
+    },
+  });
+
   const { data: allPaymentMethods, isPending: isPendingAllPaymentMethods } =
     useQueryGetCatalogueByCode({
       payload: { catalogTypeCode: CatalogTypeCodes.PAYMENT_METHODS_CODE },
+    });
+
+  const { data: allCurrencyTypes, isPending: isPendingAllCurrencyTypes } =
+    useQueryGetCatalogueByCode({
+      payload: { catalogTypeCode: CatalogTypeCodes.CURRENCY_TYPES },
     });
 
   const { data: allIdentification, isPending: isPendingAllIdentificationType } =
@@ -141,7 +158,7 @@ export const useElectronicDocument = ({
     //     | IEstablishmentProps[]
     //     | undefined;
     //   if (establishmentList?.length === 1) {
-    //     useFormBillDocument.setValue("establishment", establishmentList[0], {
+    //     useElectronicDocument.setValue("establishment", establishmentList[0], {
     //       shouldDirty: true,
     //     });
     //     setEstablishmentSelected(establishmentList[0]);
@@ -158,7 +175,7 @@ export const useElectronicDocument = ({
     //     | IEmissionPointProps[]
     //     | undefined;
     //   if (emissionPointList?.length === 1) {
-    //     useFormBillDocument.setValue("emissionPoint", emissionPointList[0], {
+    //     useElectronicDocument.setValue("emissionPoint", emissionPointList[0], {
     //       shouldDirty: true,
     //     });
     //     setEmissionPointSelected(emissionPointList[0]);
@@ -259,6 +276,10 @@ export const useElectronicDocument = ({
   const onSubmitBillDocumentData = async (
     formData: IElectronicDocumentFormDataProps
   ): Promise<void> => {
+    if (!formData?.electronicDocumentTypeCode) {
+      return;
+    }
+
     if (!formData?.transmitterUser) {
       return;
     }
@@ -272,6 +293,10 @@ export const useElectronicDocument = ({
     }
 
     if (!formData?.paymentMethod) {
+      return;
+    }
+
+    if (!formData?.currencyCode) {
       return;
     }
 
@@ -296,9 +321,20 @@ export const useElectronicDocument = ({
       taxDocumentDetailItems
     );
 
+    const paymentMethodData = formData?.paymentMethod?.map(
+      (item): IPaymentMethodPayloadProps => {
+        return {
+          paymentMethodCode: item.paymentMethodType.code,
+          total: item.paymentValue,
+          paymentTerm: String(item.paymentTerm),
+          timeUnitCode: item.timeUnitType?.code,
+        };
+      }
+    );
+
     const electronicDocumentData: IElectronicDocumentPayload = {
       tributaryInformation: {
-        documentCode: "TDE-F",
+        documentCode: formData.electronicDocumentTypeCode,
         transmitterId: formData.transmitterUser.transmitterId,
         establishmentId: formData.establishment.establishmentId,
         emissionPointId: formData.emissionPoint.emissionPointId,
@@ -324,16 +360,12 @@ export const useElectronicDocument = ({
         totalDiscount: totalDetails.totalDiscount,
         tip: totalDetails.tipValue,
         total: totalDetails.total,
-        currencyCode: "DLF-CAT-VAL-MON-USD",
+        // currencyCode: "DLF-CAT-VAL-MON-USD",
+        currencyCode: formData.currencyCode,
         ivaRetentionValue: 0,
         rentRetentionValue: 0,
         totalWithTaxes: [],
-        payments: [
-          {
-            paymentMethodCode: formData.paymentMethod.code,
-            total: -1,
-          },
-        ],
+        payments: paymentMethodData,
       },
       detail: productData,
       additionalInformation: [],
@@ -402,7 +434,7 @@ export const useElectronicDocument = ({
     });
   };
 
-  const handleSubmitBillDocumentData = useFormBillDocument.handleSubmit(
+  const handleSubmitBillDocumentData = useFormElectronicDocument.handleSubmit(
     onSubmitBillDocumentData,
     onErrorBillDocumentData
   );
@@ -410,20 +442,27 @@ export const useElectronicDocument = ({
   const isLoading = useMemo(() => {
     return (
       isPendingAllIdentificationType ||
+      isPendingAllCurrencyTypes ||
       isPendingAllPaymentMethods ||
       isPendingAllClientTypes ||
-      isPendingAllTransmitterByUserId
+      isPendingAllTransmitterByUserId ||
+      isPendingAllElectronicDocumentTypes
     );
   }, [
+    isPendingAllIdentificationType,
+    isPendingAllCurrencyTypes,
     isPendingAllClientTypes,
     isPendingAllPaymentMethods,
     isPendingAllTransmitterByUserId,
+    isPendingAllElectronicDocumentTypes,
   ]);
 
   return {
     isLoading,
-    useFormBillDocument,
+    useFormElectronicDocument,
+    allElectronicDocumentTypes,
     allPaymentMethods,
+    allCurrencyTypes,
     allIdentification,
     allClientTypes,
     allTransmitterByUserId,

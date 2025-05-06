@@ -121,6 +121,20 @@ export interface IElectronicDocumentItemDetailProps {
 // products: IProductDetailElectronicDocumentProps[];
 // }
 
+export interface IPaymentMethodProps {
+  paymentMethodType: ICatalogValueProps; //Obligatorio
+  total: number; //Obligatorio
+  timeUnitType?: ICatalogValueProps; //Opcional
+  paymentTerm?: string; //Opcional
+}
+
+export interface IPaymentMethodPayloadProps {
+  paymentMethodCode: string; //Obligatorio
+  total: number; //Obligatorio
+  timeUnitCode?: string; //Opcional
+  paymentTerm?: string; //Opcional
+}
+
 export interface IElectronicDocumentPayload {
   tributaryInformation: {
     transmitterId: string;
@@ -160,12 +174,7 @@ export interface IElectronicDocumentPayload {
       rate: number;
       additionalDiscount: number;
     }[];
-    payments: {
-      paymentMethodCode: string; //Obligatorio
-      total: number; //Obligatorio
-      timeUnitCode?: string; //Opcional
-      paymentTerm?: string; //Opcional
-    }[];
+    payments: IPaymentMethodPayloadProps[];
   };
   detail: IProductDetailElectronicDocumentProps[];
   additionalInformation: {

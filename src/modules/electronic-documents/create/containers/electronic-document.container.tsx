@@ -12,6 +12,7 @@ import EmitterSelectionDataComponent from "../components/emitter-selection-data.
 import { ElectronicDocumentTypeCode } from "@constants/catalogs-type/catalogs-type.constant";
 import { useClientTaxDocument } from "../hooks/use-electronic-document-client.hook";
 import { useAppState } from "@contexts/app-state.context";
+import SelectOptionInputComponent from "@molecules/data-inputs/select-option-input.component";
 
 const BillDocumentContainer = () => {
   const { setStatusBarProps, currentPathname, platform } = useAppState();
@@ -41,16 +42,15 @@ const BillDocumentContainer = () => {
 
   const {
     isLoading,
+    allElectronicDocumentTypes,
     allIdentification,
     allPaymentMethods,
+    allCurrencyTypes,
     allEmissionPointByEstablishmentId,
     allEstablishmentByTransmitterId,
     allTransmitterByUserId,
     allClientTypes,
-    useFormBillDocument,
-    // emissionPointSelected,
-    // establishmentSelected,
-    // transmitterUserSelected,
+    useFormElectronicDocument,
     handleSubmitBillDocumentData,
     findEstablishmentByTransmitterSelected,
     findEmissionPointByEstablihsmentSelected,
@@ -75,18 +75,6 @@ const BillDocumentContainer = () => {
       ],
       goBackRoute: "/electronic-documents/search",
       showGoBackButton: true,
-      // statusBarChildren: (
-      //   <>
-      //     {/* <Button className={` ${isWebPlatform ? '' : 'min-w-full'}`} label="Nuevo" icon="pi-arrow-left" onClick={() => console.log('Nuevo')} />
-      //     <Button className={` ${isWebPlatform ? '' : 'min-w-full'}`} label="Editar" icon="pi-arrow-left" onClick={() => console.log('Editar')} /> */}
-      //     <Button
-      //       className={` ${isWebPlatform ? '' : 'min-w-full'}`}
-      //       label="Guardar"
-      //       icon="pi-arrow-left"
-      //       onClick={() => console.log('Guardar')}
-      //     />
-      //   </>
-      // ),
     });
   }, []);
 
@@ -99,16 +87,45 @@ const BillDocumentContainer = () => {
       showMessage={true}
     />
   ) : (
-    <div className="pb-2">
+    <div className="pb-2 flex flex-col">
+      <div
+        className={`pt-2 pb-4 gap-4 ${
+          isWebPlatform ? "grid grid-cols-4 gap-4" : "flex flex-col"
+        }`}
+      >
+        <SelectOptionInputComponent
+          componentContainerProps={{
+            className: `${isWebPlatform ? "max-w-max" : "min-w-full"} pt-2`,
+          }}
+          titleTextComponentProps={{
+            text: "Tipo de comprobante: *",
+          }}
+          onlyInput={true}
+          errorComponentProps={{
+            text: useFormElectronicDocument?.formState?.errors
+              ?.electronicDocumentTypeCode?.message,
+          }}
+          inputDataComponentProps={{
+            options: allElectronicDocumentTypes,
+            optionLabel: "name",
+            optionValue: "code",
+            placeholder: "Seleccionar...",
+            onChange: (data) => {
+              useFormElectronicDocument?.setValue(
+                "electronicDocumentTypeCode",
+                data?.value
+              );
+            },
+            value: useFormElectronicDocument?.watch("electronicDocumentTypeCode"),
+          }}
+        />
+      </div>
       <EmitterSelectionDataComponent
         isWebPlatform={isWebPlatform}
         allTransmitterByUserId={allTransmitterByUserId}
         allEstablishmentByTransmitterId={allEstablishmentByTransmitterId}
         allEmissionPointByEstablishmentId={allEmissionPointByEstablishmentId}
-        // transmitterUserSelected={transmitterUserSelected}
-        // emissionPointSelected={emissionPointSelected}
-        // establishmentSelected={establishmentSelected}
-        useFormBillDocument={useFormBillDocument}
+        useFormElectronicDocument={useFormElectronicDocument}
         findEstablishmentByTransmitterSelected={
           findEstablishmentByTransmitterSelected
         }
@@ -124,13 +141,13 @@ const BillDocumentContainer = () => {
               <EmitterSectionComponent
                 isWebPlatform={isWebPlatform}
                 emissionPointSelected={
-                  useFormBillDocument.getValues().emissionPoint
+                  useFormElectronicDocument.getValues().emissionPoint
                 }
                 establishmentSelected={
-                  useFormBillDocument.getValues().establishment
+                  useFormElectronicDocument.getValues().establishment
                 }
                 transmitterUserSelected={
-                  useFormBillDocument.getValues().transmitterUser
+                  useFormElectronicDocument.getValues().transmitterUser
                 }
               />
             ),
@@ -140,8 +157,9 @@ const BillDocumentContainer = () => {
             children: (
               <TaxDocumentInformationSectionComponent
                 isWebPlatform={isWebPlatform}
-                allPaymentMethods={allPaymentMethods}
-                useFormBillDocument={useFormBillDocument}
+                allCurrencyTypes={allCurrencyTypes || []}
+                allPaymentMethods={allPaymentMethods || []}
+                useFormElectronicDocument={useFormElectronicDocument}
               />
             ),
           },
@@ -151,7 +169,7 @@ const BillDocumentContainer = () => {
               <ClientSectionComponent
                 isWebPlatform={isWebPlatform}
                 allIdentification={allIdentification}
-                useFormBillDocument={useFormBillDocument}
+                useFormElectronicDocument={useFormElectronicDocument}
                 allClientesByNameOrIdentification={
                   allClientesByNameOrIdentification
                 }
@@ -175,7 +193,7 @@ const BillDocumentContainer = () => {
                 amountsDataList={amountsDataList}
                 totalValue={totalValue}
                 taxDocumentDetailItems={taxDocumentDetailItems || []}
-                useFormBillDocument={useFormBillDocument}
+                useFormElectronicDocument={useFormElectronicDocument}
                 allProductByTextSearch={allProductByTextSearch}
                 isPendingAllProductByTextSearch={
                   isPendingAllProductByTextSearch

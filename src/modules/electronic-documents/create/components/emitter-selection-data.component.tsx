@@ -9,7 +9,7 @@ const EmitterSelectionDataComponent = ({
   allTransmitterByUserId = [],
   allEmissionPointByEstablishmentId = [],
   allEstablishmentByTransmitterId = [],
-  useFormBillDocument,
+  useFormElectronicDocument,
   findEstablishmentByTransmitterSelected,
   findEmissionPointByEstablihsmentSelected,
 }: {
@@ -17,7 +17,7 @@ const EmitterSelectionDataComponent = ({
   allEmissionPointByEstablishmentId: IEmissionPointProps[] | undefined;
   allEstablishmentByTransmitterId: IEstablishmentProps[] | undefined;
   allTransmitterByUserId: ITransmitterUserProps[] | undefined;
-  useFormBillDocument: UseFormReturn<any>;
+  useFormElectronicDocument: UseFormReturn<any>;
   findEstablishmentByTransmitterSelected: (
     transmitterId: string
   ) => Promise<void>;
@@ -29,7 +29,7 @@ const EmitterSelectionDataComponent = ({
     setValue,
     watch,
     formState: { errors },
-  } = useFormBillDocument;
+  } = useFormElectronicDocument;
 
   return (
     <div
