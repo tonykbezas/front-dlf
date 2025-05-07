@@ -4,7 +4,7 @@ import { UseFormReturn } from "react-hook-form";
 import CustomButtonComponent from "@atoms/buttons/custom-button.component";
 import { useAppState } from "@contexts/app-state.context";
 import { Dispatch, SetStateAction } from "react";
-import { IPaymentMethodFormProps } from "../../interfaces/payment-method-form.interface";
+import { IPaymentMethodFormProps } from "../interfaces/payment-method-form.interface";
 import NumberInputComponent from "@molecules/data-inputs/number-input.component";
 import { showPaymentTermInputsBySRICode } from "@constants/payment-method/payment-method-form.const";
 
@@ -45,7 +45,7 @@ export const PaymentMethodFormFormComponent = ({
           }}
           onlyInput={true}
           inputDataComponentProps={{
-            options: (allPaymentMethodTypes || []) as any,
+            options: allPaymentMethodTypes,
             optionLabel: "name",
             placeholder: "Seleccionar...",
             onChange: (data) => {
@@ -76,6 +76,8 @@ export const PaymentMethodFormFormComponent = ({
               });
             },
             value: watch("paymentValue") || 0,
+            mode: "currency",
+            currency: "USD",
           }}
         />
         {showPaymentTermInputsBySRICode.includes(

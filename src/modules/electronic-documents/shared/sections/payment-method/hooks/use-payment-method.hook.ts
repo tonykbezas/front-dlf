@@ -5,8 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CatalogTypeCodes } from "@constants/catalogs-type/catalogs-type.constant";
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 import { _globalToastRef } from "@contexts/toast.context";
-import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
 import { IPaymentMethodFormProps } from "../interfaces/payment-method-form.interface";
+import { IPaymentMethodProps } from "@core/electronic-documents/electronic-documents.interface.domain";
 
 export interface IUseCreateTaxDocumentProps {
   isLoading: boolean;
@@ -22,9 +22,13 @@ export interface IUseCreateTaxDocumentProps {
 }
 
 export const usePaymentMethod = ({
-  useFormElectronicDocument,
+  getAllPaymentMethodValues,
+  setAllPaymentMethodValues,
 }: {
-  useFormElectronicDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
+  getAllPaymentMethodValues: () => IPaymentMethodFormProps[] | undefined;
+  setAllPaymentMethodValues: (
+    data: IPaymentMethodFormProps[] | undefined
+  ) => void;
 }): IUseCreateTaxDocumentProps => {
   const [openPaymentMethodForm, setOpenPaymentMethodForm] = useState(false);
   const [isSavingPaymentData, setSavingData] = useState(false);
@@ -56,26 +60,27 @@ export const usePaymentMethod = ({
     }
 
     setSavingData(true);
-    const currentAllPaymentMethods =
-      useFormElectronicDocument.getValues("paymentMethod") || [];
-    const paymentMethodData = useFormPaymentMethod.getValues();
-    console.log({ paymentMethodData });
+    const currentAllPaymentMethods = getAllPaymentMethodValues() || [];
+    const newPaymentMethodData = useFormPaymentMethod.getValues();
+    console.log({ newPaymentMethodData });
 
-    if (paymentMethodData.index === -1) {
-      useFormElectronicDocument.setValue("paymentMethod", [
+    if (newPaymentMethodData.index === -1) {
+      setAllPaymentMethodValues([
         ...currentAllPaymentMethods,
-        paymentMethodData,
+        newPaymentMethodData,
       ]);
     } else {
       const paymentMethodDataToUpdate =
-        currentAllPaymentMethods[paymentMethodData.index];
+        currentAllPaymentMethods[newPaymentMethodData.index];
+
       paymentMethodDataToUpdate.paymentMethodType =
-        paymentMethodData.paymentMethodType;
-      paymentMethodDataToUpdate.paymentValue = paymentMethodData.paymentValue;
+        newPaymentMethodData.paymentMethodType;
+      paymentMethodDataToUpdate.paymentValue =
+        newPaymentMethodData.paymentValue;
       paymentMethodDataToUpdate.paymentTerm =
-        paymentMethodData.paymentTerm || undefined;
+        newPaymentMethodData.paymentTerm || undefined;
       paymentMethodDataToUpdate.timeUnitType =
-        paymentMethodData.timeUnitType || undefined;
+        newPaymentMethodData.timeUnitType || undefined;
     }
     setSavingData(false);
     setOpenPaymentMethodForm(false);

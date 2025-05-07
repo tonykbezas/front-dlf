@@ -4,12 +4,11 @@ import SelectOptionInputComponent from "@molecules/data-inputs/select-option-inp
 import TitleDescriptionComponent from "@molecules/textset/title-description.component";
 import { UseFormReturn } from "react-hook-form";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
-import { PaymentMethodTableComponent } from "./payment-method/payment-method-table.component";
+import { PaymentMethodSectionComponent } from "@modules/electronic-documents/shared/sections/payment-method/section";
 
 const TaxDocumentInformationSectionComponent = ({
   isWebPlatform,
   useFormElectronicDocument,
-  allPaymentMethods,
   allCurrencyTypes,
 }: {
   isWebPlatform: boolean;
@@ -31,29 +30,6 @@ const TaxDocumentInformationSectionComponent = ({
           isWebPlatform ? "grid-row-columns" : "flex flex-col-reverse gap-4"
         }
       >
-        {/* <SelectOptionInputComponent
-          componentContainerProps={{
-            className: `${isWebPlatform ? '' : 'min-w-full'}`,
-          }}
-          titleTextComponentProps={{
-            text: 'Metodo de pago: *',
-          }}
-          errorComponentProps={{ text: errors?.paymentMethod?.message }}
-          inputDataComponentProps={{
-            options: allPaymentMethods.sort((a, b) => {
-              if (a.name > b.name) return 1;
-              if (a.name < b.name) return -1;
-              return 0;
-            }),
-            placeholder: 'Seleccionar...',
-            optionLabel: 'name',
-            useOptionAsValue: true,
-            onChange: (data) => {
-              setValue('paymentMethod', data?.value);
-            },
-            value: watch('paymentMethod'),
-          }}
-        /> */}
         <DateInputComponent
           componentContainerProps={{
             className: `${isWebPlatform ? "" : "min-w-full"}`,
@@ -194,8 +170,14 @@ const TaxDocumentInformationSectionComponent = ({
         /> */}
       </div>
       <div>
-        <PaymentMethodTableComponent
-          useFormElectronicDocument={useFormElectronicDocument}
+        <PaymentMethodSectionComponent
+          getAllPaymentMethodValues={() =>
+            useFormElectronicDocument.watch("paymentMethod")
+          }
+          setAllPaymentMethodValues={(data) =>
+            useFormElectronicDocument.setValue("paymentMethod", data)
+          }
+          tableData={useFormElectronicDocument.watch("paymentMethod")}
         />
       </div>
     </div>
