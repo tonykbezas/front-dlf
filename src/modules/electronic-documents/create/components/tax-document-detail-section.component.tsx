@@ -4,11 +4,10 @@ import {
   IElectronicDocumentDetailItemProps,
 } from "../interfaces/tax-document.interface";
 import AmmountPanelComponent from "./amounts-panel.component";
-import TextAreaInputComponent from "@molecules/data-inputs/text-area-input.component";
 import { UseFormReturn } from "react-hook-form";
 import { IProductProps } from "@core/product/product.interface.domain";
 import { Dispatch, SetStateAction } from "react";
-import { AdditionalInformationSectionComponent } from "@modules/electronic-documents/shared/sections/additional-information/section";
+import { AdditionalInformationModule } from "@modules/electronic-documents/shared/submodules/additional-information/module";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
 
 const TaxDocumentDetailSectionComponent = ({
@@ -40,7 +39,6 @@ const TaxDocumentDetailSectionComponent = ({
     taxDocumentDetailItems: IElectronicDocumentDetailItemProps[]
   ) => void;
 }): JSX.Element => {
-  const { setValue, watch } = useFormElectronicDocument;
   return (
     <div className="panel-container">
       <TaxDocumentDetailTableComponent
@@ -67,7 +65,7 @@ const TaxDocumentDetailSectionComponent = ({
           setTipValue={setTipValue}
         />
         <div className="flex flex-col gap-px flex-1 min-w-64">
-          <AdditionalInformationSectionComponent
+          <AdditionalInformationModule
             getAllAdditionalInformationValues={() =>
               useFormElectronicDocument.watch("additionalInformation")
             }

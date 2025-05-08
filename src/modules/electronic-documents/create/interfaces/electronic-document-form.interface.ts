@@ -3,8 +3,8 @@ import { IClientValueProps } from "@core/client/client-value.interface.domain";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
-import { IPaymentMethodFormProps } from "../../shared/sections/payment-method/interfaces/payment-method-form.interface";
-import { IAdditionalInformationFormProps } from "@modules/electronic-documents/shared/sections/additional-information/interfaces/additional-information-form.interface";
+import { IPaymentMethodFormProps } from "../../shared/submodules/payment-method/interfaces/payment-method-form.interface";
+import { IAdditionalInformationFormProps } from "@modules/electronic-documents/shared/submodules/additional-information/interfaces/additional-information-form.interface";
 
 export interface IElectronicDocumentFormDataProps {
   electronicDocumentTypeCode: string | undefined;

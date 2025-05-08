@@ -4,7 +4,7 @@ import SelectOptionInputComponent from "@molecules/data-inputs/select-option-inp
 import TitleDescriptionComponent from "@molecules/textset/title-description.component";
 import { UseFormReturn } from "react-hook-form";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
-import { PaymentMethodSectionComponent } from "@modules/electronic-documents/shared/sections/payment-method/section";
+import { PaymentMethodModule } from "@modules/electronic-documents/shared/submodules/payment-method/module";
 
 const TaxDocumentInformationSectionComponent = ({
   isWebPlatform,
@@ -170,7 +170,7 @@ const TaxDocumentInformationSectionComponent = ({
         /> */}
       </div>
       <div>
-        <PaymentMethodSectionComponent
+        <PaymentMethodModule
           getAllPaymentMethodValues={() =>
             useFormElectronicDocument.watch("paymentMethod")
           }

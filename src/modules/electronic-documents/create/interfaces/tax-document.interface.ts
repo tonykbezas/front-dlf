@@ -1,11 +1,13 @@
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 import { ITaxProps } from "@core/tax/tax.interface.domain";
+import { IAdditionalInformationFormProps } from "@modules/electronic-documents/shared/submodules/additional-information/interfaces/additional-information-form.interface";
 
 export interface IElectronicDocumentDetailItemProps {
   itemCode: string;
   itemAuxiliaryCode?: string;
   itemId: string;
   itemDescription: string;
+  additionalItemDescription?: IAdditionalInformationFormProps[];
   itemName: string;
   itemUnitValue: number;
   quantity: number;
@@ -14,8 +16,10 @@ export interface IElectronicDocumentDetailItemProps {
   itemDiscounts: IDiscountProps[];
   discountTotalValue: number;
   subtotalWithDiscount: number;
-  ivaTaxCatalog?: ITaxProps;
-  ivaTaxValue: number;
+  taxValues: ITaxValueProps[];
+  totalTaxValue: number;
+  // ivaTaxCatalog?: ITaxProps;
+  // ivaTaxValue: number;
   subtotalWithDiscountAndIVA: number;
   iceCatalog?: ITaxProps;
   irbpnrCatalog?: ITaxProps;
@@ -27,7 +31,7 @@ export interface IItemEditDataProps {
   subtotal?: number;
   discountTotalValue?: number;
   subtotalWithDiscount?: number;
-  ivaTaxValue?: number;
+  totalTaxValue?: number;
   subtotalWithDiscountAndIVA?: number;
 }
 
@@ -63,4 +67,14 @@ export interface IDiscountProps {
   promotionPercentage?: number | null;
   promotionValue?: number | null;
   promotionType?: ICatalogValueProps | null;
+}
+
+export interface ITaxValueProps {
+  taxDetailTypeCode: string;
+  taxTypeCode: string;
+  taxCode: string;
+  taxableBase: number;
+  taxValue: number;
+  rate: number;
+  additionalDiscount?: number;
 }

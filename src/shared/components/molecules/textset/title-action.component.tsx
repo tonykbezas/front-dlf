@@ -1,5 +1,5 @@
-import TextComponent from '@atoms/texts/text.component';
-import { ITitleActionComponentProps } from './textset.interface';
+import TextComponent from "@atoms/texts/text.component";
+import { ITitleActionComponentProps } from "./textset.interface";
 
 const TitleActionComponent = ({
   actionButtons,
@@ -8,16 +8,23 @@ const TitleActionComponent = ({
   titleActionsContainerProps,
 }: ITitleActionComponentProps): JSX.Element => {
   return (
-    <div {...titleDescriptionContainerProps} className={titleDescriptionContainerProps?.className}>
+    <div
+      {...titleDescriptionContainerProps}
+      className={titleDescriptionContainerProps?.className}
+    >
       <TextComponent
         {...titleTextComponentProps}
-        textType={titleTextComponentProps?.textType || 'label'}
-        textProps={titleTextComponentProps?.textProps || { className: 'font-bold' }}
+        textType={titleTextComponentProps?.textType || "label"}
+        textProps={
+          titleTextComponentProps?.textProps || { className: "font-bold" }
+        }
       />
       {actionButtons && (
         <div
           {...titleActionsContainerProps}
-          className={titleActionsContainerProps?.className || 'flex justify-end gap-4'}
+          className={
+            titleActionsContainerProps?.className || "flex justify-end gap-4"
+          }
         >
           {actionButtons}
         </div>

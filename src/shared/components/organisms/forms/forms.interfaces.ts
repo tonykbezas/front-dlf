@@ -1,7 +1,7 @@
-import { IColumnComponentProps } from "@interfaces/global.interface";
+import { IColumnComponentProps, IDivElementProps } from "@interfaces/global.interface";
 import { Dispatch, ReactNode, SetStateAction } from "react";
 
-export interface IDataTableWithPopUpFomrProps {
+export interface IDataTableWithPopUpFomrProps<T = unknown> {
     title: string,
     titlePopUp: string,
     columns: IColumnComponentProps[];
@@ -10,5 +10,6 @@ export interface IDataTableWithPopUpFomrProps {
     popUpForm: ReactNode;
     isLoadingTableData: boolean;
     titleActionButtons: ReactNode;
-    tableData: any[];
+    tableData?: T[];
+    titleTableContainerProps?: IDivElementProps;
   }

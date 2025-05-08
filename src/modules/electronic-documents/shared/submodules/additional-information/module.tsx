@@ -7,7 +7,7 @@ import { AdditionalInformationFormFormComponent } from "./components/additional-
 import { IAdditionalInformationFormProps } from "./interfaces/additional-information-form.interface";
 import { useAdditionalInformation } from "./hooks/use-additional-information.hook";
 
-export const AdditionalInformationSectionComponent = ({
+export const AdditionalInformationModule = ({
   getAllAdditionalInformationValues,
   setAllAdditionalInformationValues,
   tableData,

@@ -15,6 +15,7 @@ export const DataTableWithPopUpFomrComponent = ({
   isLoadingTableData,
   titleActionButtons,
   tableData,
+  titleTableContainerProps,
 }: IDataTableWithPopUpFomrProps) => {
   const { platform } = useAppState();
 
@@ -41,7 +42,12 @@ export const DataTableWithPopUpFomrComponent = ({
           showMessage={true}
         />
       ) : (
-        <div className="flex flex-col gap-4 pt-4">
+        <div
+          {...titleTableContainerProps}
+          className={
+            titleTableContainerProps?.className || "flex flex-col gap-4 pt-4"
+          }
+        >
           <TitleActionComponent
             titleDescriptionContainerProps={{
               className:
@@ -63,16 +69,18 @@ export const DataTableWithPopUpFomrComponent = ({
             }}
             actionButtons={titleActionButtons}
           />
-          <div className="w-full flex justify-center items-center">
-            <TableComponent
-              columns={columns}
-              dataTableProps={{
-                className: "w-full !min-h-full",
-                value: tableData,
-                loading: isLoadingTableData,
-              }}
-            />
-          </div>
+          {tableData && (
+            <div className="w-full flex justify-center items-center">
+              <TableComponent
+                columns={columns}
+                dataTableProps={{
+                  className: "w-full !min-h-full",
+                  value: tableData,
+                  loading: isLoadingTableData,
+                }}
+              />
+            </div>
+          )}
         </div>
       )}
     </>

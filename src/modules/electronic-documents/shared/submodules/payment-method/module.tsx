@@ -2,15 +2,13 @@ import CustomButtonComponent from "@atoms/buttons/custom-button.component";
 import { useAppState } from "@contexts/app-state.context";
 import { IColumnComponentProps } from "@interfaces/global.interface";
 import { Button } from "primereact/button";
-import { UseFormReturn } from "react-hook-form";
 import { numberToMoneyAdapter } from "@utils/adapters/number-value.adapter";
 import { DataTableWithPopUpFomrComponent } from "@organisms/forms/data-table-with-pop-up-form.component";
-import { IElectronicDocumentFormDataProps } from "@modules/electronic-documents/create/interfaces/electronic-document-form.interface";
-import { usePaymentMethod } from "@modules/electronic-documents/shared/sections/payment-method/hooks/use-payment-method.hook";
+import { usePaymentMethod } from "@modules/electronic-documents/shared/submodules/payment-method/hooks/use-payment-method.hook";
 import { PaymentMethodFormFormComponent } from "./components/payment-method-form.component";
-import { IPaymentMethodFormProps } from "@modules/electronic-documents/shared/sections/payment-method/interfaces/payment-method-form.interface";
+import { IPaymentMethodFormProps } from "@modules/electronic-documents/shared/submodules/payment-method/interfaces/payment-method-form.interface";
 
-export const PaymentMethodSectionComponent = ({
+export const PaymentMethodModule = ({
   tableData,
   getAllPaymentMethodValues,
   setAllPaymentMethodValues,
