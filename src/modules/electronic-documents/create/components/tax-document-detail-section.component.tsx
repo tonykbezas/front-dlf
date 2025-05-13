@@ -9,6 +9,7 @@ import { IProductProps } from "@core/product/product.interface.domain";
 import { Dispatch, SetStateAction } from "react";
 import { AdditionalInformationModule } from "@modules/electronic-documents/shared/submodules/additional-information/module";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
+import ElectronicDocumentDetailTableComponent from "./electronic-document-detail-table.component";
 
 const TaxDocumentDetailSectionComponent = ({
   isWebPlatform,
@@ -41,14 +42,22 @@ const TaxDocumentDetailSectionComponent = ({
 }): JSX.Element => {
   return (
     <div className="panel-container">
-      <TaxDocumentDetailTableComponent
+      <ElectronicDocumentDetailTableComponent
+        electronicDocumentDetailItems={taxDocumentDetailItems}
+        setElectronicDocumentDetailItems={setTaxDocumentDetailItems}
+        allProductByTextSearch={allProductByTextSearch}
+        searchProductByText={searchProductByText}
+        isPendingAllProductByTextSearch={isPendingAllProductByTextSearch}
+        addNewItem={addNewItem}
+      />
+      {/* <TaxDocumentDetailTableComponent
         taxDocumentDetailItems={taxDocumentDetailItems}
         setTaxDocumentDetailItems={setTaxDocumentDetailItems}
         allProductByTextSearch={allProductByTextSearch}
         searchProductByText={searchProductByText}
         isPendingAllProductByTextSearch={isPendingAllProductByTextSearch}
         addNewItem={addNewItem}
-      />
+      /> */}
 
       <div
         className={`pt-2 pb-4 gap-6 ${

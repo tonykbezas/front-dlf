@@ -46,16 +46,16 @@ export interface IAmmountData {
 
 export interface ITotalDetailsProps {
   subtotal: number;
-  subtotalZeroPercent: number;
-  subtotalIVA12: number;
-  subtotalIVA15: number;
-  subtotalNotSubjectIVA: number;
-  subtotalIVAExempt: number;
+  // subtotalZeroPercent: number;
+  // subtotalIVA12: number;
+  // subtotalIVA15: number;
+  // subtotalNotSubjectIVA: number;
+  // subtotalIVAExempt: number;
   totalDiscount: number;
-  iva15Value: number;
-  iva12Value: number;
-  iceValue: number;
-  irbpnrValue: number;
+  // iva15Value: number;
+  // iva12Value: number;
+  // iceValue: number;
+  // irbpnrValue: number;
   tipValue: number;
   total: number;
 }
