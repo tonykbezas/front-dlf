@@ -135,6 +135,45 @@ export interface IPaymentMethodPayloadProps {
   paymentTerm?: string; //Opcional
 }
 
+export interface IAdditionalInformationPayloadProps {
+  name: string;
+  value: string;
+}
+
+export interface ITaxDetailsPayloadProps {
+  taxDetailTypeCode: string;
+  taxTypeCode: string; //Tabla CATALOGUE_VALUE: code: TIM-IVA,  catalogue_type_id: 1 --> code: TIM, name: Tipos de impuestos
+  taxCode: string; //Tabla TAXES - code: IVA-15
+  taxableBase: number;
+  taxValue: number;
+  rate: number;
+  additionalDiscount?: number;
+}
+
+export interface IElectronicDocumentDetailPayload {
+  mainCode: string;
+  auxiliaryCode?: string;
+  description?: string;
+  itemCode: string;
+  quantity: number;
+  unitPrice: number;
+  discount: number;
+  totalPriceWithoutTax: number;
+  additionalInformation?: IAdditionalInformationPayloadProps[];
+  taxDetails: ITaxDetailsPayloadProps[];
+}
+
+export interface IClientToSavePayloadProps {
+  // este objeto se envia cuando save client es true
+  buyerTypeCode: string;
+  buyerIdentificationTypeCode: string;
+  buyerIdentification: string;
+  buyerFullname: string;
+  buyerEmail: string;
+  buyerMobilePhone: string;
+  buyerAddress: string;
+}
+
 export interface IElectronicDocumentPayload {
   tributaryInformation: {
     transmitterId: string;
@@ -148,16 +187,7 @@ export interface IElectronicDocumentPayload {
     transmitterId: string;
     saveClient: Boolean;
     clientId?: string; //este campo no se envia si el campo saveClient se envia en true
-    clientToSave?: {
-      // este objeto se envia cuando save client es true
-      buyerTypeCode: string;
-      buyerIdentificationTypeCode: string;
-      buyerIdentification: string;
-      buyerFullname: string;
-      buyerEmail: string;
-      buyerMobilePhone: string;
-      buyerAddress: string;
-    };
+    clientToSave?: IClientToSavePayloadProps; // este objeto se envia cuando save client es true
     totalWithoutTaxes: number;
     totalDiscount: number;
     tip: number;
@@ -165,22 +195,11 @@ export interface IElectronicDocumentPayload {
     currencyCode: string;
     ivaRetentionValue: number;
     rentRetentionValue: number;
-    totalWithTaxes: {
-      taxDetailTypeCode: string;
-      taxTypeCode: string; //Tabla CATALOGUE_VALUE: code: TIM-IVA,  catalogue_type_id: 1 --> code: TIM, name: Tipos de impuestos
-      taxCode: string; //Tabla TAXES - code: IVA-15
-      taxableBase: number;
-      taxValue: number;
-      rate: number;
-      additionalDiscount: number;
-    }[];
+    totalWithTaxes: ITaxDetailsPayloadProps[];
     payments: IPaymentMethodPayloadProps[];
   };
-  detail: IProductDetailElectronicDocumentProps[];
-  additionalInformation: {
-    name: string;
-    value: string;
-  }[];
+  detail: IElectronicDocumentDetailPayload[];
+  additionalInformation?: IAdditionalInformationPayloadProps[];
 }
 
 export interface IClientElectronicDocumentProps {
@@ -206,29 +225,29 @@ export interface IClientElectronicDocumentProps {
 //   total: number;
 // }
 
-export interface IProductDetailElectronicDocumentProps {
-  mainCode: string;
-  auxiliaryCode?: string;
-  description?: string;
-  itemCode: string;
-  quantity: number;
-  unitPrice: number;
-  discount: number;
-  totalPriceWithoutTax: number;
-  additionalInformation?: {
-    name: string;
-    value: string;
-  }[];
-  taxDetails: {
-    taxDetailTypeCode: string;
-    taxTypeCode: string;
-    taxCode: string;
-    taxableBase: number;
-    taxValue: number;
-    rate: number;
-    additionalDiscount: number;
-  }[];
-}
+// export interface IProductDetailElectronicDocumentProps {
+//   mainCode: string;
+//   auxiliaryCode?: string;
+//   description?: string;
+//   itemCode: string;
+//   quantity: number;
+//   unitPrice: number;
+//   discount: number;
+//   totalPriceWithoutTax: number;
+//   additionalInformation?: {
+//     name: string;
+//     value: string;
+//   }[];
+//   taxDetails: {
+//     taxDetailTypeCode: string;
+//     taxTypeCode: string;
+//     taxCode: string;
+//     taxableBase: number;
+//     taxValue: number;
+//     rate: number;
+//     additionalDiscount: number;
+//   }[];
+// }
 
 export type IElectronicDocumentsRepositoryProps = {
   findAll(

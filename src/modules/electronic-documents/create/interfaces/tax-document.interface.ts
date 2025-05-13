@@ -51,6 +51,7 @@ export interface ITotalDetailsProps {
   // subtotalIVA15: number;
   // subtotalNotSubjectIVA: number;
   // subtotalIVAExempt: number;
+  subtotalTaxes: any[];
   totalDiscount: number;
   // iva15Value: number;
   // iva12Value: number;

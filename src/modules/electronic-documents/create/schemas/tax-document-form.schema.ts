@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const TaxDocumentFormSchema = z.object({
-  paymentMethod: z.object({}, { required_error: 'El método de pago es obligatorio' }).passthrough(),
+  // paymentMethod: z.object({}, { required_error: 'El método de pago es obligatorio' }).passthrough(),
   transmitterUser: z.object({}, { required_error: 'El emisor es obligatorio' }).passthrough(),
   establishment: z
     .object({}, { required_error: 'El establecimiento es obligatorio' })
@@ -18,7 +18,7 @@ export const TaxDocumentFormSchema = z.object({
 export type TaxDocumentFormSchemaProps = z.infer<typeof TaxDocumentFormSchema>;
 
 export const TaxDocumentWithClientFormSchema = z.object({
-  paymentMethod: z.object({}, { required_error: 'El método de pago es obligatorio' }).passthrough(),
+  // paymentMethod: z.object({}, { required_error: 'El método de pago es obligatorio' }).passthrough(),
   transmitterUser: z.object({}, { required_error: 'El emisor es obligatorio' }).passthrough(),
   establishment: z
     .object({}, { required_error: 'El establecimiento es obligatorio' })

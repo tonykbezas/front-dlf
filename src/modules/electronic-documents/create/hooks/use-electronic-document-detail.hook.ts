@@ -55,16 +55,6 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
     quantity: number
   ): IElectronicDocumentDetailItemProps => {
     const subtotal = productData?.value * quantity;
-    // const ivaCatalog = productData?.productTax?.find(
-    //   (item) => item?.tax?.type?.code === TaxTypeCode.IVA
-    // );
-    // const iceCatalog = productData?.productTax?.find(
-    //   (item) => item?.tax?.type?.code === TaxTypeCode.IVA
-    // );
-    // const irbpnrCatalog = productData?.productTax?.find(
-    //   (item) => item?.tax?.type?.code === TaxTypeCode.IVA
-    // );
-
     const filteredAndMappedItems = productData?.productPromotion?.reduce(
       (result, promotion) => {
         const promotionEndDate = promotion?.promotion?.endDate
@@ -168,27 +158,10 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
     let subtotal = 0;
     let subtotalWidthDiscount = 0;
     let totalDiscount = 0;
-    // let subtotalZeroPercent = 0;
-    // let subtotalIVA12 = 0;
-    // let subtotalIVA15 = 0;
-    // let subtotalNotSubjectIVA = 0;
-    // let subtotalIVAExempt = 0;
-    // let iva12Value = 0;
-    // let iva15Value = 0;
-    // let iceValue = 0;
-    // let irbpnrValue = 0;
-    // let showIVA15 = true;
-    // let showIVA12 = false;
-
-    // let tipValue = 0;
-
-    const ivaValuesList: IAmmountData[] = [];
-    const subtotalIVAValuesList: IAmmountData[] = [];
     const taxValuesList = new Map<string, ITaxValueProps>();
 
     taxDocumentDetailItems?.forEach((item) => {
       const subtotalItemValue = item.subtotal;
-      // const itemDiscount = subtotalItemValue - item.discountTotalValue;
       const subtotalItemValueWidthDiscount =
         subtotalItemValue - item.discountTotalValue;
 
@@ -206,94 +179,52 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
           });
         }
       });
-
-      // const itemICEValue =
-      //   subtotalItemValueWidthDiscount * (item?.iceCatalog?.value || 0);
-      // const itemIRBPNRValue =
-      //   subtotalItemValueWidthDiscount * (item?.irbpnrCatalog?.value || 0);
-
       subtotal += subtotalItemValue;
       subtotalWidthDiscount += subtotalItemValueWidthDiscount;
       totalDiscount += item.discountTotalValue;
-
-      // iceValue += itemICEValue;
-      // irbpnrValue += itemIRBPNRValue;
-
-      // if (item?.ivaTaxCatalog?.code === "IVA-0")
-      //   subtotalZeroPercent += subtotalItemValueWidthDiscount;
-      // if (item?.ivaTaxCatalog?.code === "IVA-15") {
-      //   showIVA15 = true;
-      //   subtotalIVA15 += subtotalItemValueWidthDiscount;
-      //   iva15Value +=
-      //     subtotalItemValueWidthDiscount * Number(item?.ivaTaxCatalog?.value);
-      // }
-      // if (item?.ivaTaxCatalog?.code === "IVA-12") {
-      //   showIVA12 = true;
-      //   subtotalIVA12 += subtotalItemValueWidthDiscount;
-      //   iva12Value +=
-      //     subtotalItemValueWidthDiscount * Number(item?.ivaTaxCatalog?.value);
-      // }
-      // if (item?.ivaTaxCatalog?.code === "IVA-NOI")
-      //   subtotalNotSubjectIVA += subtotalItemValueWidthDiscount;
-      // if (item?.ivaTaxCatalog?.code === "IVA-EXI")
-      //   subtotalIVAExempt += subtotalItemValueWidthDiscount;
     });
 
     let totalTaxtValue = 0;
     taxValuesList.forEach((item) => {
-      totalTaxtValue += item.taxValue; // Sumar la propiedad 'valor' de cada objeto
+      totalTaxtValue += item.taxValue;
     });
 
-    const subtotalTaxList = Array.from(
+    const subtotalTaxListArray = Array.from(
       taxValuesList,
-      ([key, value]): IAmmountData => ({
-        description: `Subtotal ${value.taxCode.replaceAll("-", " ")}`,
-        type: "money",
-        value: value.taxableBase,
-      })
+      ([key, value]) => value
     );
 
-    const taxList = Array.from(
-      taxValuesList,
-      ([key, value]): IAmmountData => ({
-        description: `${value.taxCode.replaceAll("-", " ")}`,
+    const subtotalTaxList = subtotalTaxListArray.map((item): IAmmountData => {
+      return {
+        description: `Subtotal ${item.taxCode.replaceAll("-", " ")}`,
         type: "money",
-        value: value.taxValue,
-      })
-    );
-    // const taxList = taxValuesList.forEach((item) => {
-    //   return {
-    //     description: `Subtotal ${}`,
+        value: item.taxableBase,
+      };
+    });
+    // Array.from(
+    //   taxValuesList,
+    //   ([key, value]): IAmmountData => ({
+    //     description: `Subtotal ${value.taxCode.replaceAll("-", " ")}`,
     //     type: "money",
-    //     value: subtotalIVA12,
-    //   };
-    // });
-
-    // if (showIVA12) {
-    //   subtotalIVAValuesList.push({
-    //     description: "Subtotal 12%",
+    //     value: value.taxableBase,
+    //   })
+    // );
+    // const taxListArray = Array.from(taxValuesList, ([key, value]) => value);
+    const taxList = subtotalTaxListArray.map((item): IAmmountData => {
+      return {
+        description: `${item.taxCode.replaceAll("-", " ")}`,
+        type: "money",
+        value: item.taxValue,
+      };
+    });
+    //  Array.from(
+    //   taxValuesList,
+    //   ([key, value]): IAmmountData => ({
+    //     description: `${value.taxCode.replaceAll("-", " ")}`,
     //     type: "money",
-    //     value: subtotalIVA12,
-    //   });
-    //   ivaValuesList.push({
-    //     description: "IVA 12%",
-    //     type: "money",
-    //     value: iva12Value,
-    //   });
-    // }
-
-    // if (showIVA15) {
-    //   subtotalIVAValuesList.push({
-    //     description: "Subtotal 15%",
-    //     type: "money",
-    //     value: subtotalIVA15,
-    //   });
-    //   ivaValuesList.push({
-    //     description: "IVA 15%",
-    //     type: "money",
-    //     value: iva15Value,
-    //   });
-    // }
+    //     value: value.taxValue,
+    //   })
+    // );
 
     setAmountsDataList([
       {
@@ -306,22 +237,6 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
         type: "money",
         value: subtotalWidthDiscount,
       },
-      // {
-      //   description: "Subtotal 0%",
-      //   type: "money",
-      //   value: subtotalZeroPercent,
-      // },
-      // ...subtotalIVAValuesList,
-      // {
-      //   description: "Subtotal no objeto de IVA",
-      //   type: "money",
-      //   value: subtotalNotSubjectIVA,
-      // },
-      // {
-      //   description: "Subtotal excento de IVA",
-      //   type: "money",
-      //   value: subtotalIVAExempt,
-      // },
       ...subtotalTaxList,
       {
         description: "Descuento total",
@@ -329,59 +244,21 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
         value: totalDiscount,
       },
       ...taxList,
-      // {
-      //   description: "Valor ICE",
-      //   type: "money",
-      //   value: iceValue,
-      // },
-      // ...ivaValuesList,
-      // {
-      //   description: 'IVA 12%',
-      //   type: 'money',
-      //   value: iva12Value,
-      // },
-      // {
-      //   description: "Valor IRBPNR",
-      //   type: "money",
-      //   value: irbpnrValue,
-      // },
       {
         isTipValue: true,
         description: "Propina",
         type: "money",
         value: tipValue,
       },
-      // {
-      //   description: 'Total',
-      //   type: 'money',
-      //   value: totalValue,
-      // },
     ]);
-    setTotalValue(
-      subtotalWidthDiscount +
-        totalTaxtValue +
-        // + iceValue + iva12Value + iva15Value + irbpnrValue
-        tipValue
-    );
+    setTotalValue(subtotalWidthDiscount + totalTaxtValue + tipValue);
 
     setTotalDetails({
       subtotal,
-      // subtotalZeroPercent,
-      // subtotalIVA12,
-      // subtotalIVA15,
-      // subtotalNotSubjectIVA,
-      // subtotalIVAExempt,
+      subtotalTaxes: subtotalTaxListArray,
       totalDiscount,
-      // iva12Value,
-      // iva15Value,
-      // iceValue,
-      // irbpnrValue,
       tipValue,
-      total:
-        subtotalWidthDiscount +
-        totalTaxtValue +
-        //  + iceValue + iva12Value + iva15Value + irbpnrValue
-        tipValue,
+      total: subtotalWidthDiscount + totalTaxtValue + tipValue,
     });
   };
 

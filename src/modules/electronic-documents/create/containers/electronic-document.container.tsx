@@ -55,11 +55,10 @@ const BillDocumentContainer = () => {
     findEstablishmentByTransmitterSelected,
     findEmissionPointByEstablihsmentSelected,
   } = useElectronicDocument({
-    electronicDocumentTypeCode: ElectronicDocumentTypeCode.BILL,
     taxDocumentDetailItems,
     tipValue,
     totalDetails,
-    totalValue,
+    // totalValue,
     isNewClient,
   });
 
@@ -115,6 +114,7 @@ const BillDocumentContainer = () => {
                 "electronicDocumentTypeCode",
                 data?.value
               );
+              console.log({data});
             },
             value: useFormElectronicDocument?.watch("electronicDocumentTypeCode"),
           }}

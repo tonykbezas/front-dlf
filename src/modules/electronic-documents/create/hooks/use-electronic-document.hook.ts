@@ -19,9 +19,9 @@ import {
 import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
 import { _globalToastRef } from "@contexts/toast.context";
 import {
+  IElectronicDocumentDetailPayload,
   IElectronicDocumentPayload,
   IPaymentMethodPayloadProps,
-  IProductDetailElectronicDocumentProps,
 } from "@core/electronic-documents/electronic-documents.interface.domain";
 import { format } from "@formkit/tempo";
 import {
@@ -76,19 +76,19 @@ export interface IUseCreateTaxDocumentProps {
 //   };
 
 export const useElectronicDocument = ({
-  electronicDocumentTypeCode,
+  // electronicDocumentTypeCode,
   totalDetails,
   taxDocumentDetailItems,
-  totalValue,
+  // totalValue,
   isNewClient,
   tipValue,
 }: {
   isNewClient: boolean;
   tipValue: number;
-  electronicDocumentTypeCode: string;
+  // electronicDocumentTypeCode: string;
   taxDocumentDetailItems: IElectronicDocumentDetailItemProps[] | undefined;
   totalDetails: ITotalDetailsProps | undefined;
-  totalValue: number;
+  // totalValue: number;
 }): IUseCreateTaxDocumentProps => {
   const { userData } = useAppState();
 
@@ -230,31 +230,37 @@ export const useElectronicDocument = ({
   };
 
   const adaptElectronicDocumentDetailItemPropsToProductProps = (
-    productDataList: IElectronicDocumentDetailItemProps[] | undefined
-  ): IProductDetailElectronicDocumentProps[] => {
+    itemsDataList: IElectronicDocumentDetailItemProps[] | undefined
+  ): IElectronicDocumentDetailPayload[] => {
     return (
-      productDataList?.map((item) => {
-        const mewItemData: IProductDetailElectronicDocumentProps = {
+      itemsDataList?.map((item) => {
+        const mewItemData: IElectronicDocumentDetailPayload = {
           itemCode: item.itemCode,
           mainCode: item.itemCode,
           auxiliaryCode: item.itemAuxiliaryCode,
           description: item.itemDescription,
-          additionalInformation: [],
+          additionalInformation: item.additionalItemDescription?.map(
+            (item) => ({
+              name: item.name,
+              value: item.value,
+            })
+          ),
           unitPrice: item.itemPrice,
           quantity: item.quantity,
           discount: item.discountTotalValue,
-          taxDetails: [
-            {
-              taxDetailTypeCode: "DLF-CAT-VAL-TDT-EDT",
-              taxTypeCode: item.ivaTaxCatalog?.codePercentage || "", // "TIM-IVA",
-              taxCode: item.ivaTaxCatalog?.code || "", // "IVA-15",
-              taxableBase: -1,
-              taxValue: item.ivaTaxValue,
-              rate: item.ivaTaxCatalog?.value || 0,
-              additionalDiscount: -1,
-            },
-          ],
+          taxDetails: item.taxValues,
           totalPriceWithoutTax: item.subtotal,
+          // taxDetails: [
+          //   {
+          //     taxDetailTypeCode: "DLF-CAT-VAL-TDT-EDT",
+          //     taxTypeCode: item.ivaTaxCatalog?.codePercentage || "", // "TIM-IVA",
+          //     taxCode: item.ivaTaxCatalog?.code || "", // "IVA-15",
+          //     taxableBase: -1,
+          //     taxValue: item.ivaTaxValue,
+          //     rate: item.ivaTaxCatalog?.value || 0,
+          //     additionalDiscount: -1,
+          //   },
+          // ],
           // totalPriceWithoutTax: ,
 
           // productId: item.itemId,
@@ -273,34 +279,42 @@ export const useElectronicDocument = ({
     );
   };
 
-  const onSubmitBillDocumentData = async (
-    formData: IElectronicDocumentFormDataProps
-  ): Promise<void> => {
+  const onSubmitBillDocumentData = async (): Promise<void> => {
+    const formData: IElectronicDocumentFormDataProps =
+      useFormElectronicDocument.getValues();
+    console.log({ formData });
     if (!formData?.electronicDocumentTypeCode) {
+      console.log("Falta electronicDocumentTypeCode");
       return;
     }
 
     if (!formData?.transmitterUser) {
+      console.log("Falta transmitterUser");
       return;
     }
 
     if (!formData?.establishment) {
+      console.log("Falta establishment");
       return;
     }
 
     if (!formData?.emissionPoint) {
+      console.log("Falta emissionPoint");
       return;
     }
 
     if (!formData?.paymentMethod) {
+      console.log("Falta paymentMethod");
       return;
     }
 
     if (!formData?.currencyCode) {
+      console.log("Falta currencyCode");
       return;
     }
 
     if (!totalDetails) {
+      console.log("Falta totalDetails");
       return;
     }
 
@@ -317,7 +331,7 @@ export const useElectronicDocument = ({
       : undefined;
     console.log({ taxDocumentDetailItems });
 
-    const productData = adaptElectronicDocumentDetailItemPropsToProductProps(
+    const itemsDetail = adaptElectronicDocumentDetailItemPropsToProductProps(
       taxDocumentDetailItems
     );
 
@@ -364,11 +378,14 @@ export const useElectronicDocument = ({
         currencyCode: formData.currencyCode,
         ivaRetentionValue: 0,
         rentRetentionValue: 0,
-        totalWithTaxes: [],
+        totalWithTaxes: totalDetails.subtotalTaxes,
         payments: paymentMethodData,
       },
-      detail: productData,
-      additionalInformation: [],
+      detail: itemsDetail,
+      additionalInformation: formData.additionalInformation?.map((item) => ({
+        name: item.name,
+        value: item.value,
+      })),
       // electronicDocumentTypeCode: electronicDocumentTypeCode,
       // transmitterId: formData?.transmitterUser?.transmitterId,
       // establishmentId: formData?.establishment?.establishmentId,
@@ -400,7 +417,7 @@ export const useElectronicDocument = ({
       // taxApplicated: "IVA 15", // no se puede poner como string que tax se aplico ya que pueden ser varios IVA-0, IVA-15, ICE, etc
       // valueTaxApplicated: "0.15", // se suma todos los tax ??
     };
-    console.log({ electronicDocumentData });
+    console.log({ PAYLOAD: electronicDocumentData });
     // try {
     //   // const response = await saveElectronicDocumentsAsync({
     //   //   payload: electronicDocumentData,
