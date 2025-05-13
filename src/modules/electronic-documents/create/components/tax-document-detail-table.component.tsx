@@ -10,7 +10,7 @@ import {
 } from "@utils/adapters/number-value.adapter";
 import CustomButtonComponent from "@atoms/buttons/custom-button.component";
 import { IProductProps } from "@core/product/product.interface.domain";
-import { IElectronicDocumentDetailItemProps } from "../interfaces/tax-document.interface";
+import { IElectronicDocumentDetailItemProps } from "../interfaces/electronic-document.interface";
 import {
   DataTableRowEditCompleteEvent,
   DataTableRowEditEvent,
@@ -19,7 +19,7 @@ import { Chip } from "primereact/chip";
 import { DefaultValues } from "@constants/app.constants";
 import { InputNumberChangeEvent } from "primereact/inputnumber";
 import { AdditionalItemDetailModule } from "@modules/electronic-documents/shared/submodules/additional-item-detail/module";
-import { TaxValuesTableComponent } from "./tax-values-table.component";
+import { TaxValuesTableComponent } from "./electronic-values-table.component";
 // import { IAdditionalItemDetailFormProps } from "@modules/electronic-documents/shared/submodules/additional-item-detail/interfaces/additional-item-detail-form.interface";
 
 const TaxDocumentDetailTableComponent = ({

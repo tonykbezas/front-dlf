@@ -49,7 +49,6 @@ const EmitterSelectionDataComponent = ({
         inputDataComponentProps={{
           options: allTransmitterByUserId,
           optionLabel: "transmitter.businessName",
-          // disabled: allTransmitterByUserId?.length === 1,
           valueTemplate: (item) => {
             if (!item) {
               return (
@@ -95,7 +94,6 @@ const EmitterSelectionDataComponent = ({
         inputDataComponentProps={{
           options: allEstablishmentByTransmitterId,
           optionLabel: "label",
-          // disabled: allEstablishmentByTransmitterId?.length === 1 || !Boolean(transmitterUserSelected),
           valueTemplate: (item) => {
             if (!item) {
               return (
@@ -123,7 +121,6 @@ const EmitterSelectionDataComponent = ({
           useOptionAsValue: true,
           value: watch("establishment"),
           filter: true,
-          // emptyFilterMessage: 'No se encontraron resultados',
         }}
       />
       <SelectOptionInputComponent
@@ -139,16 +136,12 @@ const EmitterSelectionDataComponent = ({
           options: allEmissionPointByEstablishmentId,
           optionLabel: "code",
           placeholder: "Seleccionar...",
-          // disabled:
-          //   allEmissionPointByEstablishmentId?.length === 1 ||
-          //   !Boolean(establishmentSelected),
           onChange: (data) => {
             setValue("emissionPoint", data?.value);
           },
           useOptionAsValue: true,
           value: watch("emissionPoint"),
           filter: true,
-          // emptyFilterMessage: 'No se encontraron resultados',
         }}
       />
     </div>

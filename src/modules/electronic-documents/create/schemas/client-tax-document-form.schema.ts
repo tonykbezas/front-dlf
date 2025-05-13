@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const ClientTaxDocumentFormSchema = z.object({
+export const ClientElectronicDocumentFormSchema = z.object({
   saveNewClient: z.boolean(),
   clientType: z
     .object({}, { required_error: 'El tipo de cliente es obligatorio' })
@@ -15,4 +15,4 @@ export const ClientTaxDocumentFormSchema = z.object({
   address: z.string({ required_error: 'La dirección es obligatoria' }),
 });
 
-export type TaxDocumentFormSchemaProps = z.infer<typeof ClientTaxDocumentFormSchema>;
+export type ClientElectronicDocumentFormSchemaProps = z.infer<typeof ClientElectronicDocumentFormSchema>;

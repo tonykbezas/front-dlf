@@ -1,6 +1,6 @@
 import { IColumnComponentProps } from "@interfaces/global.interface";
 import { TableComponent } from "@molecules/tables/table.component";
-import { ITaxValueProps } from "../interfaces/tax-document.interface";
+import { ITaxValueProps } from "../interfaces/electronic-document.interface";
 import {
   numberToMoneyAdapter,
   numberToPercentageAdapter,
@@ -63,7 +63,6 @@ export const TaxValuesTableComponent = ({
         dataTableProps={{
           className: "w-full !min-h-full",
           value: tableData,
-          //   loading: isLoadingTableData,
         }}
       />
     </div>

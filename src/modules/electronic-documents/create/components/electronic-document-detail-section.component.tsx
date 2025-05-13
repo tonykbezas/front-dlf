@@ -1,8 +1,7 @@
-import TaxDocumentDetailTableComponent from "./tax-document-detail-table.component";
 import {
   IAmmountData,
   IElectronicDocumentDetailItemProps,
-} from "../interfaces/tax-document.interface";
+} from "../interfaces/electronic-document.interface";
 import AmmountPanelComponent from "./amounts-panel.component";
 import { UseFormReturn } from "react-hook-form";
 import { IProductProps } from "@core/product/product.interface.domain";
@@ -11,9 +10,9 @@ import { AdditionalInformationModule } from "@modules/electronic-documents/share
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
 import ElectronicDocumentDetailTableComponent from "./electronic-document-detail-table.component";
 
-const TaxDocumentDetailSectionComponent = ({
+const ElectronicDocumentDetailSectionComponent = ({
   isWebPlatform,
-  taxDocumentDetailItems,
+  electronicDocumentDetailItems,
   amountsDataList,
   totalValue,
   useFormElectronicDocument,
@@ -23,10 +22,10 @@ const TaxDocumentDetailSectionComponent = ({
   setTipValue,
   addNewItem,
   searchProductByText,
-  setTaxDocumentDetailItems,
+  setElectronicDocumentDetailItems,
 }: {
   isWebPlatform: boolean;
-  taxDocumentDetailItems: IElectronicDocumentDetailItemProps[];
+  electronicDocumentDetailItems: IElectronicDocumentDetailItemProps[];
   amountsDataList: IAmmountData[];
   totalValue: number;
   useFormElectronicDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
@@ -36,29 +35,20 @@ const TaxDocumentDetailSectionComponent = ({
   setTipValue: Dispatch<SetStateAction<number>>;
   addNewItem: (newItemSelected: IProductProps) => void;
   searchProductByText: (productTextSearch: string) => void;
-  setTaxDocumentDetailItems: (
-    taxDocumentDetailItems: IElectronicDocumentDetailItemProps[]
+  setElectronicDocumentDetailItems: (
+    electronicDocumentDetailItems: IElectronicDocumentDetailItemProps[]
   ) => void;
 }): JSX.Element => {
   return (
     <div className="panel-container">
       <ElectronicDocumentDetailTableComponent
-        electronicDocumentDetailItems={taxDocumentDetailItems}
-        setElectronicDocumentDetailItems={setTaxDocumentDetailItems}
+        electronicDocumentDetailItems={electronicDocumentDetailItems}
+        setElectronicDocumentDetailItems={setElectronicDocumentDetailItems}
         allProductByTextSearch={allProductByTextSearch}
         searchProductByText={searchProductByText}
         isPendingAllProductByTextSearch={isPendingAllProductByTextSearch}
         addNewItem={addNewItem}
       />
-      {/* <TaxDocumentDetailTableComponent
-        taxDocumentDetailItems={taxDocumentDetailItems}
-        setTaxDocumentDetailItems={setTaxDocumentDetailItems}
-        allProductByTextSearch={allProductByTextSearch}
-        searchProductByText={searchProductByText}
-        isPendingAllProductByTextSearch={isPendingAllProductByTextSearch}
-        addNewItem={addNewItem}
-      /> */}
-
       <div
         className={`pt-2 pb-4 gap-6 ${
           isWebPlatform
@@ -84,28 +74,9 @@ const TaxDocumentDetailSectionComponent = ({
             tableData={useFormElectronicDocument.watch("additionalInformation")}
           />
         </div>
-
-        {/* <TextAreaInputComponent
-          titleTextComponentProps={{
-            text: 'Información adicional',
-          }}
-          inputDataComponentProps={{
-            placeholder: 'Ej.: Servicio con garantia de 2 años',
-            rows: 5,
-            // className: '',
-            className: 'w-auto',
-            onChange: (data) => {
-              setValue('additionalInformation', data?.target?.value);
-            },
-            value: watch('additionalInformation'),
-          }}
-          componentContainerProps={{
-            className: 'flex flex-col gap-px flex-1 min-w-64',
-          }}
-        /> */}
       </div>
     </div>
   );
 };
 
-export default TaxDocumentDetailSectionComponent;
+export default ElectronicDocumentDetailSectionComponent;

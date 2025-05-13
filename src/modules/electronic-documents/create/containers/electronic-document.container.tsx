@@ -1,23 +1,22 @@
 import AccordionPanelComponent from "@molecules/panels/accordion-panel.component";
 import ClientSectionComponent from "../components/client-section.component";
 import EmitterSectionComponent from "../components/emitter-section.component";
-import TaxDocumentDetailSectionComponent from "../components/tax-document-detail-section.component";
-import TaxDocumentInformationSectionComponent from "../components/tax-document-information-section.component";
+import ElectronicDocumentDetailSectionComponent from "../components/electronic-document-detail-section.component";
+import ElectronicDocumentInformationSectionComponent from "../components/electronic-document-information-section.component";
 import { useElectronicDocumentDetail } from "../hooks/use-electronic-document-detail.hook";
 import CustomButtonComponent from "@atoms/buttons/custom-button.component";
 import { useElectronicDocument } from "../hooks/use-electronic-document.hook";
 import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
 import { useEffect, useMemo } from "react";
 import EmitterSelectionDataComponent from "../components/emitter-selection-data.component";
-import { ElectronicDocumentTypeCode } from "@constants/catalogs-type/catalogs-type.constant";
-import { useClientTaxDocument } from "../hooks/use-electronic-document-client.hook";
 import { useAppState } from "@contexts/app-state.context";
 import SelectOptionInputComponent from "@molecules/data-inputs/select-option-input.component";
+import { useClientElectronicDocument } from "../hooks/use-electronic-document-client.hook";
 
 const BillDocumentContainer = () => {
   const { setStatusBarProps, currentPathname, platform } = useAppState();
   const {
-    taxDocumentDetailItems,
+    electronicDocumentDetailItems,
     amountsDataList,
     totalValue,
     allProductByTextSearch,
@@ -27,7 +26,7 @@ const BillDocumentContainer = () => {
     setTipValue,
     addNewItem,
     searchProductByText,
-    setTaxDocumentDetailItems,
+    setElectronicDocumentDetailItems,
   } = useElectronicDocumentDetail();
 
   const {
@@ -38,7 +37,7 @@ const BillDocumentContainer = () => {
     setIsNewClient,
     searchClienteByText,
     setClientSelected,
-  } = useClientTaxDocument();
+  } = useClientElectronicDocument();
 
   const {
     isLoading,
@@ -55,10 +54,9 @@ const BillDocumentContainer = () => {
     findEstablishmentByTransmitterSelected,
     findEmissionPointByEstablihsmentSelected,
   } = useElectronicDocument({
-    taxDocumentDetailItems,
+    electronicDocumentDetailItems,
     tipValue,
     totalDetails,
-    // totalValue,
     isNewClient,
   });
 
@@ -155,7 +153,7 @@ const BillDocumentContainer = () => {
           {
             header: <label className="font-bold">Comprobantes</label>,
             children: (
-              <TaxDocumentInformationSectionComponent
+              <ElectronicDocumentInformationSectionComponent
                 isWebPlatform={isWebPlatform}
                 allCurrencyTypes={allCurrencyTypes || []}
                 allPaymentMethods={allPaymentMethods || []}
@@ -188,11 +186,11 @@ const BillDocumentContainer = () => {
           {
             header: <label className="font-bold">Detalle de la factura</label>,
             children: (
-              <TaxDocumentDetailSectionComponent
+              <ElectronicDocumentDetailSectionComponent
                 isWebPlatform={isWebPlatform}
                 amountsDataList={amountsDataList}
                 totalValue={totalValue}
-                taxDocumentDetailItems={taxDocumentDetailItems || []}
+                electronicDocumentDetailItems={electronicDocumentDetailItems || []}
                 useFormElectronicDocument={useFormElectronicDocument}
                 allProductByTextSearch={allProductByTextSearch}
                 isPendingAllProductByTextSearch={
@@ -201,7 +199,7 @@ const BillDocumentContainer = () => {
                 tipValue={tipValue}
                 setTipValue={setTipValue}
                 searchProductByText={searchProductByText}
-                setTaxDocumentDetailItems={setTaxDocumentDetailItems}
+                setElectronicDocumentDetailItems={setElectronicDocumentDetailItems}
                 addNewItem={addNewItem}
               />
             ),

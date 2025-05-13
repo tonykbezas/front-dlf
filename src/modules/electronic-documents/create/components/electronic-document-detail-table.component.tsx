@@ -13,7 +13,7 @@ import { IProductProps } from "@core/product/product.interface.domain";
 import {
   IElectronicDocumentDetailItemProps,
   ITaxValueProps,
-} from "../interfaces/tax-document.interface";
+} from "../interfaces/electronic-document.interface";
 import {
   DataTableRowEditCompleteEvent,
   DataTableRowEditEvent,
@@ -22,7 +22,7 @@ import { Chip } from "primereact/chip";
 import { DefaultValues } from "@constants/app.constants";
 import { InputNumberChangeEvent } from "primereact/inputnumber";
 import { AdditionalItemDetailModule } from "@modules/electronic-documents/shared/submodules/additional-item-detail/module";
-import { TaxValuesTableComponent } from "./tax-values-table.component";
+import { TaxValuesTableComponent } from "./electronic-values-table.component";
 
 const ElectronicDocumentDetailTableComponent = ({
   electronicDocumentDetailItems,

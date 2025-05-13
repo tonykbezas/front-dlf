@@ -5,7 +5,7 @@ import { IClientValueProps } from "@core/client/client-value.interface.domain";
 import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
 import { _globalToastRef } from "@contexts/toast.context";
 
-export interface IUseClientTaxDocumentProps {
+export interface IUseClientElectronicDocumentProps {
   allClientesByNameOrIdentification: IClientValueProps[] | undefined;
   isPendingAllClientesByNameOrIdentification: boolean;
   clientSelected: IClientValueProps | undefined;
@@ -15,7 +15,7 @@ export interface IUseClientTaxDocumentProps {
   setClientSelected: Dispatch<SetStateAction<IClientValueProps | undefined>>;
 }
 
-export const useClientTaxDocument = (): IUseClientTaxDocumentProps => {
+export const useClientElectronicDocument = (): IUseClientElectronicDocumentProps => {
   const [clientSelected, setClientSelected] = useState<IClientValueProps>();
   const [isNewClient, setIsNewClient] = useState<boolean>(false);
 
@@ -33,15 +33,15 @@ export const useClientTaxDocument = (): IUseClientTaxDocumentProps => {
     });
   };
 
-  const onErrorBillDocumentData = async (): Promise<void> => {
-    _globalToastRef?.current?.show({
-      severity: "error",
-      summary: "Información del cliente Incorrecta",
-      detail:
-        "La información ingresada del cliente no es válida, por favor revisar la información y corregir",
-      life: ToastMessageDefaultProps.LIFE,
-    });
-  };
+  // const onErrorBillDocumentData = async (): Promise<void> => {
+  //   _globalToastRef?.current?.show({
+  //     severity: "error",
+  //     summary: "Información del cliente Incorrecta",
+  //     detail:
+  //       "La información ingresada del cliente no es válida, por favor revisar la información y corregir",
+  //     life: ToastMessageDefaultProps.LIFE,
+  //   });
+  // };
 
   return {
     allClientesByNameOrIdentification,

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { useQueryGetCatalogueByCode } from "@core/catalog-value/use-queries.hook.application";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,7 +15,7 @@ import { IClientValueProps } from "@core/client/client-value.interface.domain";
 import {
   IElectronicDocumentDetailItemProps,
   ITotalDetailsProps,
-} from "../interfaces/tax-document.interface";
+} from "../interfaces/electronic-document.interface";
 import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
 import { _globalToastRef } from "@contexts/toast.context";
 import {
@@ -25,14 +25,14 @@ import {
 } from "@core/electronic-documents/electronic-documents.interface.domain";
 import { format } from "@formkit/tempo";
 import {
-  TaxDocumentFormSchema,
-  TaxDocumentWithClientFormSchema,
-} from "../schemas/tax-document-form.schema";
+  ElectronicDocumentFormSchema,
+  ElectronicDocumentWithClientFormSchema,
+} from "../schemas/electronic-document-form.schema";
 import { useMutationSaveElectronicDocuments } from "@core/electronic-documents/use-queries.hook.application";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
 
-export interface IUseCreateTaxDocumentProps {
+export interface IUseCreateElectronicDocumentProps {
   isLoading: boolean;
   useFormElectronicDocument: UseFormReturn<IElectronicDocumentFormDataProps>;
   allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
@@ -55,47 +55,22 @@ export interface IUseCreateTaxDocumentProps {
   searchClienteByText: (searchClienteText: string) => void;
 }
 
-// export const DefaulElectronicDocumentFormData: IElectronicDocumentFormDataProps =
-//   {
-//     paymentMethod: undefined,
-//     transmitterUser: undefined,
-//     establishment: undefined,
-//     emissionPoint: undefined,
-//     emitionDate: undefined,
-//     additionalInformation: undefined,
-//     // isNewClient: false,
-//     searchedClientData: undefined,
-//     clientType: undefined,
-//     saveNewClient: false,
-//     email: undefined,
-//     identificationType: undefined,
-//     identification: undefined,
-//     fullName: undefined,
-//     phoneNumber: undefined,
-//     address: undefined,
-//   };
-
 export const useElectronicDocument = ({
-  // electronicDocumentTypeCode,
   totalDetails,
-  taxDocumentDetailItems,
-  // totalValue,
+  electronicDocumentDetailItems,
   isNewClient,
-  tipValue,
 }: {
   isNewClient: boolean;
   tipValue: number;
-  // electronicDocumentTypeCode: string;
-  taxDocumentDetailItems: IElectronicDocumentDetailItemProps[] | undefined;
+  electronicDocumentDetailItems: IElectronicDocumentDetailItemProps[] | undefined;
   totalDetails: ITotalDetailsProps | undefined;
-  // totalValue: number;
-}): IUseCreateTaxDocumentProps => {
+}): IUseCreateElectronicDocumentProps => {
   const { userData } = useAppState();
 
   const useFormElectronicDocument = useForm<IElectronicDocumentFormDataProps>({
     defaultValues: {},
     resolver: zodResolver(
-      isNewClient ? TaxDocumentWithClientFormSchema : TaxDocumentFormSchema
+      isNewClient ? ElectronicDocumentWithClientFormSchema : ElectronicDocumentFormSchema
     ),
   });
 
@@ -152,36 +127,12 @@ export const useElectronicDocument = ({
   const {
     data: allEstablishmentByTransmitterId,
     mutate: mutateFindAllEstablishmentsByTransmitterId,
-  } = useMutationFindAllEstablishmentsByTransmitterId({
-    // onSuccess: (responseData) => {
-    //   const establishmentList = responseData as
-    //     | IEstablishmentProps[]
-    //     | undefined;
-    //   if (establishmentList?.length === 1) {
-    //     useElectronicDocument.setValue("establishment", establishmentList[0], {
-    //       shouldDirty: true,
-    //     });
-    //     setEstablishmentSelected(establishmentList[0]);
-    //   }
-    // },
-  });
+  } = useMutationFindAllEstablishmentsByTransmitterId({});
 
   const {
     data: allEmissionPointByEstablishmentId,
     mutate: mutateFindAllEmissionPointByEstablishmentId,
-  } = useMutationFindEmissionPointByEstablishmentId({
-    // onSuccess: (responseData) => {
-    //   const emissionPointList = responseData as
-    //     | IEmissionPointProps[]
-    //     | undefined;
-    //   if (emissionPointList?.length === 1) {
-    //     useElectronicDocument.setValue("emissionPoint", emissionPointList[0], {
-    //       shouldDirty: true,
-    //     });
-    //     setEmissionPointSelected(emissionPointList[0]);
-    //   }
-    // },
-  });
+  } = useMutationFindEmissionPointByEstablishmentId({});
 
   const {
     data: allClientesByNameOrIdentification,
@@ -250,29 +201,6 @@ export const useElectronicDocument = ({
           discount: item.discountTotalValue,
           taxDetails: item.taxValues,
           totalPriceWithoutTax: item.subtotal,
-          // taxDetails: [
-          //   {
-          //     taxDetailTypeCode: "DLF-CAT-VAL-TDT-EDT",
-          //     taxTypeCode: item.ivaTaxCatalog?.codePercentage || "", // "TIM-IVA",
-          //     taxCode: item.ivaTaxCatalog?.code || "", // "IVA-15",
-          //     taxableBase: -1,
-          //     taxValue: item.ivaTaxValue,
-          //     rate: item.ivaTaxCatalog?.value || 0,
-          //     additionalDiscount: -1,
-          //   },
-          // ],
-          // totalPriceWithoutTax: ,
-
-          // productId: item.itemId,
-          // productName: item.itemName,
-          // productDescription: item.itemDescription,
-          // quantity: item.quantity,
-          // subtotal: item.subtotal,
-          // discount: item.discountTotalValue,
-          // subtotalDiscount: item.subtotalWithDiscount,
-          // taxApplicated: item.ivaTaxCatalog?.code!,
-          // valueTaxApplicated: String(item.ivaTaxCatalog?.value),
-          // total: item.subtotalWithDiscountAndIVA,
         };
         return mewItemData;
       }) || []
@@ -329,10 +257,9 @@ export const useElectronicDocument = ({
           completeAddress: formData.address || "",
         }
       : undefined;
-    console.log({ taxDocumentDetailItems });
 
     const itemsDetail = adaptElectronicDocumentDetailItemPropsToProductProps(
-      taxDocumentDetailItems
+      electronicDocumentDetailItems
     );
 
     const paymentMethodData = formData?.paymentMethod?.map(
@@ -374,7 +301,6 @@ export const useElectronicDocument = ({
         totalDiscount: totalDetails.totalDiscount,
         tip: totalDetails.tipValue,
         total: totalDetails.total,
-        // currencyCode: "DLF-CAT-VAL-MON-USD",
         currencyCode: formData.currencyCode,
         ivaRetentionValue: 0,
         rentRetentionValue: 0,
@@ -386,36 +312,6 @@ export const useElectronicDocument = ({
         name: item.name,
         value: item.value,
       })),
-      // electronicDocumentTypeCode: electronicDocumentTypeCode,
-      // transmitterId: formData?.transmitterUser?.transmitterId,
-      // establishmentId: formData?.establishment?.establishmentId,
-      // establishmentCode: formData?.establishment?.code,
-      // emissionPointId: formData?.emissionPoint?.emissionPointId,
-      // emissionPointCode: formData?.emissionPoint?.code,
-      // paymentTypeCode: formData?.paymentMethod?.code,
-      // emissionDate: format(formData?.emitionDate, "YYYY-MM-DD", "en"),
-      // clientId: formData?.searchedClientData?.clientId,
-      // saveClient: formData?.saveNewClient,
-      // client: newClientData,
-      // products: productData,
-      // // faltaria subtotoal sin impuestos: subtotalSinImpuestos
-      // subtotalZeroPercent: totalDetails?.subtotalZeroPercent || 0,
-      // subtotalIva:
-      //   (totalDetails?.subtotalIVA12 || 0) + (totalDetails?.subtotalIVA15 || 0),
-      // subtotalNoIvaObject: totalDetails?.subtotalNotSubjectIVA || 0,
-      // subtotalIvaExempt: totalDetails?.subtotalIVAExempt || 0,
-      // totalPromotion: totalDetails?.totalDiscount || 0,
-      // iceValue: totalDetails?.iceValue || 0,
-      // ivaValue:
-      //   (totalDetails?.iva12Value || 0) + (totalDetails?.iva15Value || 0),
-      // irpbnrValue: totalDetails?.irbpnrValue || 0,
-      // subtotalWithTax: totalValue, // este es subtotal seria la suma de: (subtotalSinImpuestos - Descuento + sumatoriaDeImpuestos)?
-      // tipValue: tipValue || 0,
-      // total: totalValue,
-      // additionalInformation: formData.additionalInformation,
-
-      // taxApplicated: "IVA 15", // no se puede poner como string que tax se aplico ya que pueden ser varios IVA-0, IVA-15, ICE, etc
-      // valueTaxApplicated: "0.15", // se suma todos los tax ??
     };
     console.log({ PAYLOAD: electronicDocumentData });
     // try {

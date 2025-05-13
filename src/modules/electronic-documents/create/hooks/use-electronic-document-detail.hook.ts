@@ -5,13 +5,15 @@ import {
   IElectronicDocumentDetailItemProps,
   ITaxValueProps,
   ITotalDetailsProps,
-} from "../interfaces/tax-document.interface";
+} from "../interfaces/electronic-document.interface";
 import { IProductProps } from "@core/product/product.interface.domain";
 import { useMutationSearchProductByTextSearch } from "@core/product/use-queries.hook.application";
 import { format, parse } from "@formkit/tempo";
 
 export interface IUseCreateTaxDocumentProps {
-  taxDocumentDetailItems: IElectronicDocumentDetailItemProps[] | undefined;
+  electronicDocumentDetailItems:
+    | IElectronicDocumentDetailItemProps[]
+    | undefined;
   amountsDataList: IAmmountData[];
   totalValue: number;
   allProductByTextSearch: IProductProps[] | undefined;
@@ -21,14 +23,16 @@ export interface IUseCreateTaxDocumentProps {
   setTipValue: Dispatch<SetStateAction<number>>;
   addNewItem: (newItemSelected: IProductProps) => void;
   searchProductByText: (productTextSearch: string) => void;
-  setTaxDocumentDetailItems: (
-    taxDocumentDetailItems: IElectronicDocumentDetailItemProps[] | undefined
+  setElectronicDocumentDetailItems: (
+    electronicDocumentDetailItems:
+      | IElectronicDocumentDetailItemProps[]
+      | undefined
   ) => void;
   calculateAllAmounts: () => void;
 }
 
 export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
-  const [taxDocumentDetailItems, setTaxDocumentDetailItems] =
+  const [electronicDocumentDetailItems, setElectronicDocumentDetailItems] =
     useState<IElectronicDocumentDetailItemProps[]>();
   const [amountsDataList, setAmountsDataList] = useState<IAmmountData[]>([]);
   const [totalDetails, setTotalDetails] = useState<ITotalDetailsProps>();
@@ -124,7 +128,7 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
   };
 
   const addNewItem = (newItemSelected: IProductProps) => {
-    const previusItem = taxDocumentDetailItems?.find(
+    const previusItem = electronicDocumentDetailItems?.find(
       (item) => item.itemId === newItemSelected.productId
     );
     if (previusItem) {
@@ -142,7 +146,7 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
 
       calculateAllAmounts();
     } else {
-      setTaxDocumentDetailItems(
+      setElectronicDocumentDetailItems(
         (previusData: IElectronicDocumentDetailItemProps[] | undefined) => {
           const newItem = adaptProductPropsToElectronicDocumentDetailItemProps(
             newItemSelected,
@@ -160,7 +164,7 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
     let totalDiscount = 0;
     const taxValuesList = new Map<string, ITaxValueProps>();
 
-    taxDocumentDetailItems?.forEach((item) => {
+    electronicDocumentDetailItems?.forEach((item) => {
       const subtotalItemValue = item.subtotal;
       const subtotalItemValueWidthDiscount =
         subtotalItemValue - item.discountTotalValue;
@@ -201,15 +205,7 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
         value: item.taxableBase,
       };
     });
-    // Array.from(
-    //   taxValuesList,
-    //   ([key, value]): IAmmountData => ({
-    //     description: `Subtotal ${value.taxCode.replaceAll("-", " ")}`,
-    //     type: "money",
-    //     value: value.taxableBase,
-    //   })
-    // );
-    // const taxListArray = Array.from(taxValuesList, ([key, value]) => value);
+
     const taxList = subtotalTaxListArray.map((item): IAmmountData => {
       return {
         description: `${item.taxCode.replaceAll("-", " ")}`,
@@ -217,14 +213,6 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
         value: item.taxValue,
       };
     });
-    //  Array.from(
-    //   taxValuesList,
-    //   ([key, value]): IAmmountData => ({
-    //     description: `${value.taxCode.replaceAll("-", " ")}`,
-    //     type: "money",
-    //     value: value.taxValue,
-    //   })
-    // );
 
     setAmountsDataList([
       {
@@ -268,10 +256,10 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
 
   useEffect(() => {
     calculateAllAmounts();
-  }, [taxDocumentDetailItems, tipValue]);
+  }, [electronicDocumentDetailItems, tipValue]);
 
   return {
-    taxDocumentDetailItems,
+    electronicDocumentDetailItems,
     amountsDataList,
     totalValue,
     allProductByTextSearch,
@@ -281,7 +269,7 @@ export const useElectronicDocumentDetail = (): IUseCreateTaxDocumentProps => {
     setTipValue,
     addNewItem,
     searchProductByText,
-    setTaxDocumentDetailItems,
+    setElectronicDocumentDetailItems,
     calculateAllAmounts,
   };
 };

@@ -18,8 +18,6 @@ export interface IElectronicDocumentDetailItemProps {
   subtotalWithDiscount: number;
   taxValues: ITaxValueProps[];
   totalTaxValue: number;
-  // ivaTaxCatalog?: ITaxProps;
-  // ivaTaxValue: number;
   subtotalWithDiscountAndIVA: number;
   iceCatalog?: ITaxProps;
   irbpnrCatalog?: ITaxProps;
@@ -46,17 +44,8 @@ export interface IAmmountData {
 
 export interface ITotalDetailsProps {
   subtotal: number;
-  // subtotalZeroPercent: number;
-  // subtotalIVA12: number;
-  // subtotalIVA15: number;
-  // subtotalNotSubjectIVA: number;
-  // subtotalIVAExempt: number;
-  subtotalTaxes: any[];
+  subtotalTaxes: ITaxValueProps[];
   totalDiscount: number;
-  // iva15Value: number;
-  // iva12Value: number;
-  // iceValue: number;
-  // irbpnrValue: number;
   tipValue: number;
   total: number;
 }

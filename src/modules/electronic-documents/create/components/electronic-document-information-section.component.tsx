@@ -6,7 +6,7 @@ import { UseFormReturn } from "react-hook-form";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
 import { PaymentMethodModule } from "@modules/electronic-documents/shared/submodules/payment-method/module";
 
-const TaxDocumentInformationSectionComponent = ({
+const ElectronicDocumentInformationSectionComponent = ({
   isWebPlatform,
   useFormElectronicDocument,
   allCurrencyTypes,
@@ -81,93 +81,6 @@ const TaxDocumentInformationSectionComponent = ({
             text: "Indisponibilidad SRI",
           }}
         />
-
-        {/* <TextAreaInputComponent
-          titleTextComponentProps={{
-            text: 'Test:',
-          }}
-          errorComponentProps={{ text: errors?.test?.message }}
-          inputDataComponentProps={{
-            value: watch('test'),
-          }}
-        /> */}
-        {/* <TextAreaInputComponent
-          titleTextComponentProps={{
-            text: 'Test',
-          }}
-          errorComponentProps={{ text: errors?.test?.message }}
-          inputDataComponentProps={{
-            placeholder: 'Ej.: Test',
-            rows: 5,
-            className: 'w-full',
-            onChange: (data) => {
-              setValue('test', data?.target?.value || undefined);
-            },
-            value: watch('test'),
-          }}
-          componentContainerProps={{
-            className: 'flex flex-col gap-px w-full',
-          }}
-        /> */}
-        {/* <SwitchInputComponent
-          titleTextComponentProps={{
-            text: 'Test',
-          }}
-          errorComponentProps={{ text: errors?.test?.message }}
-          inputDataComponentProps={{
-            switchComponentProps: {
-              checked: watch('test'),
-              onChange: (data) => {
-                setValue('test', data?.value);
-              },
-            },
-          }}
-        /> */}
-        {/* <NumberInputComponent
-          titleTextComponentProps={{
-            text: 'Test',
-          }}
-          inputDataComponentProps={{
-            value: watch('test'),
-            onChange: (data) => {
-              setValue('test', data?.value);
-            },
-          }}
-          errorComponentProps={{ text: errors?.test?.message }}
-        /> */}
-        {/* <AsyncSelectOptionSearchComponent
-          selectOptionInputComponentProps={{
-            titleTextComponentProps: {
-              text: 'Buscar y seleccionar ítem a agregar:',
-            },
-            inputDataComponentProps: {
-              placeholder: 'Nombre/Código',
-              options: [
-                { id: 1, name: 'New York', value: 'NY' },
-                {  id: 2, name: 'Rome', value: 'RM' },
-                {  id: 3, name: 'London', value: 'LDN' },
-                {  id: 4, name: 'Istanbul', value: 'IST' },
-                {  id: 5, name: 'Paris', value: 'PRS' },
-              ],
-              optionLabel: 'name',
-              onChange: (data) => {
-                setValue('test', data?.value?.id);
-              },
-            },
-            componentContainerProps: {
-              className: 'max-w-96 flex flex-col gap-1',
-            },
-            errorComponentProps: { text: errors?.test?.message },
-          }}
-          loading={false}
-          asyncSearchFunction={(eventData) => [
-            { name: 'New York', code: 'NY' },
-            { name: 'Rome', code: 'RM' },
-            { name: 'London', code: 'LDN' },
-            { name: 'Istanbul', code: 'IST' },
-            { name: 'Paris', code: 'PRS' },
-          ]}
-        /> */}
       </div>
       <div>
         <PaymentMethodModule
@@ -184,4 +97,4 @@ const TaxDocumentInformationSectionComponent = ({
   );
 };
 
-export default TaxDocumentInformationSectionComponent;
+export default ElectronicDocumentInformationSectionComponent;
