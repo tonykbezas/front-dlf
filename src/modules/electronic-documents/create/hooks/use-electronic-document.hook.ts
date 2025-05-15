@@ -1,4 +1,4 @@
-import { useMemo, } from "react";
+import { useMemo } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { useQueryGetCatalogueByCode } from "@core/catalog-value/use-queries.hook.application";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,6 +22,8 @@ import {
   IElectronicDocumentDetailPayload,
   IElectronicDocumentPayload,
   IPaymentMethodPayloadProps,
+  ISriAuthorizationResponseProps,
+  ISriValidationResponseProps,
 } from "@core/electronic-documents/electronic-documents.interface.domain";
 import { format } from "@formkit/tempo";
 import {
@@ -31,6 +33,9 @@ import {
 import { useMutationSaveElectronicDocuments } from "@core/electronic-documents/use-queries.hook.application";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
+import { IHttpResponse } from "@interfaces/global.interface";
+import { MessageListComponent } from "@atoms/lists/messages-list.component";
+import { MessageListSRIComponent } from "@atoms/lists/messages-list-sri.component";
 
 export interface IUseCreateElectronicDocumentProps {
   isLoading: boolean;
@@ -62,7 +67,9 @@ export const useElectronicDocument = ({
 }: {
   isNewClient: boolean;
   tipValue: number;
-  electronicDocumentDetailItems: IElectronicDocumentDetailItemProps[] | undefined;
+  electronicDocumentDetailItems:
+    | IElectronicDocumentDetailItemProps[]
+    | undefined;
   totalDetails: ITotalDetailsProps | undefined;
 }): IUseCreateElectronicDocumentProps => {
   const { userData } = useAppState();
@@ -70,7 +77,9 @@ export const useElectronicDocument = ({
   const useFormElectronicDocument = useForm<IElectronicDocumentFormDataProps>({
     defaultValues: {},
     resolver: zodResolver(
-      isNewClient ? ElectronicDocumentWithClientFormSchema : ElectronicDocumentFormSchema
+      isNewClient
+        ? ElectronicDocumentWithClientFormSchema
+        : ElectronicDocumentFormSchema
     ),
   });
 
@@ -199,8 +208,11 @@ export const useElectronicDocument = ({
           unitPrice: item.itemPrice,
           quantity: item.quantity,
           discount: item.discountTotalValue,
-          taxDetails: item.taxValues,
-          totalPriceWithoutTax: item.subtotal,
+          taxDetails: item.taxValues.map((item) => ({
+            ...item,
+            rate: item.rate * 100,
+          })),
+          totalPriceWithoutTax: item.subtotalWithDiscount,
         };
         return mewItemData;
       }) || []
@@ -267,7 +279,10 @@ export const useElectronicDocument = ({
         return {
           paymentMethodCode: item.paymentMethodType.code,
           total: item.paymentValue,
-          paymentTerm: String(item.paymentTerm),
+          paymentTerm:
+            item?.paymentTerm === undefined || item?.paymentTerm === null
+              ? undefined
+              : String(item.paymentTerm),
           timeUnitCode: item.timeUnitType?.code,
         };
       }
@@ -297,14 +312,18 @@ export const useElectronicDocument = ({
               buyerTypeCode: newClientData.clientTypeCode,
             }
           : undefined,
-        totalWithoutTaxes: totalDetails.subtotal,
+        totalWithoutTaxes: totalDetails.subtotal - totalDetails.totalDiscount,
         totalDiscount: totalDetails.totalDiscount,
         tip: totalDetails.tipValue,
         total: totalDetails.total,
         currencyCode: formData.currencyCode,
         ivaRetentionValue: 0,
         rentRetentionValue: 0,
-        totalWithTaxes: totalDetails.subtotalTaxes,
+        // totalWithTaxes: totalDetails.subtotalTaxes,
+        totalWithTaxes: totalDetails.subtotalTaxes.map((item) => ({
+          ...item,
+          rate: item.rate * 100,
+        })),
         payments: paymentMethodData,
       },
       detail: itemsDetail,
@@ -314,27 +333,69 @@ export const useElectronicDocument = ({
       })),
     };
     console.log({ PAYLOAD: electronicDocumentData });
-    // try {
-    //   // const response = await saveElectronicDocumentsAsync({
-    //   //   payload: electronicDocumentData,
-    //   //   serviceOptions: {
-    //   //     showAlertMessage: true,
-    //   //   },
-    //   // });
-    //   // console.log({
-    //   //   response,
-    //   // });
+    try {
+      const response = await saveElectronicDocumentsAsync({
+        payload: electronicDocumentData,
+        serviceOptions: {
+          showAlertMessage: false,
+        },
+      });
 
-    //   // _globalToastRef?.current?.show({
-    //   //   severity: 'success',
-    //   //   summary: 'Factura guardada exitosamente',
-    //   //   detail: 'Los datos de la factura fueron registrados exitosamente',
-    //   //   life: ToastMessageDefaultProps.LIFE,
-    //   // });
-    //   // setShowLoadingCoversScreen(false);
-    // } catch (error) {
-    //   // setShowLoadingCoversScreen(false);
-    // }
+      if ("receptionStatus" in response) {
+        _globalToastRef?.current?.show({
+          severity:
+            response.receptionStatus === "DEVUELTA" || "RECHAZADA"
+              ? "error"
+              : "success",
+          summary: `Factura ${response.receptionJson.estado} por el SRI`,
+          detail: Array.isArray(response.receptionJson.mensajes)
+            ? MessageListSRIComponent({
+                messages: response.receptionJson.mensajes,
+              })
+            : response.receptionJson.mensajes,
+          life: ToastMessageDefaultProps.LIFE,
+        });
+
+        console.log({
+          receptionStatus: response.receptionJson,
+        });
+      }
+      if ("authorizationStatus" in response) {
+        // _globalToastRef?.current?.show({
+        //   severity:
+        //     response.receptionStatus === "NO AUTORIZADO"
+        //       ? "error"
+        //       : "success",
+        //   summary: `Factura ${response.receptionJson.estado} por el SRI`,
+        //   detail: Array.isArray(response.receptionJson.mensajes)
+        //     ? MessageListSRIComponent({
+        //         messages: response.receptionJson.mensajes,
+        //       })
+        //     : response.receptionJson.mensajes,
+        //   life: ToastMessageDefaultProps.LIFE,
+        // });
+
+        // console.log({
+        //   receptionStatus: response.receptionJson,
+        // });
+        // console.log({
+        //   receptionStatus: response.authorizationStatus,
+        // });
+      }
+
+      // _globalToastRef?.current?.show({
+      //   severity: "success",
+      //   summary: "Factura guardada exitosamente",
+      //   detail: "Los datos de la factura fueron registrados exitosamente",
+      //   life: ToastMessageDefaultProps.LIFE,
+      // });
+      // setShowLoadingCoversScreen(false);
+    } catch (error) {
+      console.log({
+        error,
+      });
+      // setShowLoadingCoversScreen(false);
+    }
   };
 
   const onErrorBillDocumentData = async (): Promise<void> => {

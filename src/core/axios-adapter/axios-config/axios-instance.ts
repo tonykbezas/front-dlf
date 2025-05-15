@@ -4,7 +4,7 @@ import ResponseInterceptors from './response.interceptor';
 
 const _axios = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
-  timeout: 4500,
+  // timeout: 4500,
 });
 
 RequestInterceptors(_axios);

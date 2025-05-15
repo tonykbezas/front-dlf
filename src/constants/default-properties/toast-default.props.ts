@@ -1,3 +1,3 @@
 export enum ToastMessageDefaultProps {
-  LIFE = 3000,
+  LIFE = 4500,
 }

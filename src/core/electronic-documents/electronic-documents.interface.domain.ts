@@ -146,7 +146,7 @@ export interface ITaxDetailsPayloadProps {
   taxCode: string; //Tabla TAXES - code: IVA-15
   taxableBase: number;
   taxValue: number;
-  rate: number;
+  rate: number; // INT
   additionalDiscount?: number;
 }
 
@@ -249,6 +249,30 @@ export interface IClientElectronicDocumentProps {
 //   }[];
 // }
 
+export interface ISriValidationResponseProps {
+  receptionStatus?: string;
+  receptionJson?: any;
+  receptionXml?: string;
+}
+
+export interface IAuthorizationElectronicDocumentProps {
+  estado?: string;
+  numeroAutorizacion?: string;
+  fechaAutorizacion?: string;
+  ambiente?: string;
+  comprobante?: any;
+  mensajes?: any[];
+}
+
+export interface ISriAuthorizationResponseProps {
+  data: {
+    authorizationStatus: string;
+    authorizationXml?: string;
+    authorizationJson?: IAuthorizationElectronicDocumentProps;
+  };
+  messageData: string;
+}
+
 export type IElectronicDocumentsRepositoryProps = {
   findAll(
     serviceAxiosOptions?: IAxiosOptionsProps
@@ -270,5 +294,5 @@ export type IElectronicDocumentsRepositoryProps = {
   save(
     electronicDocumentPayload: IElectronicDocumentPayload,
     serviceAxiosOptions?: IAxiosOptionsProps
-  ): Promise<IHttpResponse>;
+  ): Promise<ISriValidationResponseProps | ISriAuthorizationResponseProps>;
 };
