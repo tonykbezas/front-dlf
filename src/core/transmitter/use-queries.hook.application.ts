@@ -50,7 +50,7 @@ export const useMutationSaveTransmitter = ({ onSuccess, onError }: IUseQueryProp
 
 export const useQueryFindTransmitterById = (
   queryHookData: IQueryHookProps<{ id: string }>,
-): IUseQuery<ITransmitterProps> => {
+) => {
   return useQuery({
     queryKey: [queryHookData.queryKey || 'getTransmitterById', queryHookData],
     queryFn: () =>

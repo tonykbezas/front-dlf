@@ -65,7 +65,7 @@ export const useMutationSaveEstablishment = ({
 
 export const useQueryFindEstablishmentById = (
   queryHookData: IQueryHookProps<{ id: string }>
-): IUseQuery<IEstablishmentProps> => {
+) => {
   return useQuery({
     queryKey: [queryHookData.queryKey || "getEstablishmentById", queryHookData],
     queryFn: () =>
