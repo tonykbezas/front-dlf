@@ -1,3 +1,5 @@
+import { stringNormalizeSentence } from "@utils/adapters/string-value.adapter";
+
 export const MessageListSRIComponent = ({
   messages,
 }: {
@@ -13,7 +15,9 @@ export const MessageListSRIComponent = ({
       {messages?.map((item, index) => {
         return (
           <li key={"sri-message-" + index}>
-            <b>{item.tipo}</b>: {item.informacionAdicional}
+            {stringNormalizeSentence(
+              item?.informacionAdicional || item?.mensaje
+            )}
           </li>
         );
       })}
