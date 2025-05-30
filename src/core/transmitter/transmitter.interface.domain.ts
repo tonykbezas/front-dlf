@@ -5,16 +5,6 @@ import {
   IPaginatedDataProps,
 } from '@interfaces/global.interface';
 
-// export interface ITransmitterProps {
-//   status: string;
-//   businessName: string;
-//   microenterpriseRegime: string;
-//   retentionAgent: string;
-//   obligedAccounting: string;
-//   taxpayer: string;
-//   rucNumber: string;
-// }
-
 export interface ILocationProps {
   status: string;
   mainStreet: string;
@@ -22,17 +12,6 @@ export interface ILocationProps {
   houseNumber: string;
   completeAddress: string;
 }
-
-// export interface ITransmitterProps {
-//   status: string;
-//   // transmitterId: string;
-//   transmitterId: string;
-//   locationId: string;
-//   code: string;
-//   urlWeb: string;
-//   transmitter: ITransmitterProps;
-//   location: ILocationProps;
-// }
 
 export interface ITransmitterFilterDataProps {
   businessName: string;    // Nombre del negocio o empresa

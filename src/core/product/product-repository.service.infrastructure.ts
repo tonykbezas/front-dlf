@@ -8,6 +8,7 @@ import {
 import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
 import {
   IProductFilterDataProps,
+  IProductPayload,
   IProductProps,
   IProductRepositoryProps,
 } from './product.interface.domain';
@@ -111,14 +112,14 @@ export const AxiosProductRepository: IProductRepositoryProps = class {
   }
 
   static async save(
-    product: any,
+    payload: IProductPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse<void>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },
         serviceProps: {
-          payload: product,
+          payload: payload,
           options: serviceAxiosOptions,
         },
       });
@@ -130,14 +131,14 @@ export const AxiosProductRepository: IProductRepositoryProps = class {
 
   static async patch(
     productId: string,
-    product: any,
+    payload: IProductPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse<void>> {
     try {
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}/${productId}` },
         serviceProps: {
-          payload: product,
+          payload: payload,
           options: serviceAxiosOptions,
         },
       });

@@ -1,23 +1,25 @@
 //comunicación con backend - aquí se consume las api´s
-import AxiosAdapterService from '@core/axios-adapter/axios-adapter.service';
+import AxiosAdapterService from "@core/axios-adapter/axios-adapter.service";
 import {
   IFilterPaginationDataProps,
   IHttpResponse,
   IPaginatedDataProps,
   IPagination,
-} from '@interfaces/global.interface';
+} from "@interfaces/global.interface";
 import {
   IClientsFilterDataProps,
   IClientPayloadProps,
   IClientRepositoryProps,
   IClientValueProps,
-} from './client-value.interface.domain';
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
+} from "./client-value.interface.domain";
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 
 export const AxiosClientRepository: IClientRepositoryProps = class {
-  static readonly _API = '/deleyf/api/v1/client';
+  static readonly _API = "/deleyf/api/v1/client";
 
-  static async findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<IClientValueProps[]> {
+  static async findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IClientValueProps[]> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: this._API },
@@ -34,9 +36,12 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
   //Promise, devuelve si o si una respuesta positiva o negativa
   static async findById(
     clientId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IClientValueProps> {
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IClientValueProps | undefined> {
     try {
+      if (!clientId) {
+        return;
+      }
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: `${this._API}/${clientId}` },
         serviceProps: {
@@ -51,7 +56,7 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
 
   static async findByClientTypeCode(
     clientTypeCode: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IClientValueProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
@@ -68,7 +73,7 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
 
   static async findClientByTextSearch(
     clientTextSearch?: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IClientValueProps[] | undefined> {
     try {
       if (!clientTextSearch) {
@@ -86,8 +91,11 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
     }
   }
   static async findWithPaginationByFilterData(
-    { filterData, paginationData }: IFilterPaginationDataProps<IClientsFilterDataProps>,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    {
+      filterData,
+      paginationData,
+    }: IFilterPaginationDataProps<IClientsFilterDataProps>,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IClientValueProps[]>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload<
@@ -115,7 +123,7 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
 
   static async save(
     client: IClientPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IClientValueProps> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
@@ -133,18 +141,20 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
 
   static async patch(
     client: IClientPayloadProps,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IClientValueProps> {
     try {
       const payloadData = { ...client };
       delete payloadData.id;
-      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/${client.id}` },
-        serviceProps: {
-          payload: payloadData,
-          options: serviceAxiosOptions,
-        },
-      });
+      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload(
+        {
+          queryProps: { endpoint: `${this._API}/${client.id}` },
+          serviceProps: {
+            payload: payloadData,
+            options: serviceAxiosOptions,
+          },
+        }
+      );
       return response.data;
     } catch (error) {
       throw error;
@@ -153,7 +163,7 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
 
   static async delete(
     clientId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse<string>> {
     try {
       const response = await AxiosAdapterService.deleteWithQueryParams({
@@ -170,15 +180,17 @@ export const AxiosClientRepository: IClientRepositoryProps = class {
 
   static async active(
     clientId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse<string>> {
     try {
-      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/active/${clientId}` },
-        serviceProps: {
-          options: serviceAxiosOptions,
-        },
-      });
+      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload(
+        {
+          queryProps: { endpoint: `${this._API}/active/${clientId}` },
+          serviceProps: {
+            options: serviceAxiosOptions,
+          },
+        }
+      );
       return response.data;
     } catch (error) {
       throw error;

@@ -3,18 +3,22 @@ import {
   IQueryHookProps,
   IUseQuery,
   IUseQueryProps,
-} from '@interfaces/global.interface';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosEstablishmentRepository } from './establishment-repository.service.infrastructure';
+} from "@interfaces/global.interface";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { AxiosEstablishmentRepository } from "./establishment-repository.service.infrastructure";
 import {
   IEstablishmentFilterDataProps,
+  IEstablishmentPayload,
   IEstablishmentProps,
-} from './establishment.interface.domain';
+} from "./establishment.interface.domain";
 
-export const useQueryGetAllEstablishments = (queryHookData: IQueryHookProps) => {
+export const useQueryGetAllEstablishments = (
+  queryHookData: IQueryHookProps
+) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'allEstablishments', queryHookData],
-    queryFn: () => AxiosEstablishmentRepository.findAll(queryHookData?.serviceOptions),
+    queryKey: [queryHookData.queryKey || "allEstablishments", queryHookData],
+    queryFn: () =>
+      AxiosEstablishmentRepository.findAll(queryHookData?.serviceOptions),
     retry: false,
   });
 };
@@ -25,11 +29,13 @@ export const useMutationFindEstablishmentsWithPaginationByFilterData = ({
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (
-      queryHookData: IQueryHookProps<IFilterPaginationDataProps<IEstablishmentFilterDataProps>>,
+      queryHookData: IQueryHookProps<
+        IFilterPaginationDataProps<IEstablishmentFilterDataProps>
+      >
     ) =>
       AxiosEstablishmentRepository.findWithPaginationByFilterData(
         queryHookData?.payload || {},
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -39,10 +45,16 @@ export const useMutationFindEstablishmentsWithPaginationByFilterData = ({
   });
 };
 
-export const useMutationSaveEstablishment = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationSaveEstablishment = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<any>) =>
-      AxiosEstablishmentRepository.save(queryHookData.payload!, queryHookData?.serviceOptions),
+    mutationFn: (queryHookData: IQueryHookProps<IEstablishmentPayload>) =>
+      AxiosEstablishmentRepository.save(
+        queryHookData.payload!,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -52,14 +64,14 @@ export const useMutationSaveEstablishment = ({ onSuccess, onError }: IUseQueryPr
 };
 
 export const useQueryFindEstablishmentById = (
-  queryHookData: IQueryHookProps<{ id: string }>,
+  queryHookData: IQueryHookProps<{ id: string }>
 ): IUseQuery<IEstablishmentProps> => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'getEstablishmentById', queryHookData],
+    queryKey: [queryHookData.queryKey || "getEstablishmentById", queryHookData],
     queryFn: () =>
       AxiosEstablishmentRepository.findById(
         queryHookData.payload!.id,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     retry: false,
     refetchOnMount: true,
@@ -68,11 +80,15 @@ export const useQueryFindEstablishmentById = (
 
 export const useMutationPatchEstablishment = (
   id: string,
-  { onSuccess, onError }: IUseQueryProps,
+  { onSuccess, onError }: IUseQueryProps
 ) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<any>) =>
-      AxiosEstablishmentRepository.patch(id, queryHookData.payload!, queryHookData?.serviceOptions),
+      AxiosEstablishmentRepository.patch(
+        id,
+        queryHookData.payload!,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -81,12 +97,15 @@ export const useMutationPatchEstablishment = (
   });
 };
 
-export const useMutationDeleteEstablishment = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationDeleteEstablishment = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
       AxiosEstablishmentRepository.delete(
         queryHookData?.payload?.id!,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -97,14 +116,17 @@ export const useMutationDeleteEstablishment = ({ onSuccess, onError }: IUseQuery
 };
 
 export const useQueryGetAllEstablishmentsByTransmitterId = (
-  queryHookData: IQueryHookProps<{ transmitterId: string }>,
+  queryHookData: IQueryHookProps<{ transmitterId: string }>
 ) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'allEstablishmentsByTransmitterId', queryHookData],
+    queryKey: [
+      queryHookData.queryKey || "allEstablishmentsByTransmitterId",
+      queryHookData,
+    ],
     queryFn: () =>
       AxiosEstablishmentRepository.findByTransmitterId(
         queryHookData.payload!.transmitterId,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     retry: false,
   });
@@ -116,11 +138,31 @@ export const useMutationFindAllEstablishmentsByTransmitterId = ({
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (
-      queryHookData: IQueryHookProps<{ transmitterId: string | undefined }>,
+      queryHookData: IQueryHookProps<{ transmitterId: string | undefined }>
     ) =>
       AxiosEstablishmentRepository.findByTransmitterId(
         queryHookData?.payload?.transmitterId,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
+      ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};
+
+export const useMutationFindEstablishmentById = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (
+      queryHookData: IQueryHookProps<{ establishmentId: string | undefined }>
+    ) =>
+      AxiosEstablishmentRepository.findById(
+        queryHookData.payload!.establishmentId,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);

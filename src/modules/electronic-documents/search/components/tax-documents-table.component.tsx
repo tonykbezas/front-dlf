@@ -48,7 +48,7 @@ export const TaxDocumentsTableComponent = ({
     {
       header: 'Secuencial',
       body: (rowData: any) => {
-        return <p>{rowData?.secuencial}</p>;
+        return <p>{rowData?.sequential}</p>;
       },
     },
     {

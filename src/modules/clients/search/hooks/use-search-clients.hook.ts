@@ -23,8 +23,10 @@ export interface IClientsSearchProps {
   allClientTypes: ICatalogValueProps[] | undefined;
   clientsPaginated: IPaginatedDataProps<IClientValueProps[]> | undefined;
   isPendingClientsPaginated: boolean;
-  onSubmitFilterClients: (page?: number) => Promise<void>;
   useFormFilterClients: UseFormReturn<IClientsFilterDataProps>;
+  isPendingDeleteClient: boolean;
+  isPendingActiveClient: boolean;
+  onSubmitFilterClients: (page?: number) => Promise<void>;
   onCleanFilterClients: () => Promise<void>;
   mutateDeleteClient: UseMutateAsyncFunction<
     IHttpResponse,
@@ -32,14 +34,12 @@ export interface IClientsSearchProps {
     IQueryHookProps<{ id: string }>,
     unknown
   >;
-  isPendingDeleteClient: boolean;
   mutateActiveClient: UseMutateAsyncFunction<
     IHttpResponse,
     Error,
     IQueryHookProps<{ id: string }>,
     unknown
   >;
-  isPendingActiveClient: boolean;
 }
 
 const formFilterClientsDefaultValues: IClientsFilterDataProps = {
@@ -66,10 +66,6 @@ export const useClients = (): IClientsSearchProps => {
     mutateAsync: mutateClientsPaginated,
   } = useMutationFindClientsWithPaginationByFilterData({});
 
-  useEffect(() => {
-    onSubmitFilterClients(0);
-  }, []);
-
   const onSubmitFilterClients = async (page?: number): Promise<void> => {
     const formData: IClientsFilterDataProps = useFormFilterClients.getValues();
     await mutateClientsPaginated({
@@ -93,16 +89,20 @@ export const useClients = (): IClientsSearchProps => {
   const { mutateAsync: mutateActiveClient, isPending: isPendingActiveClient } =
     useMutationActiveClient({});
 
+  useEffect(() => {
+    onSubmitFilterClients(0);
+  }, []);
+
   return {
     allClientTypes,
     clientsPaginated,
     isPendingClientsPaginated,
-    onSubmitFilterClients,
     useFormFilterClients,
+    isPendingDeleteClient,
+    isPendingActiveClient,
+    onSubmitFilterClients,
     onCleanFilterClients,
     mutateDeleteClient,
-    isPendingDeleteClient,
     mutateActiveClient,
-    isPendingActiveClient,
   };
 };

@@ -1,17 +1,23 @@
-import AxiosAdapterService from '@core/axios-adapter/axios-adapter.service';
+import AxiosAdapterService from "@core/axios-adapter/axios-adapter.service";
 import {
   IFilterPaginationDataProps,
   IHttpResponse,
   IPaginatedDataProps,
   IPagination,
-} from '@interfaces/global.interface';
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
-import { ITransmitterUserFilterDataProps, ITransmitterUserProps, ITransmitterUserRepositoryProps } from './transmitter-user.interface.domain';
+} from "@interfaces/global.interface";
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
+import {
+  ITransmitterUserFilterDataProps,
+  ITransmitterUserProps,
+  ITransmitterUserRepositoryProps,
+} from "./transmitter-user.interface.domain";
 
 export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = class {
-  static readonly _API = '/deleyf/api/v1/transmitter-user';
+  static readonly _API = "/deleyf/api/v1/transmitter-user";
 
-  static async findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<ITransmitterUserProps[]> {
+  static async findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ITransmitterUserProps[]> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: this._API },
@@ -27,7 +33,7 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
 
   static async findById(
     transmitterId?: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<ITransmitterUserProps | undefined> {
     try {
       if (transmitterId) {
@@ -47,7 +53,7 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
 
   static async findByCode(
     catalogCode: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<ITransmitterUserProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
@@ -63,8 +69,11 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
   }
 
   static async findWithPaginationByFilterData(
-    { filterData, paginationData }: IFilterPaginationDataProps<ITransmitterUserFilterDataProps>,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    {
+      filterData,
+      paginationData,
+    }: IFilterPaginationDataProps<ITransmitterUserFilterDataProps>,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<ITransmitterUserProps[]>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload<
@@ -89,21 +98,28 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
     }
   }
 
-  static async findAllByUserId (
+  static async findAllByUserId(
     userId?: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<ITransmitterUserProps[] | undefined> {
     try {
       if (!userId) {
         return;
       }
       const response = await AxiosAdapterService.getWithQueryParams({
-        queryProps: { endpoint: `${this._API}/${userId}` },
+        queryProps: { endpoint: `${this._API}/` },
         serviceProps: {
           options: serviceAxiosOptions,
         },
       });
-      return response.data;
+
+      const transmitterUserDetailByUser = (
+        response?.data as ITransmitterUserProps[]
+      )?.filter((item) => {
+        return item.userId === userId;
+      });
+      
+      return transmitterUserDetailByUser;
     } catch (error) {
       throw error;
     }
@@ -111,7 +127,7 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
 
   static async save(
     transmitter: any,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse<void>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
@@ -130,16 +146,18 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
   static async patch(
     transmitterId: string,
     transmitter: any,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse<void>> {
     try {
-      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/${transmitterId}` },
-        serviceProps: {
-          payload: transmitter,
-          options: serviceAxiosOptions,
-        },
-      });
+      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload(
+        {
+          queryProps: { endpoint: `${this._API}/${transmitterId}` },
+          serviceProps: {
+            payload: transmitter,
+            options: serviceAxiosOptions,
+          },
+        }
+      );
       return response.data;
     } catch (error) {
       throw error;
@@ -148,7 +166,7 @@ export const AxiosTransmitterUserRepository: ITransmitterUserRepositoryProps = c
 
   static async delete(
     transmitterId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IHttpResponse<any>> {
     try {
       const response = await AxiosAdapterService.deleteWithQueryParams({

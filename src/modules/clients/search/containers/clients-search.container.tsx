@@ -1,14 +1,15 @@
-import CustomButtonComponent from '@atoms/buttons/custom-button.component';
-import TitleActionComponent from '@molecules/textset/title-action.component';
-import { useState } from 'react';
-import { TableClientsComponent } from '../components/table-clients.component';
-import { FilterClientsComponent } from '../components/filter-clients.component';
-import { useClients } from '../hooks/use-search-clients.hook';
-import { useIonRouter } from '@ionic/react';
+import { useEffect, useState } from "react";
+import { TableClientsComponent } from "../components/table-clients.component";
+import { FilterClientsComponent } from "../components/filter-clients.component";
+import { useClients } from "../hooks/use-search-clients.hook";
+import { Button } from "primereact/button";
+import { useAppState } from "@contexts/app-state.context";
+import { useIonRouter } from "@ionic/react";
 
 export const ClientsSearchContainer = () => {
-  const [visible, setVisible] = useState<boolean>(false);
   const router = useIonRouter();
+  const { setStatusBarProps, currentPathname, platform } = useAppState();
+  const [visible, setVisible] = useState<boolean>(false);
   const {
     isPendingClientsPaginated,
     useFormFilterClients,
@@ -20,31 +21,33 @@ export const ClientsSearchContainer = () => {
     mutateActiveClient,
   } = useClients();
 
+  useEffect(() => {
+    setStatusBarProps({
+      currentPath: currentPathname,
+      pageTitle: "Tabla de clientes",
+      titlesPath: [{ title: "Clientes" }],
+      showGoBackButton: false,
+      statusBarChildren: (
+        <>
+          <Button
+            className={` ${platform === "web" ? "" : "min-w-full"}`}
+            label="Nuevo"
+            icon="pi-plus"
+            onClick={() => router.push("/clients/create")}
+          />
+          <Button
+            className={` ${platform === "web" ? "" : "min-w-full"}`}
+            label="Filtrar"
+            icon="pi-filter"
+            onClick={() => setVisible(!visible)}
+          />
+        </>
+      ),
+    });
+  }, []);
+
   return (
     <div className="flex flex-col justify-between gap-4">
-      <TitleActionComponent
-        titleTextComponentProps={{ text: 'Tabla de clientes' }}
-        actionButtons={
-          <>
-            <CustomButtonComponent
-              buttonProps={{
-                label: 'Nuevo',
-                icon: 'pi pi-plus',
-                onClick: () => {
-                  router.push('/emission-point/create');
-                },
-              }}
-            />
-            <CustomButtonComponent
-              buttonProps={{
-                label: 'Filtrar',
-                icon: 'pi pi-filter',
-                onClick: () => setVisible(!visible),
-              }}
-            />
-          </>
-        }
-      />
       <FilterClientsComponent
         onHide={() => setVisible(!visible)}
         visible={visible}

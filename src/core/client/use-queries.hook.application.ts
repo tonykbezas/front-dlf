@@ -3,18 +3,18 @@ import {
   IQueryHookProps,
   IUseQuery,
   IUseQueryProps,
-} from '@interfaces/global.interface';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosClientRepository } from './client-repository.service.infrastructure';
+} from "@interfaces/global.interface";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { AxiosClientRepository } from "./client-repository.service.infrastructure";
 import {
   IClientsFilterDataProps,
   IClientPayloadProps,
   IClientValueProps,
-} from './client-value.interface.domain';
+} from "./client-value.interface.domain";
 
 export const useQueryGetAllClients = (queryHookData: IQueryHookProps) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'allClients', queryHookData],
+    queryKey: [queryHookData.queryKey || "allClients", queryHookData],
     queryFn: () => AxiosClientRepository.findAll(queryHookData?.serviceOptions),
     retry: false,
   });
@@ -26,11 +26,13 @@ export const useMutationFindClientsWithPaginationByFilterData = ({
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (
-      queryHookData: IQueryHookProps<IFilterPaginationDataProps<IClientsFilterDataProps>>,
+      queryHookData: IQueryHookProps<
+        IFilterPaginationDataProps<IClientsFilterDataProps>
+      >
     ) =>
       AxiosClientRepository.findWithPaginationByFilterData(
         queryHookData.payload || {},
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -40,11 +42,17 @@ export const useMutationFindClientsWithPaginationByFilterData = ({
   });
 };
 
-export const useMutationSaveClientValue = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationSaveClientValue = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<IClientPayloadProps>) => {
       console.log({ payloadData: queryHookData?.payload });
-      return AxiosClientRepository.save(queryHookData.payload!, queryHookData?.serviceOptions);
+      return AxiosClientRepository.save(
+        queryHookData.payload!,
+        queryHookData?.serviceOptions
+      );
     },
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -54,20 +62,31 @@ export const useMutationSaveClientValue = ({ onSuccess, onError }: IUseQueryProp
   });
 };
 
-export const useQueryFindClientById = (queryHookData: IQueryHookProps<{ id: string }>) => {
+export const useQueryFindClientById = (
+  queryHookData: IQueryHookProps<{ id: string }>
+) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'getClientById', queryHookData],
+    queryKey: [queryHookData.queryKey || "getClientById", queryHookData],
     queryFn: () =>
-      AxiosClientRepository.findById(queryHookData?.payload!.id, queryHookData?.serviceOptions),
+      AxiosClientRepository.findById(
+        queryHookData?.payload!.id,
+        queryHookData?.serviceOptions
+      ),
     retry: false,
     refetchOnMount: true,
   });
 };
 
-export const useMutationPatchClient = ({ onSuccess, onError }: IUseQueryProps<IClientPayloadProps, IClientValueProps>) => {
+export const useMutationPatchClient = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps<IClientPayloadProps, IClientValueProps>) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<IClientPayloadProps>) =>
-      AxiosClientRepository.patch(queryHookData?.payload!, queryHookData?.serviceOptions),
+      AxiosClientRepository.patch(
+        queryHookData?.payload!,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -76,10 +95,16 @@ export const useMutationPatchClient = ({ onSuccess, onError }: IUseQueryProps<IC
   });
 };
 
-export const useMutationDeleteClient = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationDeleteClient = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
-      AxiosClientRepository.delete(queryHookData?.payload!.id, queryHookData?.serviceOptions),
+      AxiosClientRepository.delete(
+        queryHookData?.payload!.id,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -88,10 +113,16 @@ export const useMutationDeleteClient = ({ onSuccess, onError }: IUseQueryProps) 
   });
 };
 
-export const useMutationActiveClient = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationActiveClient = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
-      AxiosClientRepository.active(queryHookData?.payload!.id, queryHookData?.serviceOptions),
+      AxiosClientRepository.active(
+        queryHookData?.payload!.id,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -100,12 +131,35 @@ export const useMutationActiveClient = ({ onSuccess, onError }: IUseQueryProps) 
   });
 };
 
-export const useMutationSearchClientByTextSearch = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationSearchClientByTextSearch = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<{ clientTextSearch?: string }>) =>
+    mutationFn: (
+      queryHookData: IQueryHookProps<{ clientTextSearch?: string }>
+    ) =>
       AxiosClientRepository.findClientByTextSearch(
         queryHookData?.payload?.clientTextSearch,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
+      ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};
+
+export const useMutationFindClientById = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (queryHookData: IQueryHookProps<{ clientId: string }>) =>
+      AxiosClientRepository.findById(
+        queryHookData?.payload!.clientId,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);

@@ -1,11 +1,7 @@
-import { EmissionPointsCreateContainer } from './containers/emission-point-create.container';
+import { EmissionPointsCreateContainer } from "./containers/emission-point-create.container";
 
 const CreateEmissionPointPage = () => {
-  return (
-    <div>
-      <EmissionPointsCreateContainer />
-    </div>
-  );
+  return <EmissionPointsCreateContainer />;
 };
 
 export default CreateEmissionPointPage;

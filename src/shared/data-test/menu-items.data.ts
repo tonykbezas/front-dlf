@@ -19,7 +19,7 @@ export const menuData = [
     ],
   },
   {
-    id: "taxDocuments",
+    id: "electronicDocuments",
     label: "Comprobantes",
     icon: "tax-documents",
     items: [
@@ -30,17 +30,17 @@ export const menuData = [
         route: "/electronic-documents/search",
       },
       {
-        id: "createInvoice",
-        label: "Crear factura",
+        id: "createElectronicDocument",
+        label: "Crear Comprobante",
         icon: "create-invoice",
-        route: "/electronic-documents/create?code=TAX-DOC-BILL",
+        route: "/electronic-documents/create",
       },
-      {
-        id: "createSalesNote",
-        label: "Crear nota de venta",
-        icon: "create-sales-note",
-        route: "/electronic-documents/create?code=TAX-DOC-SALES-NOTE",
-      },
+      // {
+      //   id: "createSalesNote",
+      //   label: "Crear nota de venta",
+      //   icon: "create-sales-note",
+      //   route: "/electronic-documents/create?code=TAX-DOC-SALES-NOTE",
+      // },
     ],
   },
   {

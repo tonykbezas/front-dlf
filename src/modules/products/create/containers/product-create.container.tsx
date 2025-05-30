@@ -1,48 +1,63 @@
-import { useProduct } from '../hooks/use-product.hook';
-import { ProductSharedContainer } from '../../shared/containers/product-shared.container';
-import { IProductPayload } from '@core/product/product.interface.domain';
-import { Button } from 'primereact/button';
-import { useEffect } from 'react';
-import { useAppState } from '@contexts/app-state.context';
+import { useProduct } from "../hooks/use-product.hook";
+import { Button } from "primereact/button";
+import { useEffect } from "react";
+import { useAppState } from "@contexts/app-state.context";
+import { ProductFormComponent } from "@modules/products/shared/components/product-form.component";
+import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
 
 export const ProductCreateContainer = () => {
-  const { useFormProduct, mutateSaveProduct } = useProduct();
-  const { setStatusBarProps, currentPathname } = useAppState();
-  const { platform } = useAppState();
+  const { setStatusBarProps, currentPathname, platform } = useAppState();
+  const {
+    useFormProduct,
+    allEstablishmentByTransmitterId,
+    allProductTypes,
+    allTaxes,
+    allTransmitterByUserId,
+    isLoading,
+    onSubmitCreateProduct,
+    findEstablishmentByTransmitterSelected,
+  } = useProduct();
+
   useEffect(() => {
     setStatusBarProps({
       currentPath: currentPathname,
-      pageTitle: 'Información del nuevo producto',
+      pageTitle: "Información del nuevo producto",
       titlesPath: [
-        { title: 'Productos', path: '/products/search/' },
-        { title: 'Nuevo Producto' },
+        { title: "Productos", path: "/products/search/" },
+        { title: "Nuevo Producto" },
       ],
-      goBackRoute: '/products/search/',
+      goBackRoute: "/products/search/",
       showGoBackButton: true,
       statusBarChildren: (
         <>
           <Button
-            className={` ${platform === 'web' ? '' : 'min-w-full'}`}
+            className={` ${platform === "web" ? "" : "min-w-full"}`}
             label="Guardar"
             icon="pi-save"
-            onClick={useFormProduct.handleSubmit((data: IProductPayload) => {
-              mutateSaveProduct({
-                payload: {
-                  ...data,
-                  establishmentId: 12,
-                  transmitterId: 6,
-                },
-                serviceOptions: { showAlertMessage: true },
-              });
-            })}
+            onClick={onSubmitCreateProduct}
           />
         </>
       ),
     });
   }, []);
-  return (
-    <div>
-      <ProductSharedContainer useFormProduct={useFormProduct} />
-    </div>
+
+  return isLoading ? (
+    <ProgressSpinnerComponent
+      progressSpinnerContainerProps={{
+        className:
+          "w-full h-full flex justify-center items-center flex-col gap-2",
+      }}
+      showMessage={true}
+    />
+  ) : (
+    <ProductFormComponent
+      useFormProduct={useFormProduct}
+      allProductTypes={allProductTypes || []}
+      allTaxes={allTaxes || []}
+      allEstablishmentsByTransmitterId={allEstablishmentByTransmitterId || []}
+      allTransmittersByUserId={allTransmitterByUserId || []}
+      isUpdate={false}
+      findEstablishmentByTransmitterSelected={findEstablishmentByTransmitterSelected}
+    />
   );
 };

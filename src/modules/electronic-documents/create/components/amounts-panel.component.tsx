@@ -1,7 +1,7 @@
 import { ITitleDescriptionComponentProps } from '@molecules/textset/textset.interface';
 import TitleDescriptionComponent from '@molecules/textset/title-description.component';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { IAmmountData } from '../interfaces/tax-document.interface';
+import { IAmmountData } from '../interfaces/electronic-document.interface';
 import { numberToMoneyAdapter } from '@utils/adapters/number-value.adapter';
 import { IDataInputComponentProps } from '@molecules/data-inputs/data-input.interfaces';
 import { InputNumberProps } from 'primereact/inputnumber';

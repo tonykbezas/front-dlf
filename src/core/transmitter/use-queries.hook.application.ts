@@ -86,9 +86,9 @@ export const useMutationDeleteTransmitter = ({ onSuccess, onError }: IUseQueryPr
 
 export const useMutationFindTransmitterById = ({ onSuccess, onError }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<{ transmiterId: string }>) =>
+    mutationFn: (queryHookData: IQueryHookProps<{ transmitterId: string }>) =>
       AxiosTransmitterRepository.findById(
-        queryHookData?.payload?.transmiterId,
+        queryHookData?.payload?.transmitterId,
         queryHookData?.serviceOptions,
       ),
     onSuccess: (data) => {

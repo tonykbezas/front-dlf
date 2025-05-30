@@ -1,55 +1,66 @@
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import {
+  useMutationFindEmissionPointById,
   useMutationPatchEmissionPoint,
-  useQueryFindEmissionPointById,
 } from "@core/emission-point/use-queries.hook.application";
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
 import { useMutationFindAllEstablishmentsByTransmitterId } from "@core/establishment/use-queries.hook.application";
-import {
-  useMutationFindAllSecuentialsByEmissionPointId,
-  useMutationPatchSecuentialEmissionPoint,
-  useMutationSaveSecuentialEmissionPoint,
-} from "@core/secuential-emission-point/use-queries.hook.application";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
-import { ISecuencialFormProps } from "../interface/secuencial-form.interface";
-import {
-  ISecuentialEmissionPointPayloadProps,
-  ISecuentialEmissionPointProps,
-} from "@core/secuential-emission-point/secuential-emission-point.interface.domain";
 import { useQueryGetCatalogueByCode } from "@core/catalog-value/use-queries.hook.application";
 import { CatalogTypeCodes } from "@constants/catalogs-type/catalogs-type.constant";
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 import { IEmissionPointFormProps } from "@modules/emission-point/shared/interfaces/emission-point-form.interface";
 import { useParams } from "react-router";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { EmissionPointFormSchema } from "@modules/emission-point/shared/schemas/emission-point-form.schema";
+import { useMutationFindAllTransmitterByUserId } from "@core/transmitter-user/use-queries.hook.application";
+import { useAppState } from "@contexts/app-state.context";
+import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
+import { ISequentialFormProps } from "../interface/sequential-form.interface";
+import {
+  ISequentialEmissionPointPayloadProps,
+  ISequentialEmissionPointProps,
+} from "@core/sequential-emission-point/sequential-emission-point.interface.domain";
+import {
+  useMutationFindAllSequentialByEmissionPointId,
+  useMutationPatchSequentialEmissionPoint,
+  useMutationSaveSequentialEmissionPoint,
+} from "@core/sequential-emission-point/use-queries.hook.application";
+import { SequentialFormSchema } from "@modules/emission-point/shared/schemas/sequential-form.schema";
 
 export interface IEmissionPointEditProps {
   emissionPointData: IEmissionPointProps | undefined;
   useFormEditEmissionPoint: UseFormReturn<IEmissionPointFormProps>;
-  useFormSecuencial: UseFormReturn<ISecuencialFormProps>;
-  allSecuentialsByEmissionPointId: ISecuentialEmissionPointProps[] | undefined;
+  useFormSequential: UseFormReturn<ISequentialFormProps>;
+  allSequentialByEmissionPointId: ISequentialEmissionPointProps[] | undefined;
   allEstablishmentByTransmitterId: IEstablishmentProps[] | undefined;
   allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
   isLoading: boolean;
-  isPendingAllSecuentialsByEmissionPointId: boolean;
-  isSavingSecuencialData: boolean;
-  openSecuencialForm: boolean;
-  setOpenSecuencialForm: Dispatch<SetStateAction<boolean>>;
+  isPendingAllSequentialByEmissionPointId: boolean;
+  isSavingSequentialData: boolean;
+  openSequentialForm: boolean;
+  allTransmittersByUserId: ITransmitterUserProps[] | undefined;
+  setOpenSequentialForm: Dispatch<SetStateAction<boolean>>;
   onSubmitEditEmissionPoints: (e?: React.BaseSyntheticEvent) => Promise<void>;
-  onSubmitSaveEmissionPointsSecuencial: (e?: React.BaseSyntheticEvent) => Promise<void>;
+  onSubmitSaveEmissionPointsSequential: (
+    e?: React.BaseSyntheticEvent
+  ) => Promise<void>;
+  findEstablishmentByTransmitterSelected: (
+    transmitterId: string
+  ) => Promise<void>;
 }
 
 export const useEditEmissionPoint = (): IEmissionPointEditProps => {
-  // const params = useParams();
-
   const params = useParams<{ id: string }>();
-  const useFormEditEmissionPoint = useForm<IEmissionPointFormProps>();
-  const useFormSecuencial = useForm<ISecuencialFormProps>();
+  const { userData } = useAppState();
   const [loadingUpdateForm, setLoadingUpdateForm] = useState(true);
-  const [openSecuencialForm, setOpenSecuencialForm] = useState(false);
-
-  const { data: emissionPointData, isPending: isPendingEmissionPointData } =
-    useQueryFindEmissionPointById({ payload: { id: String(params?.id) } });
+  const [openSequentialForm, setOpenSequentialForm] = useState(false);
+  const useFormEditEmissionPoint = useForm<IEmissionPointFormProps>({});
+  const useFormSequential = useForm<ISequentialFormProps>({
+    defaultValues: {},
+    resolver: zodResolver(SequentialFormSchema),
+  });
 
   const {
     data: allElectronicDocumentTypes,
@@ -65,16 +76,29 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
   });
 
   const {
+    data: allTransmittersByUserId,
+    isPending: isPendingAllTransmitterByUserId,
+    mutateAsync: findAsyncAllTransmitterByUserId,
+  } = useMutationFindAllTransmitterByUserId({});
+
+  const {
+    data: emissionPointData,
+    isPending: isPendingEmissionPointData,
+    mutateAsync: findAsyncEmissionPointById,
+  } = useMutationFindEmissionPointById({});
+
+  const {
     data: allEstablishmentByTransmitterId,
     isPending: isPendingAllEstablishmentData,
     mutateAsync: findAsyncAllEstablishmentsByTransmitterId,
+    mutate: findAllEstablishmentsByTransmitterId,
   } = useMutationFindAllEstablishmentsByTransmitterId({});
 
   const {
-    data: allSecuentialsByEmissionPointId,
-    isPending: isPendingAllSecuentialsByEmissionPointId,
-    mutateAsync: asyncFindAllSecuentialsByEmissionPointId,
-  } = useMutationFindAllSecuentialsByEmissionPointId({});
+    data: allSequentialByEmissionPointId,
+    isPending: isPendingAllSequentialByEmissionPointId,
+    mutateAsync: asyncFindAllSequentialByEmissionPointId,
+  } = useMutationFindAllSequentialByEmissionPointId({});
 
   const {
     mutate: mutateUpdateEmissionPoint,
@@ -82,14 +106,76 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
   } = useMutationPatchEmissionPoint({});
 
   const {
-    mutateAsync: asyncCreateSecuentialEmissionPoint,
-    isPending: isPendingCreateSecuentialEmissionPoint,
-  } = useMutationSaveSecuentialEmissionPoint({});
+    mutateAsync: asyncCreateSequentialEmissionPoint,
+    isPending: isPendingCreateSequentialEmissionPoint,
+  } = useMutationSaveSequentialEmissionPoint({});
 
   const {
-    mutateAsync: asyncUpdateSecuentialEmissionPoint,
-    isPending: isPendingUpdateSecuentialEmissionPoint,
-  } = useMutationPatchSecuentialEmissionPoint({});
+    mutateAsync: asyncUpdateSequentialEmissionPoint,
+    isPending: isPendingUpdateSequentialEmissionPoint,
+  } = useMutationPatchSequentialEmissionPoint({});
+
+  const loadInitData = async () => {
+    setLoadingUpdateForm(true);
+
+    const allTransmitters = await findAsyncAllTransmitterByUserId({
+      payload: {
+        userId: userData?.userId || "",
+      },
+      serviceOptions: {
+        showAlertMessage: false,
+      },
+    });
+
+    const emissionPointData = await findAsyncEmissionPointById({
+      payload: {
+        emissionPoint: params.id,
+      },
+    });
+
+    const transmitterId = allTransmitters?.find(
+      (item) =>
+        item.transmitter.rucNumber ===
+        emissionPointData.establishment?.transmitter?.rucNumber
+    )?.transmitterId;
+
+    await findAsyncAllEstablishmentsByTransmitterId({
+      payload: {
+        transmitterId: transmitterId,
+      },
+    });
+
+    useFormEditEmissionPoint.reset({
+      transmitterId: transmitterId,
+      code: emissionPointData?.code,
+      establishmentId: emissionPointData?.establishmentId,
+      emissionPointId: emissionPointData?.emissionPointId,
+    });
+
+    setTimeout(() => {
+      setLoadingUpdateForm(false);
+    });
+
+    await asyncFindAllSequentialByEmissionPointId({
+      payload: {
+        emissionPointId: emissionPointData.emissionPointId,
+      },
+    });
+  };
+
+  const findEstablishmentByTransmitterSelected = async (
+    transmitterId: string
+  ) => {
+    console.log({ transmitterId });
+    findAllEstablishmentsByTransmitterId({
+      payload: {
+        transmitterId: transmitterId,
+      },
+      serviceOptions: {
+        showAlertMessage: false,
+      },
+    });
+  };
 
   const handleSubmitUpdateEmissionPoints = async () => {
     const formData: IEmissionPointFormProps =
@@ -109,27 +195,29 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
     handleSubmitUpdateEmissionPoints
   );
 
-  const handleSubmitSaveEmissionPointsSecuencial = async () => {
-    const formData: ISecuencialFormProps = useFormSecuencial?.getValues();
+  const handleSubmitSaveEmissionPointsSequential = async () => {
+    const formData: ISequentialFormProps = useFormSequential?.getValues();
 
     if (!emissionPointData?.emissionPointId) {
       return;
     }
-    const payload: ISecuentialEmissionPointPayloadProps = {
-      ...formData,
+    const payload: ISequentialEmissionPointPayloadProps = {
+      secuentialEmissionPointId: formData.sequentialEmissionPointId,
+      secuential: formData.sequential,
       emissionPointId: Number(emissionPointData.emissionPointId),
+      electronicDocumentTypeCode: formData.electronicDocumentTypeCode,
     };
 
     try {
-      if (formData?.secuentialEmissionPointId) {
-        await asyncUpdateSecuentialEmissionPoint({
+      if (formData?.sequentialEmissionPointId) {
+        await asyncUpdateSequentialEmissionPoint({
           payload: payload,
           serviceOptions: {
             showAlertMessage: true,
           },
         });
       } else {
-        await asyncCreateSecuentialEmissionPoint({
+        await asyncCreateSequentialEmissionPoint({
           payload: payload,
           serviceOptions: {
             showAlertMessage: true,
@@ -137,8 +225,8 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
         });
       }
 
-      setOpenSecuencialForm(false);
-      await asyncFindAllSecuentialsByEmissionPointId({
+      setOpenSequentialForm(false);
+      await asyncFindAllSequentialByEmissionPointId({
         payload: {
           emissionPointId: emissionPointData.emissionPointId,
         },
@@ -146,34 +234,9 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
     } catch (error) {}
   };
 
-  const onSubmitSaveEmissionPointsSecuencial = useFormEditEmissionPoint.handleSubmit(
-    handleSubmitSaveEmissionPointsSecuencial
+  const onSubmitSaveEmissionPointsSequential = useFormSequential.handleSubmit(
+    handleSubmitSaveEmissionPointsSequential
   );
-
-  const loadInitData = async (emissionPointData: IEmissionPointProps) => {
-    setLoadingUpdateForm(true);
-
-    await findAsyncAllEstablishmentsByTransmitterId({
-      payload: {
-        // transmitterId: emissionPointData?.establishment?.transmitterId,
-        transmitterId: "6",
-      },
-    });
-    useFormEditEmissionPoint.reset({
-      code: emissionPointData?.code,
-      establishmentId: emissionPointData?.establishmentId,
-      emissionPointId: emissionPointData?.emissionPointId,
-    });
-    setTimeout(() => {
-      setLoadingUpdateForm(false);
-    });
-
-    await asyncFindAllSecuentialsByEmissionPointId({
-      payload: {
-        emissionPointId: emissionPointData.emissionPointId,
-      },
-    });
-  };
 
   const isLoading = useMemo(() => {
     return (
@@ -181,7 +244,8 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
       isPendingUpdateEmissionPoint ||
       loadingUpdateForm ||
       isPendingAllEstablishmentData ||
-      isPendingAllElectronicDocumentTypes
+      isPendingAllElectronicDocumentTypes ||
+      isPendingAllTransmitterByUserId
     );
   }, [
     isPendingEmissionPointData,
@@ -189,37 +253,38 @@ export const useEditEmissionPoint = (): IEmissionPointEditProps => {
     loadingUpdateForm,
     isPendingAllEstablishmentData,
     isPendingAllElectronicDocumentTypes,
+    isPendingAllTransmitterByUserId,
   ]);
 
-  const isSavingSecuencialData = useMemo(() => {
+  const isSavingSequentialData = useMemo(() => {
     return (
-      isPendingCreateSecuentialEmissionPoint ||
-      isPendingUpdateSecuentialEmissionPoint
+      isPendingCreateSequentialEmissionPoint ||
+      isPendingUpdateSequentialEmissionPoint
     );
   }, [
-    isPendingCreateSecuentialEmissionPoint,
-    isPendingUpdateSecuentialEmissionPoint,
+    isPendingCreateSequentialEmissionPoint,
+    isPendingUpdateSequentialEmissionPoint,
   ]);
 
   useEffect(() => {
-    if (emissionPointData) {
-      loadInitData(emissionPointData);
-    }
-  }, [emissionPointData]);
+    loadInitData();
+  }, []);
 
   return {
     allElectronicDocumentTypes,
     emissionPointData,
     useFormEditEmissionPoint,
-    useFormSecuencial,
-    allSecuentialsByEmissionPointId,
+    useFormSequential,
+    allSequentialByEmissionPointId,
     allEstablishmentByTransmitterId,
     isLoading,
-    isPendingAllSecuentialsByEmissionPointId,
-    isSavingSecuencialData,
-    openSecuencialForm,
-    setOpenSecuencialForm,
+    isPendingAllSequentialByEmissionPointId,
+    isSavingSequentialData,
+    openSequentialForm,
+    allTransmittersByUserId,
+    setOpenSequentialForm,
     onSubmitEditEmissionPoints,
-    onSubmitSaveEmissionPointsSecuencial,
+    onSubmitSaveEmissionPointsSequential,
+    findEstablishmentByTransmitterSelected,
   };
 };

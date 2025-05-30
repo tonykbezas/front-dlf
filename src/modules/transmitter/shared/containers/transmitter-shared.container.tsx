@@ -179,7 +179,7 @@ export const TransmitterSharedContainer = ({
           },
         }}
       />
-      <ImageUploadPreviewComponent
+      {/* <ImageUploadPreviewComponent
         // componentContainerProps={{ className: 'w-1/3 mx-auto' }}
         // titleTextComponentProps={{
         //   text: 'Subir imagen de perfil',
@@ -197,7 +197,7 @@ export const TransmitterSharedContainer = ({
         //   preview: true,
         //   alt: 'Previsualización de la imagen',
         // }}
-      />
+      /> */}
       <FileInputComponent
         titleTextComponentProps={{ text: 'Firma Electronica' }}
         inputDataComponentProps={{}}

@@ -1,12 +1,12 @@
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
-import { ICatalogValueProps } from '@core/catalog-value/catalogue-value.interface.domain';
-import { IContactProps } from '@core/transmitter/transmitter.interface.domain';
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
+import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
+import { IContactProps } from "@core/transmitter/transmitter.interface.domain";
 import {
   IFilterPaginationDataProps,
   IHttpResponse,
   IPaginatedDataProps,
-} from '@interfaces/global.interface';
-import { string } from 'zod';
+} from "@interfaces/global.interface";
+import { string } from "zod";
 
 export interface IClientValueProps {
   //actualizar con los datos de la API
@@ -15,14 +15,13 @@ export interface IClientValueProps {
   transmitterId: string;
   clientTypeId: string;
   identificationTypeId: string;
-  rucNumber: string;
+  identityNumber: string;
   name: string;
-  transmitter: any; //Actualizar
   clientType: ICatalogValueProps;
   identificationType: ICatalogValueProps;
-  identityNumber: string;
   contact: IContactProps[];
 }
+
 
 export interface IClientsFilterDataProps {
   clientTypeCode: string | undefined;
@@ -44,22 +43,41 @@ export interface IClientPayloadProps {
 }
 
 export type IClientRepositoryProps = {
-  findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<IClientValueProps[]>;
-  findById(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IClientValueProps>;
+  findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IClientValueProps[]>;
+  findById(
+    id: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IClientValueProps | undefined>;
   findClientByTextSearch(
     clientTextSearch?: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IClientValueProps[] | undefined>;
   findByClientTypeCode(
     code: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IClientValueProps>;
   findWithPaginationByFilterData(
-    filterPaginationData: IFilterPaginationDataProps<IClientsFilterDataProps> | {},
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    filterPaginationData:
+      | IFilterPaginationDataProps<IClientsFilterDataProps>
+      | {},
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IClientValueProps[]>>;
-  save(client: IClientPayloadProps, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IClientValueProps>;
-  patch(client: IClientPayloadProps, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IClientValueProps>;
-  delete(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse>;
-  active(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse>;
+  save(
+    client: IClientPayloadProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IClientValueProps>;
+  patch(
+    client: IClientPayloadProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IClientValueProps>;
+  delete(
+    id: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IHttpResponse>;
+  active(
+    id: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IHttpResponse>;
 };

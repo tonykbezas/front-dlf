@@ -1,15 +1,20 @@
 export default function StadisticsPage() {
   return (
-    <div className="text-center flex justify-center items-center">
-      <div className="border border-gray-100 rounded-xl shadow-2xl p-8 bg-gradient-to-r from-green-400 via-blue-900 to-blue-400 text-white max-w-lg">
-        <h1 className="text-2xl font-bold">
-          Using TailwindCSS in Ionic with React
+    <div className="text-center flex justify-center items-center h-full w-full">
+      {/* <div className="border border-gray-100 rounded-xl shadow-2xl opacity-99 p-8 bg-gradient-to-r from-black  to-purple-950 text-white w-full h-full p-20"> */}
+      <div className="p-8 w-full h-full p-20">
+        <h1 className="text-4xl font-bold">
+          Deleyf
         </h1>
-        <p className="mt-4">
-          This is an example of how you can use{" "}
-          <span className="font-bold">TailwindCSS</span> in an{" "}
-          <span className="font-bold">Ionic</span> application using{" "}
-          <span className="font-bold">React</span> framework.
+          <br />
+          <hr />
+          <h2 className="pt-6 text-2xl"><b>Facturación Electrónica Ecuatoriana</b></h2>
+        <br />
+        <hr />
+        <p className="mt-4 max-w-xl m-auto">
+          Sistema de gestión de comprobantes electrónicos ecuatorianos{" "}
+          <b>(Facturas, Notas de venta, Notas de credito, etc.)</b>, para
+          pequeñas, medianas y grandes empreas.
         </p>
       </div>
     </div>
