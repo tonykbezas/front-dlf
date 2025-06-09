@@ -1,15 +1,15 @@
-import { TableComponent } from '@molecules/tables/table.component';
-import { IEmissionPointProps } from '@core/emission-point/emission-point.interface.domain';
+import { TableComponent } from "@molecules/tables/table.component";
+import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import {
   IColumnComponentProps,
   IHttpResponse,
   IPaginatedDataProps,
   IQueryHookProps,
-} from '@interfaces/global.interface';
-import { Button } from 'primereact/button';
-import { Chip } from 'primereact/chip';
-import { UseMutateAsyncFunction } from '@tanstack/react-query';
-import { useIonRouter } from '@ionic/react';
+} from "@interfaces/global.interface";
+import { Button } from "primereact/button";
+import { Chip } from "primereact/chip";
+import { UseMutateAsyncFunction } from "@tanstack/react-query";
+import { useIonRouter } from "@ionic/react";
 
 export const TableEmissionPointsComponent = ({
   emissionPointsPaginated,
@@ -18,7 +18,9 @@ export const TableEmissionPointsComponent = ({
   mutateDeleteEmissionPoint,
   mutateActiveEmissionPoint,
 }: {
-  emissionPointsPaginated: IPaginatedDataProps<IEmissionPointProps[]> | undefined;
+  emissionPointsPaginated:
+    | IPaginatedDataProps<IEmissionPointProps[]>
+    | undefined;
   isPendingEmissionPointsPaginated: boolean;
   onSubmitFilterEmissionPoints: (page?: number) => Promise<void>;
   mutateDeleteEmissionPoint: UseMutateAsyncFunction<
@@ -37,45 +39,57 @@ export const TableEmissionPointsComponent = ({
   const router = useIonRouter();
   const columns: IColumnComponentProps[] = [
     {
-      header: 'Código de punto de emisión',
+      header: "Código",
       body: (rowData: IEmissionPointProps) => {
         return <p>{rowData?.code}</p>;
       },
     },
     {
-      header: 'Establecimiento',
+      header: "Nombre del establecimiento",
       body: (rowData: any) => {
-        return <p>{rowData?.establishment?.name}</p>;
+        return <p className="min-w-max">{rowData?.establishment?.name}</p>;
       },
     },
     {
-      header: 'Estado',
-      headerClassName: 'flex justify-center',
+      header: "Emisor",
+      body: (rowData: IEmissionPointProps) => {
+        return (
+          <p className="min-w-max">
+            {rowData?.establishment?.transmitter.businessName}
+          </p>
+        );
+      },
+    },
+    {
+      header: "Estado",
+      headerClassName: "flex justify-center",
       body: (rowData: IEmissionPointProps) => {
         return (
           <Chip
-            label={rowData?.status === '1' ? 'Activo' : 'Inactivo'}
+            label={rowData?.status === "1" ? "Activo" : "Inactivo"}
             className={
-              'w-28 flex justify-center ' +
-              (rowData?.status === '1' ? 'p-chip-active' : 'p-chip-inactive')
+              "w-28 flex justify-center " +
+              (rowData?.status === "1" ? "p-chip-active" : "p-chip-inactive")
             }
           />
         );
       },
-      bodyClassName: 'flex justify-center',
+      bodyClassName: "flex justify-center",
     },
     {
-      header: 'Acciones',
-      align: 'center',
+      header: "Acciones",
+      align: "center",
       body: (rowData: IEmissionPointProps) => {
         return (
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              onClick={() => router.push('/dashboard/emission-point/edit/' + rowData?.emissionPointId)}
+              onClick={() =>
+                router.push("/emission-point/edit/" + rowData?.emissionPointId)
+              }
               className="border py-2 border-{var(--primary-color)}"
             />
-            {rowData?.status === '1' ? (
+            {rowData?.status === "1" ? (
               <Button
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
@@ -103,7 +117,10 @@ export const TableEmissionPointsComponent = ({
     <TableComponent
       columns={columns}
       meta={emissionPointsPaginated?.meta}
-      dataTableProps={{ value: emissionPointsPaginated, loading: isPendingEmissionPointsPaginated }}
+      dataTableProps={{
+        value: emissionPointsPaginated,
+        loading: isPendingEmissionPointsPaginated,
+      }}
       onPageChange={onSubmitFilterEmissionPoints}
     />
   );

@@ -2,27 +2,77 @@ import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interfac
 import SelectOptionInputComponent from "@molecules/data-inputs/select-option-input.component";
 import TextInputComponent from "@molecules/data-inputs/text-input.component";
 import { UseFormReturn } from "react-hook-form";
+import { IClientFormProps } from "../interfaces/client-form.interface";
+import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
 
 export const ClientFormComponent = ({
-  useFormClient,
+  allTransmitterByUserId,
   allIdentificationTypes,
   allClientTypes,
+  useFormClient,
 }: {
-  useFormClient: UseFormReturn<any>;
-  allIdentificationTypes: ICatalogValueProps[] | undefined;
-  allClientTypes: ICatalogValueProps[] | undefined;
+  allTransmitterByUserId: ITransmitterUserProps[];
+  useFormClient: UseFormReturn<IClientFormProps>;
+  allIdentificationTypes: ICatalogValueProps[];
+  allClientTypes: ICatalogValueProps[];
 }) => {
-  const { setValue, watch } = useFormClient;
+  const {
+    setValue,
+    watch,
+    formState: { errors },
+  } = useFormClient;
 
   return (
     <div className="flex flex-wrap w-full gap-4">
       <SelectOptionInputComponent
+        titleTextComponentProps={{
+          text: "Emisor: *",
+        }}
+        errorComponentProps={{ text: errors?.transmitterId?.message }}
+        inputDataComponentProps={{
+          options: allTransmitterByUserId,
+          optionLabel: "transmitter.businessName",
+          optionValue: "transmitterId",
+          // disabled: allTransmitterByUserId?.length === 1,
+          valueTemplate: (item) => {
+            if (!item) {
+              return (
+                <span className="p-dropdown-placeholder">Seleccionar...</span>
+              );
+            }
+            return (
+              <span>
+                {item?.transmitter?.rucNumber +
+                  " - " +
+                  item?.transmitter?.businessName}
+              </span>
+            );
+          },
+          itemTemplate: (item) => {
+            return (
+              <span>
+                {item.transmitter.rucNumber +
+                  " - " +
+                  item.transmitter.businessName}
+              </span>
+            );
+          },
+          placeholder: "Seleccionar...",
+          onChange: (data) => {
+            setValue("transmitterId", data?.value);
+          },
+          value: watch("transmitterId"),
+          filter: true,
+        }}
+      />
+      <SelectOptionInputComponent
+        errorComponentProps={{ text: errors?.clientTypeCode?.message }}
         titleTextComponentProps={{ text: "Tipo de cliente: *" }}
         inputDataComponentProps={{
           options: allClientTypes || [],
           optionLabel: "name",
           optionValue: "code",
-          placeholder: "seleccionar",
+          placeholder: "Seleccionar",
           onChange: (data) => {
             setValue("clientTypeCode", data?.value, { shouldDirty: true });
           },
@@ -30,12 +80,13 @@ export const ClientFormComponent = ({
         }}
       />
       <SelectOptionInputComponent
+        errorComponentProps={{ text: errors?.identificationTypeCode?.message }}
         titleTextComponentProps={{ text: "Tipo de identificación: *" }}
         inputDataComponentProps={{
           options: allIdentificationTypes,
           optionLabel: "name",
           optionValue: "code",
-          placeholder: "seleccionar",
+          placeholder: "Seleccionar",
           onChange: (data) => {
             setValue("identificationTypeCode", data?.value, {
               shouldDirty: true,
@@ -45,6 +96,7 @@ export const ClientFormComponent = ({
         }}
       />
       <TextInputComponent
+        errorComponentProps={{ text: errors?.identificationNumber?.message }}
         titleTextComponentProps={{
           text: "Identificación: *",
         }}
@@ -59,6 +111,7 @@ export const ClientFormComponent = ({
         }}
       />
       <TextInputComponent
+        errorComponentProps={{ text: errors?.fullName?.message }}
         titleTextComponentProps={{
           text: "Nombre de cliente: *",
         }}
@@ -71,6 +124,7 @@ export const ClientFormComponent = ({
         }}
       />
       <TextInputComponent
+        errorComponentProps={{ text: errors?.email?.message }}
         titleTextComponentProps={{
           text: "Correo electrónico: *",
         }}
@@ -83,6 +137,7 @@ export const ClientFormComponent = ({
         }}
       />
       <TextInputComponent
+        errorComponentProps={{ text: errors?.mobilePhone?.message }}
         titleTextComponentProps={{
           text: "Celular: *",
         }}
@@ -97,6 +152,7 @@ export const ClientFormComponent = ({
         }}
       />
       <TextInputComponent
+        errorComponentProps={{ text: errors?.completeAddress?.message }}
         titleTextComponentProps={{
           text: "Dirección: *",
         }}

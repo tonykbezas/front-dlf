@@ -1,11 +1,7 @@
-import { ProfileCreateContainer } from './containers/profile-create.container';
+import { TransmitterUserContainer } from "./containers/transmitter-user.container";
 
-const CreateProfilePage = () => {
-  return (
-    <div>
-      <ProfileCreateContainer />
-    </div>
-  );
+const CreateUserPage = () => {
+  return <TransmitterUserContainer />;
 };
 
-export default CreateProfilePage;
+export default CreateUserPage;

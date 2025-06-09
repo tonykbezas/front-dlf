@@ -2,10 +2,10 @@ import AxiosAdapterService from "@core/axios-adapter/axios-adapter.service";
 import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 import {
   ILoginPayloadProps,
-  ILoginResponseProps,
+  ISessionDataProps,
   IRefreshTokenPayloadProps,
   IRepositoryProps,
-  ISingupPayloadProps,
+  ISignupPayloadProps,
 } from "./auth.interface.domain";
 
 export const AxiosAuthRepository: IRepositoryProps = class {
@@ -14,7 +14,7 @@ export const AxiosAuthRepository: IRepositoryProps = class {
   static async login(
     loginPayload: ILoginPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps
-  ): Promise<ILoginResponseProps> {
+  ): Promise<ISessionDataProps> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}/login` },
@@ -30,12 +30,12 @@ export const AxiosAuthRepository: IRepositoryProps = class {
   }
 
   static async signup(
-    signupPayload: ISingupPayloadProps,
+    signupPayload: ISignupPayloadProps,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<any> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/signup` },
+        queryProps: { endpoint: `${this._API}/singup` },
         serviceProps: {
           payload: signupPayload,
           options: serviceAxiosOptions,
@@ -56,6 +56,22 @@ export const AxiosAuthRepository: IRepositoryProps = class {
         queryProps: { endpoint: `${this._API}/refresh-token` },
         serviceProps: {
           payload: refreshTokenPayload,
+          options: serviceAxiosOptions,
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async logout(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ISessionDataProps> {
+    try {
+      const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
+        queryProps: { endpoint: `${this._API}/singout` },
+        serviceProps: {
           options: serviceAxiosOptions,
         },
       });

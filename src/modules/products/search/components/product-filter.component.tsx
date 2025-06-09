@@ -13,7 +13,6 @@ export interface IProductFilterProps {
   onHide: () => void;
   onSubmitFilterProduct: (page?: number) => Promise<void>;
   onCleanFilterProduct: () => Promise<void>;
-  allProduct: any[] | undefined;
   useFormFilterProduct: UseFormReturn<IProductFilterDataProps>;
 }
 
@@ -22,17 +21,18 @@ export const ProductFilterComponent = ({
   onHide,
   onSubmitFilterProduct,
   onCleanFilterProduct,
-  allProduct,
   useFormFilterProduct,
 }: IProductFilterProps) => {
   const { data: productType } = useQueryGetCatalogueByCode({
-    payload: { catalogTypeCode: CatalogTypeCodes.PORDUCT_TYPE_CODE },
+    payload: { catalogTypeCode: CatalogTypeCodes.PRODUCT_TYPE_CODE },
   });
   const { data: allTaxes } = useQueryGetAllTaxes({});
   const { setValue, watch } = useFormFilterProduct;
+
   useEffect(() => {
     setValue('status', '1');
   }, []);
+
   return (
     <MainFilterComponent
       sidebarProps={{ visible, onHide }}

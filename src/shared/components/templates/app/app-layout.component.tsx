@@ -1,7 +1,7 @@
 import { IonRouterOutlet } from "@ionic/react";
 import { KonstaProvider } from "konsta/react";
-import { useMemo } from "react";
-import { Redirect, Route, Switch, useHistory } from "react-router";
+import { useEffect, useMemo } from "react";
+import { Redirect, Route, Switch } from "react-router";
 import DashboardLayoutComponent from "@templates/dashboard/dashboard-layout.component";
 import GetAuthModuleRoutes from "@modules/auth/routes";
 import CatalogsTypeModuleRoutes from "@modules/catalogs-type/routes";
@@ -18,10 +18,20 @@ import StadisticsPage from "@modules/dashboard/stadistics/page";
 import NotFoundPage from "@modules/not-found/page";
 import { useSession } from "@contexts/session.context";
 import ProgressSpinnerComponent from "@atoms/progress-spinner/progress-spinner.component";
+import { StorageService } from "@core/storage/storage-repository.service.infrastructure";
+import { useMutationFindUserById } from "@core/user/use-queries.hook.application";
+import { useAppState } from "@contexts/app-state.context";
+import UsersModuleRoutes from "@modules/users/routes";
 
 const AppLayoutComponent = () => {
-
-  const { loadingSession, isAuthenticated } = useSession();
+  const {
+    loadingSession,
+    isAuthenticated,
+    setLoadingSession,
+    refreshAccessToken,
+    logout,
+  } = useSession();
+  const { setUserData } = useAppState();
   const authenticatedRoutes = useMemo(
     () => [
       ...DashboardModuleRoutes,
@@ -34,6 +44,7 @@ const AppLayoutComponent = () => {
       ...ProductsModuleRoutes,
       ...TaxesModuleRoutes,
       ...TransmittersModuleRoutes,
+      ...UsersModuleRoutes,
     ],
     []
   );
@@ -43,7 +54,6 @@ const AppLayoutComponent = () => {
       <Switch>
         <Route exact={true} path="/" component={StadisticsPage} />
         {authenticatedRoutes?.map((routeProps, index) => {
-          console.log({authenticatedRoutes});
           return <Route key={"route-" + index} {...routeProps} />;
         })}
         <Route path="*" component={NotFoundPage} />
@@ -53,11 +63,6 @@ const AppLayoutComponent = () => {
   );
 
   const authRoutes = useMemo(() => {
-    console.log({ isAuthenticated });
-    if (isAuthenticated) {
-      // history.push("/");
-      return;
-    }
     return (
       <Switch>
         {GetAuthModuleRoutes({ isAuthenticated })?.map((routeProps, index) => {
@@ -70,34 +75,58 @@ const AppLayoutComponent = () => {
     );
   }, [isAuthenticated]);
 
-  // useEffect(() => {
-  //   // console.log({isAuthenticated});
-  //   if (isAuthenticated) {
-  //     console.log({ push: isAuthenticated });
-  //     // router.push("/", 'root', 'replace');
+  const {
+    mutateAsync: asyncMutateFindUserById,
+    isPending: isPendingFindUserById,
+  } = useMutationFindUserById({});
 
-  //     history.replace('/dashboard/catalogs-type/search');
-  //   }
-  // }, [isAuthenticated]);
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadSession();
+    }
+  }, [isAuthenticated]);
+
+  const loadSession = async () => {
+    setLoadingSession(true);
+    const userId = await StorageService.getItem<string>("id");
+    if (!userId) {
+      setLoadingSession(false);
+      return;
+    }
+
+    const refreshToken = await StorageService.getItem<string>("1");
+    try {
+      await refreshAccessToken(refreshToken);
+      setLoadingSession(true);
+
+      const userData = await asyncMutateFindUserById({
+        payload: {
+          id: userId,
+        },
+      });
+      setUserData(userData);
+      setLoadingSession(false);
+    } catch (error) {
+      logout();
+      setUserData(undefined);
+      setLoadingSession(false);
+    }
+  };
 
   return (
-    <KonstaProvider theme="material">
+    <KonstaProvider theme="material" dark={false}>
       {loadingSession ? (
         <ProgressSpinnerComponent
           progressSpinnerContainerProps={{
             className:
               "w-screen h-screen flex justify-center items-center flex-col gap-2 absolute top-0 left-0",
-            style: {
-              zIndex: "999",
-              background: "rgba(0, 0, 0, 0.75)",
-            },
           }}
           progressSpinnerProps={{
-            className: "loading-covers-screen",
+            className: "main-loading-covers-screen",
           }}
           progressSpinnerMessageProps={{
             titleDescriptionContainerProps: {
-              className: "text-[var(--light-color)]",
+              className: "text-[var(--primary-color)]",
             },
             descriptionTextComponentProps: {},
             titleTextComponentProps: {
@@ -108,7 +137,7 @@ const AppLayoutComponent = () => {
           showMessage={true}
         />
       ) : (
-        <IonRouterOutlet>
+        <IonRouterOutlet className="flex flex-col h-screen">
           {isAuthenticated ? (
             <DashboardLayoutComponent>
               {dashboardRoutes}

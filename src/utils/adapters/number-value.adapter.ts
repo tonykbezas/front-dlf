@@ -6,7 +6,7 @@ export const numberToMoneyAdapter = ({
   numberOfDecimals?: number;
 }) => {
   const fixedValue = value?.toFixed(numberOfDecimals);
-  return '$' + fixedValue;
+  return "$" + fixedValue;
 };
 
 export const numberToPercentageAdapter = ({
@@ -17,10 +17,10 @@ export const numberToPercentageAdapter = ({
   numberOfDecimals?: number;
 }) => {
   const fixedValue = ((decimalValue || 0) * 100)?.toFixed(numberOfDecimals);
-  return fixedValue + '%';
+  return fixedValue + "%";
 };
 
-export const calculateWithTaxAdapter = ({
+export const calculateValueDollarWithTax = ({
   value,
   percentage,
 }: {
@@ -28,5 +28,8 @@ export const calculateWithTaxAdapter = ({
   percentage: number;
 }) => {
   const tax = (value * percentage) / 100;
-  return Number(value + tax).toFixed(2);
+
+  return numberToMoneyAdapter({
+    value: value + tax,
+  });
 };

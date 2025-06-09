@@ -30,7 +30,7 @@ export const AxiosTransmitterRepository: ITransmitterRepositoryProps = class {
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<ITransmitterProps | undefined> {
     try {
-      if (transmitterId) {
+      if (!transmitterId) {
         return;
       }
       const response = await AxiosAdapterService.getWithQueryParams({

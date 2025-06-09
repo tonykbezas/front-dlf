@@ -65,7 +65,7 @@ export const useMutationSaveCatalogueValue = ({ onSuccess, onError }: IUseQueryP
 
 export const useQueryFindCatalogueById = (
   queryHookData: IQueryHookProps<{ id: string }>,
-): IUseQuery<ICatalogValueProps> => {
+) => {
   return useQuery({
     queryKey: [queryHookData.queryKey || 'catalogValueById', queryHookData],
     queryFn: () =>

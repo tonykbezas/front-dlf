@@ -1,7 +1,7 @@
 {
   "name": "deleyf-app",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test.e2e": "cypress run",
     "test.unit": "vitest",
-    "lint": "eslint"
+    "lint": "eslint",
+    "android": "npm run build && npx cap sync && npx cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
@@ -30,6 +31,7 @@
     "@types/react-router": "^5.1.20",
     "@types/react-router-dom": "^5.3.3",
     "axios": "^1.7.7",
+    "capacitor-plugin-safe-area": "^4.0.0",
     "crypto-js": "^4.2.0",
     "cryptr": "^6.3.0",
     "ionicons": "^7.0.0",

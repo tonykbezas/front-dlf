@@ -1,15 +1,15 @@
-import { TableComponent } from '@molecules/tables/table.component';
+import { TableComponent } from "@molecules/tables/table.component";
 import {
   IColumnComponentProps,
   IHttpResponse,
   IPaginatedDataProps,
   IQueryHookProps,
-} from '@interfaces/global.interface';
-import { Button } from 'primereact/button';
-import { Chip } from 'primereact/chip';
-import { UseMutateAsyncFunction } from '@tanstack/react-query';
-import { IClientValueProps } from '@core/client/client-value.interface.domain';
-import { useIonRouter } from '@ionic/react';
+} from "@interfaces/global.interface";
+import { Button } from "primereact/button";
+import { Chip } from "primereact/chip";
+import { UseMutateAsyncFunction } from "@tanstack/react-query";
+import { IClientValueProps } from "@core/client/client-value.interface.domain";
+import { useIonRouter } from "@ionic/react";
 
 export const TableClientsComponent = ({
   clientsPaginated,
@@ -37,68 +37,92 @@ export const TableClientsComponent = ({
   const router = useIonRouter();
   const columns: IColumnComponentProps[] = [
     {
-      header: 'Cliente',
-      field: 'name',
-    },
-    {
-      header: 'Tipo de identificación',
+      header: "Nombre del cliente",
       body: (rowData: IClientValueProps) => {
-        return <p>{rowData?.identificationType?.name}</p>;
+        return <p className="min-w-max">{rowData?.name || ""}</p>;
       },
     },
     {
-      header: 'Identificación',
-      field: 'rucNumber',
-    },
-    {
-      field: 'phone',
-      header: 'Teléfono',
+      header: "Tipo de identificación",
       body: (rowData: IClientValueProps) => {
-        return <p>{rowData?.identificationType?.name}</p>;
+        return <p>{rowData?.identificationType?.name || ""}</p>;
       },
     },
     {
-      field: 'email',
-      header: 'Correo electrónico',
+      header: "Identificación",
+      field: "identityNumber",
+    },
+    {
+      field: "phone",
+      header: "Teléfono",
       body: (rowData: IClientValueProps) => {
-        return <p>{rowData?.identificationType?.name}</p>;
+        return (
+          <p>
+            {(rowData?.contact?.length > 0 &&
+              rowData?.contact[0].mobilePhone) ||
+              ""}
+          </p>
+        );
       },
     },
     {
-      header: 'Dirección',
+      field: "email",
+      header: "Correo electrónico",
       body: (rowData: IClientValueProps) => {
-        return <p>{rowData?.identificationType?.name}</p>;
+        return (
+          <p>
+            {(rowData?.contact?.length > 0 && rowData?.contact[0].email) || ""}
+          </p>
+        );
       },
     },
     {
-      header: 'Estado',
-      body: (rowData: any) => {
+      header: "Dirección",
+      body: (rowData: IClientValueProps) => {
+        return (
+          <p className="min-w-[240px]">
+            {(rowData?.contact?.length > 0 &&
+              rowData?.contact[0].location?.completeAddress) ||
+              ""}
+          </p>
+        );
+      },
+    },
+    {
+      header: "Estado",
+      body: (rowData: IClientValueProps) => {
         return (
           <Chip
-            label={rowData?.status === '1' ? 'Activo' : 'Inactivo'}
-            className={rowData?.status === '1' ? 'p-chip-active' : 'p-chip-inactive'}
+            label={rowData?.status === "1" ? "Activo" : "Inactivo"}
+            className={
+              rowData?.status === "1" ? "p-chip-active" : "p-chip-inactive"
+            }
           />
         );
       },
-      bodyClassName: 'max-w-min',
+      bodyClassName: "max-w-min",
     },
     {
-      header: 'Acciones',
-      align: 'center',
-      body: (rowData: any) => {
+      header: "Acciones",
+      align: "center",
+      body: (rowData: IClientValueProps) => {
         return (
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              onClick={() => router.push('/clients/edit/' + rowData?.clientId)}
+              onClick={() => router.push("/clients/edit/" + rowData?.clientId)}
               className="border py-2 border-{var(--primary-color)}"
             />
-            {rowData?.status === '1' ? (
+            {rowData?.status === "1" ? (
               <Button
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateDeleteClient(rowData?.clientId);
+                  await mutateDeleteClient({
+                    payload: {
+                      id: rowData.clientId,
+                    },
+                  });
                   onSubmitFilterClients();
                 }}
               />
@@ -107,7 +131,11 @@ export const TableClientsComponent = ({
                 icon="pi pi-refresh"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateActiveClient(rowData?.clientId);
+                  await mutateActiveClient({
+                    payload: {
+                      id: rowData.clientId,
+                    },
+                  });
                   onSubmitFilterClients();
                 }}
               />
@@ -117,12 +145,15 @@ export const TableClientsComponent = ({
       },
     },
   ];
-
+  console.log({ clientsPaginated });
   return (
     <TableComponent
       columns={columns}
       meta={clientsPaginated?.meta}
-      dataTableProps={{ value: clientsPaginated, loading: isPendingClientsPaginated }}
+      dataTableProps={{
+        value: clientsPaginated,
+        loading: isPendingClientsPaginated,
+      }}
       onPageChange={onSubmitFilterClients}
     />
   );

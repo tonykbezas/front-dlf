@@ -13,30 +13,23 @@ export interface IProductTaxProps {
   tax: ITaxProps;
 }
 
-export interface IPromotionTypeProps {
-  status: string;
-  name: string;
-  code: string;
-  description: string;
-}
 
 export interface IProductPromotionProps {
   status: string;
-  promotionId: string;
   productPromotionId: string;
+  promotionId: string;
   promotion: IPromotionProps;
 }
 
 export interface IPromotionProps {
-  promotionTypeId: string;
+  status: string;
   code: string;
-  description: string;
   promotionPercentage: number;
   promotionValue: number | null;
+  description: string;
   startDate: string | null;
   endDate: string | null;
-  status: string;
-  type: IPromotionTypeProps;
+  promotionType: ICatalogValueProps;
 }
 
 export interface IDocumentTypeProps {
@@ -63,27 +56,27 @@ export interface ITransmitterProps {
 }
 
 export interface IProductProps {
+  status: string;
   productId: string;
   transmitterId: string;
-  status: string;
   typeId: string;
   name: string;
   code: string;
+  auxiliaryCode: string;
   value: number;
   description: string;
-  type: ICatalogValueProps;
   transmitter: ITransmitterProps;
+  type: ICatalogValueProps;
   productTax: IProductTaxProps[];
   productPromotion: IProductPromotionProps[];
-  auxiliaryCode: string;
 }
 
-interface IPrimaryTax {
+export interface IPrimaryTax {
   code: string;
   taxTypeCode: string;
 }
 
-interface IPromotion {
+export interface IPromotion {
   code: string;
   promotionTypeCode: string;
 }
@@ -94,23 +87,11 @@ export interface IProductPayload {
   productTypeCode: string;
   name: string;
   code: string;
-  auxiliaryCode: string;
+  auxiliaryCode?: string;
   value: number;
   description: string;
   primaryTax: IPrimaryTax;
-  promotions: IPromotion[];
-}
-
-export interface IProductEditPayload {
-  establishmentId?: number;
-  transmitterId?: number;
-  productTypeCode?: string;
-  name?: string;
-  code?: string;
-  auxiliaryCode?: string;
-  value?: number;
-  description?: string;
-  primaryTax: IPrimaryTax;
+  promotions?: IPromotion[];
 }
 
 export interface IProductFilterDataProps {
@@ -128,7 +109,6 @@ export type IProductRepositoryProps = {
   findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<IProductProps[]>;
   findById(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IProductProps>;
   findByCode(code: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IProductProps>;
-  // findProductsByTextSearch
   findProductsByTextSearch(
     productTextSearch?: string,
     serviceAxiosOptions?: IAxiosOptionsProps,
@@ -138,12 +118,12 @@ export type IProductRepositoryProps = {
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IPaginatedDataProps<IProductProps[]>>;
   save(
-    payload: IProductProps,
+    payload: IProductPayload,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse<void>>;
   patch(
     id: string,
-    payload: Partial<IProductProps>,
+    payload: Partial<IProductPayload>,
     serviceAxiosOptions?: IAxiosOptionsProps,
   ): Promise<IHttpResponse<void>>;
   delete(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse<void>>;

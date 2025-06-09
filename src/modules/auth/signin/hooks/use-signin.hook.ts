@@ -1,25 +1,23 @@
 // import { useAppState } from "@contexts/app-state.context";
 import { useSession } from "@contexts/session.context";
 import { ILoginPayloadProps } from "@core/auth/auth.interface.domain";
-import { useIonRouter } from "@ionic/react";
-import { useEffect } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { useHistory } from "react-router-dom";
 
 export interface ISigninFormProps {
-  identificationNumber: string;
+  email: string;
   password: string;
 }
 
 export const defaultSigninFormValues: ISigninFormProps = {
-  identificationNumber: "",
+  email: "",
   password: "",
 };
 
 export interface ISigninSaveProps {
   useFormSignin: UseFormReturn<ISigninFormProps>;
   // isPendingSignin: boolean;
-  onSubmitSignin: () => void;
+  onSubmitSignin: (e: any) => void;
 }
 
 export const useSignin = (): ISigninSaveProps => {
@@ -33,31 +31,25 @@ export const useSignin = (): ISigninSaveProps => {
 
   const handleSubmitSignin = async () => {
     const formData: ISigninFormProps = useFormSignin?.getValues();
-    if (!formData.identificationNumber || !formData.password) {
+    if (!formData.email || !formData.password) {
       console.log("Complete los campos");
       return;
     }
 
     const loginPayload: ILoginPayloadProps = {
-      username: formData.identificationNumber,
+      username: formData.email.toLocaleLowerCase(),
       password: formData.password,
     };
 
-    const loginResponse = await login(loginPayload);
-    console.log({ loginResponse });
+    login(loginPayload).then((isLogin) => {
+      if (isLogin) {
+        setLoadingSession(true);
+        history.push("/");
+      }
+    });
   };
 
   const onSubmitSignin = useFormSignin.handleSubmit(handleSubmitSignin);
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      setLoadingSession(true);
-      setTimeout(() => {
-        history.push("/");
-        setLoadingSession(false);
-      }, 300);
-    }
-  }, [isAuthenticated]);
 
   return {
     useFormSignin,

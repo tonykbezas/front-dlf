@@ -4,7 +4,7 @@ import { AxiosAuthRepository } from "./auth-repository.service.infrastructure";
 import {
   ILoginPayloadProps,
   IRefreshTokenPayloadProps,
-  ISingupPayloadProps,
+  ISignupPayloadProps,
 } from "./auth.interface.domain";
 
 export const useMutationLogin = ({ onSuccess, onError }: IUseQueryProps) => {
@@ -24,7 +24,7 @@ export const useMutationLogin = ({ onSuccess, onError }: IUseQueryProps) => {
 
 export const useMutationSignup = ({ onSuccess, onError }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<ISingupPayloadProps>) =>
+    mutationFn: (queryHookData: IQueryHookProps<ISignupPayloadProps>) =>
       AxiosAuthRepository.signup(
         queryHookData?.payload!,
         queryHookData?.serviceOptions
@@ -37,13 +37,28 @@ export const useMutationSignup = ({ onSuccess, onError }: IUseQueryProps) => {
   });
 };
 
-export const useMutationRefreshToken = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationRefreshToken = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<IRefreshTokenPayloadProps>) =>
       AxiosAuthRepository.refreshToken(
         queryHookData?.payload!,
         queryHookData?.serviceOptions
       ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};
+
+export const useMutationLogout = ({ onSuccess, onError }: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (queryHookData: IQueryHookProps<{}>) =>
+      AxiosAuthRepository.logout(queryHookData?.serviceOptions),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },

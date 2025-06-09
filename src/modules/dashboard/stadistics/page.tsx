@@ -1,9 +1,22 @@
 export default function StadisticsPage() {
   return (
-    <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex">
-      <p className="left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-        StadisticsPage
-      </p>
+    <div className="text-center flex justify-center items-center h-full w-full">
+      {/* <div className="border border-gray-100 rounded-xl shadow-2xl opacity-99 p-8 bg-gradient-to-r from-black  to-purple-950 text-white w-full h-full p-20"> */}
+      <div className="p-8 w-full h-full p-20">
+        <h1 className="text-4xl font-bold">
+          Deleyf
+        </h1>
+          <br />
+          <hr />
+          <h2 className="pt-6 text-2xl"><b>Facturación Electrónica Ecuatoriana</b></h2>
+        <br />
+        <hr />
+        <p className="mt-4 max-w-xl m-auto">
+          Sistema de gestión de comprobantes electrónicos ecuatorianos{" "}
+          <b>(Facturas, Notas de venta, Notas de credito, etc.)</b>, para
+          pequeñas, medianas y grandes empreas.
+        </p>
+      </div>
     </div>
   );
 }

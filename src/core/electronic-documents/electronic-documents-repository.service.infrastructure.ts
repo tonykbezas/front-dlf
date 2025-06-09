@@ -1,17 +1,26 @@
-import AxiosAdapterService from '@core/axios-adapter/axios-adapter.service';
+import AxiosAdapterService from "@core/axios-adapter/axios-adapter.service";
 import {
   IFilterPaginationDataProps,
   IHttpResponse,
   IPaginatedDataProps,
   IPagination,
-} from '@interfaces/global.interface';
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
-import { IElectronicDocumentFilterDataProps, IElectronicDocumentPayload, IElectronicDocumentProps, IElectronicDocumentsRepositoryProps } from './electronic-documents.interface.domain';
+} from "@interfaces/global.interface";
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
+import {
+  IElectronicDocumentFilterDataProps,
+  IElectronicDocumentPayload,
+  IElectronicDocumentProps,
+  IElectronicDocumentsRepositoryProps,
+  ISriAuthorizationResponseProps,
+  ISriValidationResponseProps,
+} from "./electronic-documents.interface.domain";
 
 export const AxiosElectronicDocumentsRepository: IElectronicDocumentsRepositoryProps = class {
-  static readonly _API = '/deleyf/api/v1/electronic-document';
+  static readonly _API = "/deleyf/api/v1/electronic-document";
 
-  static async findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<IElectronicDocumentProps[]> {
+  static async findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IElectronicDocumentProps[]> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: this._API },
@@ -27,7 +36,7 @@ export const AxiosElectronicDocumentsRepository: IElectronicDocumentsRepositoryP
 
   static async findById(
     taxId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IElectronicDocumentProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
@@ -44,7 +53,7 @@ export const AxiosElectronicDocumentsRepository: IElectronicDocumentsRepositoryP
 
   static async findByCode(
     catalogCode: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IElectronicDocumentProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
@@ -60,8 +69,11 @@ export const AxiosElectronicDocumentsRepository: IElectronicDocumentsRepositoryP
   }
 
   static async findWithPaginationByFilterData(
-    { filterData, paginationData }: IFilterPaginationDataProps<IElectronicDocumentFilterDataProps>,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    {
+      filterData,
+      paginationData,
+    }: IFilterPaginationDataProps<IElectronicDocumentFilterDataProps>,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IElectronicDocumentProps[]>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload<
@@ -88,8 +100,8 @@ export const AxiosElectronicDocumentsRepository: IElectronicDocumentsRepositoryP
 
   static async save(
     tax: IElectronicDocumentPayload,
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IHttpResponse> {
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ISriValidationResponseProps | ISriAuthorizationResponseProps> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },

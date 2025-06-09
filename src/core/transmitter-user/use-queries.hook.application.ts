@@ -3,18 +3,21 @@ import {
   IQueryHookProps,
   IUseQuery,
   IUseQueryProps,
-} from '@interfaces/global.interface';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosTransmitterUserRepository } from './transmitter-user-repository.service.infrastructure';
+} from "@interfaces/global.interface";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { AxiosTransmitterUserRepository } from "./transmitter-user-repository.service.infrastructure";
 import {
   ITransmitterUserFilterDataProps,
   ITransmitterUserProps,
-} from './transmitter-user.interface.domain';
+} from "./transmitter-user.interface.domain";
 
-export const useQueryGetAllTransmitterUser = (queryHookData: IQueryHookProps) => {
+export const useQueryGetAllTransmitterUser = (
+  queryHookData: IQueryHookProps
+) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'allTransmitterUsers', queryHookData],
-    queryFn: () => AxiosTransmitterUserRepository.findAll(queryHookData?.serviceOptions),
+    queryKey: [queryHookData.queryKey || "allTransmitterUsers", queryHookData],
+    queryFn: () =>
+      AxiosTransmitterUserRepository.findAll(queryHookData?.serviceOptions),
     retry: false,
   });
 };
@@ -25,11 +28,13 @@ export const useMutationFindTransmitterUserWithPaginationByFilterData = ({
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (
-      queryHookData: IQueryHookProps<IFilterPaginationDataProps<ITransmitterUserFilterDataProps>>,
+      queryHookData: IQueryHookProps<
+        IFilterPaginationDataProps<ITransmitterUserFilterDataProps>
+      >
     ) =>
       AxiosTransmitterUserRepository.findWithPaginationByFilterData(
         queryHookData?.payload || {},
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -39,10 +44,16 @@ export const useMutationFindTransmitterUserWithPaginationByFilterData = ({
   });
 };
 
-export const useMutationSaveTransmitterUser = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationSaveTransmitterUser = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<any>) =>
-      AxiosTransmitterUserRepository.save(queryHookData.payload!, queryHookData?.serviceOptions),
+      AxiosTransmitterUserRepository.save(
+        queryHookData.payload!,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -52,14 +63,17 @@ export const useMutationSaveTransmitterUser = ({ onSuccess, onError }: IUseQuery
 };
 
 export const useQueryFindTransmitterUserById = (
-  queryHookData: IQueryHookProps<{ id: string }>,
-): IUseQuery<ITransmitterUserProps> => {
+  queryHookData: IQueryHookProps<{ id: string }>
+) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'getTransmitterUserById', queryHookData],
+    queryKey: [
+      queryHookData.queryKey || "getTransmitterUserById",
+      queryHookData,
+    ],
     queryFn: () =>
       AxiosTransmitterUserRepository.findById(
         queryHookData.payload!.id,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     retry: false,
     refetchOnMount: true,
@@ -68,14 +82,14 @@ export const useQueryFindTransmitterUserById = (
 
 export const useMutationPatchTransmitterUser = (
   id: string,
-  { onSuccess, onError }: IUseQueryProps,
+  { onSuccess, onError }: IUseQueryProps
 ) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<any>) =>
       AxiosTransmitterUserRepository.patch(
         id,
         queryHookData.payload!,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -85,12 +99,15 @@ export const useMutationPatchTransmitterUser = (
   });
 };
 
-export const useMutationDeleteTransmitterUser = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationDeleteTransmitterUser = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
       AxiosTransmitterUserRepository.delete(
         queryHookData?.payload?.id!,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -101,26 +118,32 @@ export const useMutationDeleteTransmitterUser = ({ onSuccess, onError }: IUseQue
 };
 
 export const useQueryFindAllTransmitterByUserId = (
-  queryHookData: IQueryHookProps<{ userId: string }>,
-): IUseQuery<ITransmitterUserProps[]> => {
+  queryHookData: IQueryHookProps<{ userId?: string }>
+) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'getTransmitterUserByUserId', queryHookData],
+    queryKey: [
+      queryHookData.queryKey || "getTransmitterUserByUserId",
+      queryHookData,
+    ],
     queryFn: () =>
       AxiosTransmitterUserRepository.findAllByUserId(
         queryHookData.payload!.userId,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     retry: false,
     refetchOnMount: true,
   });
 };
 
-export const useMutationFindAllTransmitterByUserId = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationFindAllTransmitterByUserId = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<{ userId: string }>) =>
+    mutationFn: (queryHookData: IQueryHookProps<{ userId?: string }>) =>
       AxiosTransmitterUserRepository.findAllByUserId(
         queryHookData?.payload?.userId,
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);

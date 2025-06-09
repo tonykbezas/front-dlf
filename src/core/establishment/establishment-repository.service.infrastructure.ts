@@ -1,20 +1,23 @@
-import AxiosAdapterService from '@core/axios-adapter/axios-adapter.service';
+import AxiosAdapterService from "@core/axios-adapter/axios-adapter.service";
 import {
   IFilterPaginationDataProps,
   IPaginatedDataProps,
   IPagination,
-} from '@interfaces/global.interface';
+} from "@interfaces/global.interface";
 import {
   IEstablishmentRepositoryProps,
   IEstablishmentProps,
   IEstablishmentFilterDataProps,
-} from './establishment.interface.domain';
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
+  IEstablishmentPayload,
+} from "./establishment.interface.domain";
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 
 export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class {
-  static readonly _API = '/deleyf/api/v1/establishment';
+  static readonly _API = "/deleyf/api/v1/establishment";
 
-  static async findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<IEstablishmentProps[]> {
+  static async findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IEstablishmentProps[]> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: this._API },
@@ -29,12 +32,15 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
   }
 
   static async findById(
-    establishmentId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
-  ): Promise<IEstablishmentProps> {
+    id: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IEstablishmentProps | undefined> {
     try {
+      if (!id) {
+        return;
+      }
       const response = await AxiosAdapterService.getWithQueryParams({
-        queryProps: { endpoint: `${this._API}/${establishmentId}` },
+        queryProps: { endpoint: `${this._API}/${id}` },
         serviceProps: {
           options: serviceAxiosOptions,
         },
@@ -47,7 +53,7 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
 
   static async findByCode(
     catalogCode: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IEstablishmentProps> {
     try {
       const response = await AxiosAdapterService.getWithQueryParams({
@@ -63,8 +69,11 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
   }
 
   static async findWithPaginationByFilterData(
-    { filterData, paginationData }: IFilterPaginationDataProps<IEstablishmentFilterDataProps>,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    {
+      filterData,
+      paginationData,
+    }: IFilterPaginationDataProps<IEstablishmentFilterDataProps>,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IEstablishmentProps[]>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload<
@@ -90,14 +99,14 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
   }
 
   static async save(
-    establishment: any,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    payload: IEstablishmentPayload,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ) {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
         queryProps: { endpoint: `${this._API}` },
         serviceProps: {
-          payload: establishment,
+          payload: payload,
           options: serviceAxiosOptions,
         },
       });
@@ -110,17 +119,19 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
   static async patch(
     establishmentId: string,
     establishment: any,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ) {
     try {
-      console.log({establishment})
-      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}/${establishmentId}` },
-        serviceProps: {
-          payload: establishment,
-          options: serviceAxiosOptions,
-        },
-      });
+      console.log({ establishment });
+      const response = await AxiosAdapterService.patchWithQueryParamsAndPayload(
+        {
+          queryProps: { endpoint: `${this._API}/${establishmentId}` },
+          serviceProps: {
+            payload: establishment,
+            options: serviceAxiosOptions,
+          },
+        }
+      );
       return response.data;
     } catch (error) {
       throw error;
@@ -129,7 +140,7 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
 
   static async delete(
     establishmentId: string,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ) {
     try {
       const response = await AxiosAdapterService.deleteWithQueryParams({
@@ -146,7 +157,7 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
 
   static async findByTransmitterId(
     transmitterId: string | undefined,
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    serviceAxiosOptions?: IAxiosOptionsProps
   ) {
     try {
       if (!transmitterId) {
