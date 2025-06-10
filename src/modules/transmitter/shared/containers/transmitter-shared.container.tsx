@@ -71,9 +71,9 @@ export const TransmitterSharedContainer = ({
         inputDataComponentProps={{
           placeholder: 'Ej.: Impuesto a la renta',
           onChange: (data) => {
-            setValue('contact.0.location.completeAddress', data?.target?.value);
+            setValue('contact[0].location.completeAddress', data?.target?.value);
           },
-          value: watch('contact.0.location.completeAddress'),
+          value: watch('contact[0].location.completeAddress'),
         }}
       />
       <TextInputComponent
