@@ -61,6 +61,10 @@ export type IEstablishmentRepositoryProps = {
     transmitterId?: string,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IEstablishmentProps[]>;
+  findAllByUserId(
+    userId?: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IEstablishmentProps[] | undefined>;
 };
 
 export interface IEstablishmentPayload {

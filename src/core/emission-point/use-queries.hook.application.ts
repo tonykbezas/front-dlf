@@ -158,3 +158,21 @@ export const useMutationFindEmissionPointById = ({
     retry: false,
   });
 };
+
+export const useQueryFindAllEmissionPointByUserId = (
+  queryHookData: IQueryHookProps<{ userId?: string }>
+) => {
+  return useQuery({
+    queryKey: [
+      queryHookData.queryKey || "getEmissionPointByUserId",
+      queryHookData,
+    ],
+    queryFn: () =>
+      AxiosEmissionPointRepository.findAllByUserId(
+        queryHookData.payload!.userId,
+        queryHookData?.serviceOptions
+      ),
+    retry: false,
+    refetchOnMount: true,
+  });
+};

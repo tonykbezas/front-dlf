@@ -9,11 +9,14 @@ import { IEstablishmentProps } from "@core/establishment/establishment.interface
 import { IClientValueProps } from "@core/client/client-value.interface.domain";
 import { ITaxProps } from "@core/tax/tax.interface.domain";
 
-export interface IElectronicDocumentFilterDataProps {
-  code?: string;
+export interface IElectronicDocumentFilterDataPayloadProps {
   typeCode?: string;
-  value?: string;
-  codePercentage?: string;
+  accessKey?: string;
+  startEmissionDate?: string;
+  endEmissionDate?: string;
+  transmitterId?: string;
+  establishmentId?: string;
+  emissionPointId?: string;
   status?: string;
 }
 
@@ -426,7 +429,7 @@ export type IElectronicDocumentsRepositoryProps = {
   ): Promise<IElectronicDocumentProps>;
   findWithPaginationByFilterData(
     filterPaginationData:
-      | IFilterPaginationDataProps<IElectronicDocumentFilterDataProps>
+      | IFilterPaginationDataProps<IElectronicDocumentFilterDataPayloadProps>
       | {},
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IElectronicDocumentProps[]>>;

@@ -171,3 +171,22 @@ export const useMutationFindEstablishmentById = ({
     retry: false,
   });
 };
+
+export const useQueryFindAllEstablishmentByUserId = (
+  queryHookData: IQueryHookProps<{ userId?: string }>
+) => {
+  return useQuery({
+    queryKey: [
+      queryHookData.queryKey || "getEstablishmentUserByUserId",
+      queryHookData,
+    ],
+    queryFn: () =>
+      AxiosEstablishmentRepository.findAllByUserId(
+        queryHookData.payload!.userId,
+        queryHookData?.serviceOptions
+      ),
+    retry: false,
+    refetchOnMount: true,
+  });
+};
+
