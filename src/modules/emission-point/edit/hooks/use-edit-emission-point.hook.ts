@@ -13,7 +13,6 @@ import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interfac
 import { IEmissionPointFormProps } from "@modules/emission-point/shared/interfaces/emission-point-form.interface";
 import { useParams } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EmissionPointFormSchema } from "@modules/emission-point/shared/schemas/emission-point-form.schema";
 import { useMutationFindAllTransmitterByUserId } from "@core/transmitter-user/use-queries.hook.application";
 import { useAppState } from "@contexts/app-state.context";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";

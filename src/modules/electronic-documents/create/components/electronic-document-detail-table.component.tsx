@@ -174,7 +174,7 @@ const ElectronicDocumentDetailTableComponent = ({
       body: (rowData: IElectronicDocumentDetailItemProps) => {
         return (
           <p className="text-right">
-            {numberToMoneyAdapter({ value: rowData?.itemUnitValue })}
+            {numberToMoneyAdapter({ value: Number(rowData?.itemUnitValue) })}
           </p>
         );
       },
@@ -448,7 +448,7 @@ const ElectronicDocumentDetailTableComponent = ({
         dataTableProps={{
           className: "min-h-fit",
           value: electronicDocumentDetailItems,
-          editMode: "row",
+          // editMode: "row",
           //   onRowEditInit: (event: DataTableRowEditEvent) => {
           //     setItemEditData(event?.data as IElectronicDocumentDetailItemProps);
           //     setIsEditRow(true);

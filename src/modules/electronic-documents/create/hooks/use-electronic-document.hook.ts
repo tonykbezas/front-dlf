@@ -33,9 +33,8 @@ import {
 import { useMutationSaveElectronicDocuments } from "@core/electronic-documents/use-queries.hook.application";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
-import { IHttpResponse } from "@interfaces/global.interface";
-import { MessageListComponent } from "@atoms/lists/messages-list.component";
 import { MessageListSRIComponent } from "@atoms/lists/messages-list-sri.component";
+import ErrorToastListComponent from "@molecules/error-message/error-toast-list.component";
 
 export interface IUseCreateElectronicDocumentProps {
   isLoading: boolean;
@@ -228,8 +227,8 @@ export const useElectronicDocument = ({
       return;
     }
 
-    if (!formData?.transmitterUser) {
-      console.log("Falta transmitterUser");
+    if (!formData?.transmitter) {
+      console.log("Falta transmitter");
       return;
     }
 
@@ -291,12 +290,12 @@ export const useElectronicDocument = ({
     const electronicDocumentData: IElectronicDocumentPayload = {
       tributaryInformation: {
         documentCode: formData.electronicDocumentTypeCode,
-        transmitterId: formData.transmitterUser.transmitterId,
+        transmitterId: formData.transmitter.transmitterId,
         establishmentId: formData.establishment.establishmentId,
         emissionPointId: formData.emissionPoint.emissionPointId,
       },
       electronicDocumentInfo: {
-        transmitterId: formData.transmitterUser.transmitterId,
+        transmitterId: formData.transmitter.transmitterId,
         establishmentId: formData.establishment.establishmentId,
         emissionDate: format(formData.emitionDate, "YYYY-MM-DD", "en"),
         saveClient: Boolean(formData.saveNewClient),
@@ -401,9 +400,13 @@ export const useElectronicDocument = ({
       //   life: ToastMessageDefaultProps.LIFE,
       // });
       // setShowLoadingCoversScreen(false);
-    } catch (error) {
-      console.log({
-        error,
+    } catch (error: any) {
+
+      _globalToastRef?.current?.show({
+        severity: "warn",
+        summary: "Factura con inconsitencias",
+        detail: ErrorToastListComponent(error?.message || []),
+        life: ToastMessageDefaultProps.LIFE,
       });
       // setShowLoadingCoversScreen(false);
     }
@@ -419,10 +422,11 @@ export const useElectronicDocument = ({
     });
   };
 
-  const handleSubmitElectronicDocumentData = useFormElectronicDocument.handleSubmit(
-    onSubmitElectronicDocumentData,
-    onErrorElectronicDocumentData
-  );
+  const handleSubmitElectronicDocumentData =
+    useFormElectronicDocument.handleSubmit(
+      onSubmitElectronicDocumentData,
+      onErrorElectronicDocumentData
+    );
 
   const isLoading = useMemo(() => {
     return (

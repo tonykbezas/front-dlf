@@ -302,6 +302,7 @@ export interface IAdditionalInformationProps {
 
 export interface IDetailProps {
   detailId?: string;
+  name?: string;
   electronicDocumentId?: string;
   mainCode: string;
   auxiliaryCode?: string;

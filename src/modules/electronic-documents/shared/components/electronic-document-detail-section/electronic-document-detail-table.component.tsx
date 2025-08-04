@@ -1,28 +1,17 @@
-import { IColumnComponentProps } from "@interfaces/global.interface";
-import AsyncSelectOptionSearchComponent from "@molecules/data-inputs/async-select-option-search.component";
-import NumberInputComponent from "@molecules/data-inputs/number-input.component";
-import { TableComponent } from "@molecules/tables/table.component";
-import { ColumnEditorOptions } from "primereact/column";
-import { useState } from "react";
-import {
-  numberToMoneyAdapter,
-  numberToPercentageAdapter,
-} from "@utils/adapters/number-value.adapter";
-import CustomButtonComponent from "@atoms/buttons/custom-button.component";
 import { IProductProps } from "@core/product/product.interface.domain";
-import {
-  IElectronicDocumentDetailItemProps,
-  ITaxValueProps,
-} from "../../interfaces/electronic-document.interface";
-import {
-  DataTableRowEditCompleteEvent,
-  DataTableRowEditEvent,
-} from "primereact/datatable";
-import { Chip } from "primereact/chip";
-import { DefaultValues } from "@constants/app.constants";
+import { IElectronicDocumentDetailItemProps } from "../../interfaces/electronic-document.interface";
+import { useState } from "react";
+import { IColumnComponentProps } from "@interfaces/global.interface";
+import { AdditionalItemDetailModule } from "../../submodules/additional-item-detail/module";
+import { numberToMoneyAdapter, numberToPercentageAdapter } from "@utils/adapters/number-value.adapter";
+import NumberInputComponent from "@molecules/data-inputs/number-input.component";
 import { InputNumberChangeEvent } from "primereact/inputnumber";
-import { AdditionalItemDetailModule } from "@modules/electronic-documents/shared/submodules/additional-item-detail/module";
+import { Chip } from "primereact/chip";
 import { TaxValuesTableComponent } from "./tax-values-table.component";
+import { DefaultValues } from "@constants/app.constants";
+import CustomButtonComponent from "@atoms/buttons/custom-button.component";
+import AsyncSelectOptionSearchComponent from "@molecules/data-inputs/async-select-option-search.component";
+import { TableComponent } from "@molecules/tables/table.component";
 
 const ElectronicDocumentDetailTableComponent = ({
   electronicDocumentDetailItems,
@@ -118,13 +107,6 @@ const ElectronicDocumentDetailTableComponent = ({
     setElectronicDocumentDetailItems(newItemList);
   };
 
-  // const addItemQuantity = (index: number, quantity: number) => {
-  //   const newItemList = [...electronicDocumentDetailItems];
-  //   const currentItem = newItemList[index];
-  //   currentItem.quantity = quantity;
-  //   setElectronicDocumentDetailItems(newItemList);
-  // };
-
   const colums: IColumnComponentProps[] = [
     {
       header: "Código",
@@ -174,7 +156,7 @@ const ElectronicDocumentDetailTableComponent = ({
       body: (rowData: IElectronicDocumentDetailItemProps) => {
         return (
           <p className="text-right">
-            {numberToMoneyAdapter({ value: rowData?.itemUnitValue })}
+            {numberToMoneyAdapter({ value: Number(rowData?.itemUnitValue) })}
           </p>
         );
       },
@@ -195,7 +177,6 @@ const ElectronicDocumentDetailTableComponent = ({
               },
               value: rowData.quantity,
               onChange: (event: InputNumberChangeEvent) => {
-                // addItemQuantity(rowIndex, event.value || 1);
                 updateItemCalculationsByQuantityNumber(
                   rowIndex,
                   event.value || 1
@@ -216,47 +197,6 @@ const ElectronicDocumentDetailTableComponent = ({
           />
         );
       },
-      //   body: (rowData: IElectronicDocumentDetailItemProps) => {
-      //     return <p className="text-right">{rowData?.quantity}</p>;
-      //   },
-      //   field: "quantity",
-      //   editor: (options: ColumnEditorOptions) => {
-      //     return (
-      //       <NumberInputComponent
-      //         onlyInput={true}
-      //         inputDataComponentProps={{
-      //           inputClassName: "text-right",
-      //           style: {
-      //             maxWidth: "240px",
-      //           },
-      //           inputStyle: {
-      //             maxWidth: "64px",
-      //           },
-      //           value: options?.value ?? options?.rowData?.quantity,
-      //           onChange: (event: InputNumberChangeEvent) => {
-      //             options?.editorCallback &&
-      //               options?.editorCallback(event?.value || 0);
-      //             updateItemCalculationsByQuantityNumber(
-      //               options.rowIndex,
-      //               "quantity",
-      //               event.value || 1
-      //             );
-      //           },
-      //           showButtons: true,
-      //           buttonLayout: "horizontal",
-      //           min: 1,
-      //           step: 1,
-      //           decrementButtonClassName: "p-button-danger",
-      //           incrementButtonClassName: "p-button-success",
-      //           incrementButtonIcon: "pi pi-plus",
-      //           decrementButtonIcon: "pi pi-minus",
-      //         }}
-      //         componentContainerProps={{
-      //           className: "text-right",
-      //         }}
-      //       />
-      //     );
-      //   },
     },
     {
       header: "Subtotal",
@@ -264,7 +204,7 @@ const ElectronicDocumentDetailTableComponent = ({
         return (
           <p className="text-right">
             {numberToMoneyAdapter({
-              value: rowData?.itemEditData?.subtotal ?? rowData?.subtotal,
+              value: rowData?.subtotal,
             })}
           </p>
         );
@@ -307,7 +247,6 @@ const ElectronicDocumentDetailTableComponent = ({
           <p className="text-right">
             {numberToMoneyAdapter({
               value:
-                rowData?.itemEditData?.discountTotalValue ??
                 rowData?.discountTotalValue,
             })}
           </p>
@@ -321,7 +260,6 @@ const ElectronicDocumentDetailTableComponent = ({
           <p className="text-right">
             {numberToMoneyAdapter({
               value:
-                rowData?.itemEditData?.subtotalWithDiscount ??
                 rowData?.subtotalWithDiscount,
             })}
           </p>
@@ -357,7 +295,6 @@ const ElectronicDocumentDetailTableComponent = ({
           <p className="text-right">
             {numberToMoneyAdapter({
               value:
-                rowData?.itemEditData?.subtotalWithDiscountAndIVA ??
                 rowData?.subtotalWithDiscountAndIVA,
               numberOfDecimals: 2,
             })}
@@ -365,23 +302,7 @@ const ElectronicDocumentDetailTableComponent = ({
         );
       },
     },
-    // {
-    //   header: "Acciones",
-    //   rowEditor: allowEdit,
-    //   colSpan: 2,
-    //   alignHeader: "center",
-    //   bodyClassName: isEditRow ? "" : "p-right-8px",
-    //   bodyStyle: {
-    //     minWidth: !isEditRow ? "56px" : "112px",
-    //   },
-    // },
     {
-      //   headerClassName: "hidden",
-      // //   rowEditor: allowEdit,
-      //   bodyClassName: isEditRow ? "hidden" : "p-left-8px",
-      //   bodyStyle: {
-      //     width: !isEditRow ? "56px" : "",
-      //   },
       header: "Acciones",
       alignHeader: "center",
       body: (rowData: IElectronicDocumentDetailItemProps) => {
@@ -448,20 +369,6 @@ const ElectronicDocumentDetailTableComponent = ({
         dataTableProps={{
           className: "min-h-fit",
           value: electronicDocumentDetailItems,
-          editMode: "row",
-          //   onRowEditInit: (event: DataTableRowEditEvent) => {
-          //     setItemEditData(event?.data as IElectronicDocumentDetailItemProps);
-          //     setIsEditRow(true);
-          //   },
-          //   onRowEditComplete: (data: DataTableRowEditCompleteEvent) =>
-          //     onRowEditComplete(data),
-          //   onRowEditCancel: (event: DataTableRowEditEvent) => {
-          //     setTimeout(() => {
-          //       updateItemCalculationsByQuantityNumber(event.index, "cancel", 0);
-          //       setItemEditData(undefined);
-          //       setIsEditRow(false);
-          //     });
-          //   },
         }}
       />
     </>

@@ -2,13 +2,13 @@ import SelectOptionInputComponent from "@molecules/data-inputs/select-option-inp
 import { MainFilterComponent } from "@organisms/filters/main-filter.component";
 import TextInputComponent from "@molecules/data-inputs/text-input.component";
 import { UseFormReturn } from "react-hook-form";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import DateInputComponent from "@molecules/data-inputs/date-input.component";
 import { IClientValueProps } from "@core/client/client-value.interface.domain";
 import { ICatalogValueProps } from "@core/catalog-value/catalogue-value.interface.domain";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
-import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
+import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
 
 export interface ITaxDocumentsFilterProps {
   visible: boolean;
@@ -18,14 +18,14 @@ export interface ITaxDocumentsFilterProps {
   allElectronicDocumentTypes: ICatalogValueProps[];
   allEmissionPoints: IEmissionPointProps[];
   allEstablishments: IEstablishmentProps[];
-  allTransmitterByUserId: ITransmitterUserProps[];
+  allTransmitterByUserId: ITransmitterProps[];
   isPendingAllClientesByNameOrIdentification: boolean;
   searchClienteByText: (searchClienteByText: string) => void;
   setEstablishmentSelected: Dispatch<
     SetStateAction<IEstablishmentProps | undefined>
   >;
   setTransmitterSelected: Dispatch<
-    SetStateAction<ITransmitterUserProps | undefined>
+    SetStateAction<ITransmitterProps | undefined>
   >;
   onHide: () => void;
   onSubmitTaxDocumentsFilter: (page?: number) => Promise<void>;

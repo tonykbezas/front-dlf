@@ -14,7 +14,7 @@ export const useUserProfile = ({
   userId: string;
 }): IUserProfileProps => {
   const [isLoadInitData, setIsLoadInitData] = useState(true);
-  const { setUserData } = useAppState();
+  const { updateUserData } = useAppState();
   const {
     data: userDataFound,
     isPending: isPendingUserData,
@@ -36,7 +36,7 @@ export const useUserProfile = ({
         }
       },
     });
-    setUserData(findUserDataResponse);
+    updateUserData(findUserDataResponse);
     setIsLoadInitData(false);
   };
 

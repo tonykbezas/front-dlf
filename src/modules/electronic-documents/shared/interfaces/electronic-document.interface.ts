@@ -19,9 +19,9 @@ export interface IElectronicDocumentDetailItemProps {
   taxValues: ITaxValueProps[];
   totalTaxValue: number;
   subtotalWithDiscountAndIVA: number;
-  iceCatalog?: ITaxProps;
-  irbpnrCatalog?: ITaxProps;
-  itemEditData?: IItemEditDataProps;
+  // iceCatalog?: ITaxProps;
+  // irbpnrCatalog?: ITaxProps;
+  // itemEditData?: IItemEditDataProps;
 }
 
 export interface IItemEditDataProps {

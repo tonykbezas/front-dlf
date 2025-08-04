@@ -6,10 +6,7 @@ import {
 import { Button } from "primereact/button";
 import { Chip } from "primereact/chip";
 import { useIonRouter } from "@ionic/react";
-import {
-  numberToMoneyAdapter,
-  numberToPercentageAdapter,
-} from "@utils/adapters/number-value.adapter";
+import { numberToMoneyAdapter } from "@utils/adapters/number-value.adapter";
 
 export const TaxDocumentsTableComponent = ({
   taxDocumentsPaginated,
@@ -209,8 +206,8 @@ export const TaxDocumentsTableComponent = ({
               icon="pi pi-pencil"
               onClick={() =>
                 router.push(
-                  "/emission-point/edit/" +
-                    rowData?.tributaryInformation?.tributaryInformationId
+                  "/electronic-documents/edit/" +
+                    rowData?.electronicDocumentId
                 )
               }
               className="border py-2 border-{var(--primary-color)}"

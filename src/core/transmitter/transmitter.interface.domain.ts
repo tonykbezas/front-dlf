@@ -1,9 +1,9 @@
-import { IAxiosOptionsProps } from '@core/axios-adapter/axios.interfaces';
+import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 import {
   IFilterPaginationDataProps,
   IHttpResponse,
   IPaginatedDataProps,
-} from '@interfaces/global.interface';
+} from "@interfaces/global.interface";
 
 export interface ILocationProps {
   status: string;
@@ -14,25 +14,48 @@ export interface ILocationProps {
 }
 
 export interface ITransmitterFilterDataProps {
-  businessName: string;    // Nombre del negocio o empresa
-  rucNumber: string;       // Número de RUC (Registro Único de Contribuyentes)
-  tradename: string;       // Nombre comercial (si es diferente del nombre de la empresa)
+  businessName: string; // Nombre del negocio o empresa
+  rucNumber: string; // Número de RUC (Registro Único de Contribuyentes)
+  tradename: string; // Nombre comercial (si es diferente del nombre de la empresa)
   status: string;
 }
 
 export type ITransmitterRepositoryProps = {
-  findAll(serviceAxiosOptions?: IAxiosOptionsProps): Promise<ITransmitterProps[]>;
-  findById(id?: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<ITransmitterProps | undefined>;
-  findByCode(code: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<ITransmitterProps>;
+  findAll(
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ITransmitterProps[]>;
+  findById(
+    id?: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ITransmitterProps | undefined>;
+  findByCode(
+    code: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ITransmitterProps>;
   findWithPaginationByFilterData(
-    filterPaginationData: IFilterPaginationDataProps<ITransmitterFilterDataProps> | {},
-    serviceAxiosOptions?: IAxiosOptionsProps,
+    filterPaginationData:
+      | IFilterPaginationDataProps<ITransmitterFilterDataProps>
+      | {},
+    serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<ITransmitterProps[]>>;
-  save(payload: any, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse<void>>;
-  patch(id: string, payload: any, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse<void>>;
-  delete(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse<void>>;
+  findAllByUserId(
+    userId?: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<ITransmitterProps[] | undefined>;
+  save(
+    payload: any,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IHttpResponse<void>>;
+  patch(
+    id: string,
+    payload: any,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IHttpResponse<void>>;
+  delete(
+    id: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IHttpResponse<void>>;
 };
-
 
 export interface ITransmitterPayload {
   businessName: number;
@@ -46,7 +69,6 @@ export interface ITransmitterPayload {
   keyElectronicSignature: string;
   microenterpriseRegime: string;
 }
-
 
 export interface ILocationProps {
   locationId: string;

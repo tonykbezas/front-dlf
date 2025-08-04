@@ -12,6 +12,7 @@ import { IEstablishmentProps } from "@core/establishment/establishment.interface
 import { useQueryFindAllEstablishmentByUserId } from "@core/establishment/use-queries.hook.application";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
 import { useQueryFindAllTransmitterByUserId } from "@core/transmitter-user/use-queries.hook.application";
+import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
 import { format } from "@formkit/tempo";
 import { IPaginatedDataProps } from "@interfaces/global.interface";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
@@ -33,7 +34,7 @@ export interface ITaxDocumentSearchProps {
   onCleanTaxDocumentsFilter: () => Promise<void>;
   onSubmitTaxDocumentsFilter: (page?: number) => Promise<void>;
   setTransmitterSelected: Dispatch<
-    SetStateAction<ITransmitterUserProps | undefined>
+    SetStateAction<ITransmitterProps | undefined>
   >;
   setEstablishmentSelected: Dispatch<
     SetStateAction<IEstablishmentProps | undefined>
@@ -45,7 +46,7 @@ export const useTaxDocumentsSearch = (): ITaxDocumentSearchProps => {
   const { userData } = useAppState();
 
   const [transmitterSelected, setTransmitterSelected] = useState<
-    ITransmitterUserProps | undefined
+    ITransmitterProps | undefined
   >();
   const [establishmentSelected, setEstablishmentSelected] = useState<
     IEstablishmentProps | undefined

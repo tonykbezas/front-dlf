@@ -3,15 +3,19 @@ import {
   IQueryHookProps,
   IUseQuery,
   IUseQueryProps,
-} from '@interfaces/global.interface';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosTransmitterRepository } from './transmitter-repository.service.infrastructure';
-import { ITransmitterFilterDataProps, ITransmitterProps } from './transmitter.interface.domain';
+} from "@interfaces/global.interface";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { AxiosTransmitterRepository } from "./transmitter-repository.service.infrastructure";
+import {
+  ITransmitterFilterDataProps,
+  ITransmitterProps,
+} from "./transmitter.interface.domain";
 
 export const useQueryGetAllTransmitter = (queryHookData: IQueryHookProps) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'allTransmitters', queryHookData],
-    queryFn: () => AxiosTransmitterRepository.findAll(queryHookData?.serviceOptions),
+    queryKey: [queryHookData.queryKey || "allTransmitters", queryHookData],
+    queryFn: () =>
+      AxiosTransmitterRepository.findAll(queryHookData?.serviceOptions),
     retry: false,
   });
 };
@@ -22,11 +26,13 @@ export const useMutationFindTransmitterWithPaginationByFilterData = ({
 }: IUseQueryProps) => {
   return useMutation({
     mutationFn: (
-      queryHookData: IQueryHookProps<IFilterPaginationDataProps<ITransmitterFilterDataProps>>,
+      queryHookData: IQueryHookProps<
+        IFilterPaginationDataProps<ITransmitterFilterDataProps>
+      >
     ) =>
       AxiosTransmitterRepository.findWithPaginationByFilterData(
         queryHookData?.payload || {},
-        queryHookData?.serviceOptions,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
@@ -36,10 +42,16 @@ export const useMutationFindTransmitterWithPaginationByFilterData = ({
   });
 };
 
-export const useMutationSaveTransmitter = ({ onSuccess, onError }: IUseQueryProps) => {
+export const useMutationSaveTransmitter = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<any>) =>
-      AxiosTransmitterRepository.save(queryHookData.payload!, queryHookData?.serviceOptions),
+      AxiosTransmitterRepository.save(
+        queryHookData.payload!,
+        queryHookData?.serviceOptions
+      ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
@@ -49,52 +61,89 @@ export const useMutationSaveTransmitter = ({ onSuccess, onError }: IUseQueryProp
 };
 
 export const useQueryFindTransmitterById = (
-  queryHookData: IQueryHookProps<{ id: string }>,
+  queryHookData: IQueryHookProps<{ id: string }>
 ) => {
   return useQuery({
-    queryKey: [queryHookData.queryKey || 'getTransmitterById', queryHookData],
+    queryKey: [queryHookData.queryKey || "getTransmitterById", queryHookData],
     queryFn: () =>
-      AxiosTransmitterRepository.findById(queryHookData.payload!.id, queryHookData?.serviceOptions),
+      AxiosTransmitterRepository.findById(
+        queryHookData.payload!.id,
+        queryHookData?.serviceOptions
+      ),
     retry: false,
     refetchOnMount: true,
   });
 };
 
-export const useMutationPatchTransmitter = (id: string, { onSuccess, onError }: IUseQueryProps) => {
+export const useMutationPatchTransmitter = (
+  id: string,
+  { onSuccess, onError }: IUseQueryProps
+) => {
   return useMutation({
     mutationFn: (queryHookData: IQueryHookProps<any>) =>
-      AxiosTransmitterRepository.patch(id, queryHookData.payload!, queryHookData?.serviceOptions),
-    onSuccess: (data) => {
-      onSuccess && onSuccess(data);
-    },
-    onError: (error) => onError && onError(error),
-    retry: false,
-  });
-};
-
-export const useMutationDeleteTransmitter = ({ onSuccess, onError }: IUseQueryProps) => {
-  return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
-      AxiosTransmitterRepository.delete(queryHookData?.payload?.id!, queryHookData?.serviceOptions),
-    onSuccess: (data) => {
-      onSuccess && onSuccess(data);
-    },
-    onError: (error) => onError && onError(error),
-    retry: false,
-  });
-};
-
-export const useMutationFindTransmitterById = ({ onSuccess, onError }: IUseQueryProps) => {
-  return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<{ transmitterId: string }>) =>
-      AxiosTransmitterRepository.findById(
-        queryHookData?.payload?.transmitterId,
-        queryHookData?.serviceOptions,
+      AxiosTransmitterRepository.patch(
+        id,
+        queryHookData.payload!,
+        queryHookData?.serviceOptions
       ),
     onSuccess: (data) => {
       onSuccess && onSuccess(data);
     },
     onError: (error) => onError && onError(error),
     retry: false,
+  });
+};
+
+export const useMutationDeleteTransmitter = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (queryHookData: IQueryHookProps<{ id: string }>) =>
+      AxiosTransmitterRepository.delete(
+        queryHookData?.payload?.id!,
+        queryHookData?.serviceOptions
+      ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};
+
+export const useMutationFindTransmitterById = ({
+  onSuccess,
+  onError,
+}: IUseQueryProps) => {
+  return useMutation({
+    mutationFn: (queryHookData: IQueryHookProps<{ transmitterId: string }>) =>
+      AxiosTransmitterRepository.findById(
+        queryHookData?.payload?.transmitterId,
+        queryHookData?.serviceOptions
+      ),
+    onSuccess: (data) => {
+      onSuccess && onSuccess(data);
+    },
+    onError: (error) => onError && onError(error),
+    retry: false,
+  });
+};
+
+export const useQueryFindAllTransmitterByUserId = (
+  queryHookData: IQueryHookProps<{ userId?: string }>
+) => {
+  return useQuery({
+    queryKey: [
+      queryHookData.queryKey || "getTransmitterUserByUserId",
+      queryHookData,
+    ],
+    queryFn: () =>
+      AxiosTransmitterRepository.findAllByUserId(
+        queryHookData.payload!.userId,
+        queryHookData?.serviceOptions
+      ),
+    retry: false,
+    refetchOnMount: true,
   });
 };

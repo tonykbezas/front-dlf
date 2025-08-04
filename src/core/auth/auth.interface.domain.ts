@@ -1,4 +1,5 @@
 import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
+import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
 
 export interface ISignupPayloadProps {
   identityTypeId: number;
@@ -31,6 +32,7 @@ export interface ISessionDataProps {
   expiresIn: number;
   refreshExpiresIn: number;
   user?: IUserSessionDataProps | null;
+  transmitters?: ITransmitterProps;
 }
 
 export interface IRefreshTokenPayloadProps {
