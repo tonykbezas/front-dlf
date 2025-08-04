@@ -5,7 +5,7 @@ import {
 } from '@interfaces/global.interface';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AxiosElectronicDocumentsRepository } from './electronic-documents-repository.service.infrastructure';
-import { IElectronicDocumentFilterDataProps, IElectronicDocumentPayload } from './electronic-documents.interface.domain';
+import { IElectronicDocumentFilterDataPayloadProps, IElectronicDocumentPayload } from './electronic-documents.interface.domain';
 
 export const useQueryGetAllElectronicDocuments = (queryHookData: IQueryHookProps) => {
   return useQuery({
@@ -20,7 +20,7 @@ export const useMutationFindElectronicDocumentsWithPaginationByFilterData = ({
   onError,
 }: IUseQueryProps) => {
   return useMutation({
-    mutationFn: (queryHookData: IQueryHookProps<IFilterPaginationDataProps<IElectronicDocumentFilterDataProps>>) =>
+    mutationFn: (queryHookData: IQueryHookProps<IFilterPaginationDataProps<IElectronicDocumentFilterDataPayloadProps>>) =>
       AxiosElectronicDocumentsRepository.findWithPaginationByFilterData(
         queryHookData?.payload || {},
         queryHookData?.serviceOptions,

@@ -55,4 +55,8 @@ export type IEmissionPointRepositoryProps = {
   ): Promise<IEmissionPointProps>;
   delete(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse>;
   active(id: string, serviceAxiosOptions?: IAxiosOptionsProps): Promise<IHttpResponse>;
+  findAllByUserId(
+    userId?: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IEmissionPointProps[] | undefined>;
 };

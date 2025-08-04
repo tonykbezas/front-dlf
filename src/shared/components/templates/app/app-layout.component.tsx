@@ -22,6 +22,7 @@ import { StorageService } from "@core/storage/storage-repository.service.infrast
 import { useMutationFindUserById } from "@core/user/use-queries.hook.application";
 import { useAppState } from "@contexts/app-state.context";
 import UsersModuleRoutes from "@modules/users/routes";
+import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
 
 const AppLayoutComponent = () => {
   const {
@@ -31,7 +32,7 @@ const AppLayoutComponent = () => {
     refreshAccessToken,
     logout,
   } = useSession();
-  const { setUserData } = useAppState();
+  const { updateUserData } = useAppState();
   const authenticatedRoutes = useMemo(
     () => [
       ...DashboardModuleRoutes,
@@ -104,11 +105,11 @@ const AppLayoutComponent = () => {
           id: userId,
         },
       });
-      setUserData(userData);
+      updateUserData(userData);
       setLoadingSession(false);
     } catch (error) {
       logout();
-      setUserData(undefined);
+      updateUserData(undefined);
       setLoadingSession(false);
     }
   };

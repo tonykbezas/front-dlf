@@ -30,8 +30,10 @@ export const ProductFormSchema = z.object({
       message: "Ingrese un valor válido",
     }),
   auxiliaryCode: z
-    .string()
-    .optional()
+    .string({
+      required_error: "El código auxiliar es obligatorio",
+    })
+    // .optional()
     .refine((value) => !value || /^[^\s]{3,}$/.test(value), {
       message:
         "El código auxiliar debe tener al menos 3 caracteres alfanuméricos y sin espacios",

@@ -1,9 +1,8 @@
 import { Dispatch, SetStateAction, useState } from "react";
 import { useMutationSearchClientByTextSearch } from "@core/client/use-queries.hook.application";
 import { IClientValueProps } from "@core/client/client-value.interface.domain";
-
-import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
-import { _globalToastRef } from "@contexts/toast.context";
+// import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
+// import { _globalToastRef } from "@contexts/toast.context";
 
 export interface IUseClientElectronicDocumentProps {
   allClientesByNameOrIdentification: IClientValueProps[] | undefined;

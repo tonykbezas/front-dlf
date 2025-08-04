@@ -1,8 +1,12 @@
-import { TableComponent } from '@molecules/tables/table.component';
-import { IColumnComponentProps, IPaginatedDataProps } from '@interfaces/global.interface';
-import { Button } from 'primereact/button';
-import { Chip } from 'primereact/chip';
-import { useIonRouter } from '@ionic/react';
+import { TableComponent } from "@molecules/tables/table.component";
+import {
+  IColumnComponentProps,
+  IPaginatedDataProps,
+} from "@interfaces/global.interface";
+import { Button } from "primereact/button";
+import { Chip } from "primereact/chip";
+import { useIonRouter } from "@ionic/react";
+import { numberToMoneyAdapter } from "@utils/adapters/number-value.adapter";
 
 export const TaxDocumentsTableComponent = ({
   taxDocumentsPaginated,
@@ -16,110 +20,204 @@ export const TaxDocumentsTableComponent = ({
   const router = useIonRouter();
   const columns: IColumnComponentProps[] = [
     {
-      header: 'Clave de acceso',
+      header: "Clave de acceso",
       body: (rowData: any) => {
-        return <p>{rowData?.accessKey}</p>;
+        return <p>{rowData?.tributaryInformation?.accessKey}</p>;
       },
     },
     {
-      header: 'Tipo',
+      header: "Tipo",
       body: (rowData: any) => {
-        return <p>{rowData?.type?.name}</p>;
+        return (
+          <p className="min-w-max">
+            {rowData?.tributaryInformation?.documentCodeName}
+          </p>
+        );
       },
     },
     {
-      header: 'Emisor',
+      header: "Emisor",
       body: (rowData: any) => {
-        return <p>{rowData?.transmitter?.name}</p>;
+        return (
+          <p className="min-w-max">
+            {rowData?.tributaryInformation?.tradeName}
+          </p>
+        );
       },
     },
     {
-      header: 'Establecimiento',
+      header: "Establecimiento",
       body: (rowData: any) => {
-        return <p>{rowData?.establishment?.name}</p>;
+        return (
+          <p className="min-w-max">
+            {rowData?.tributaryInformation?.tradeName}
+          </p>
+        );
       },
     },
     {
-      header: 'Punto de emisión',
+      header: "Punto de emisión",
       body: (rowData: any) => {
-        return <p>{rowData?.emisionPoint}</p>;
+        return <p>{rowData?.tributaryInformation?.emissionPointCode}</p>;
       },
     },
     {
-      header: 'Secuencial',
+      header: "Secuencial",
       body: (rowData: any) => {
-        return <p>{rowData?.sequential}</p>;
+        return <p>{rowData?.tributaryInformation?.sequential}</p>;
       },
     },
     {
-      header: 'Cliente', //1722649926 - Jonathan Caiza
+      header: "Cliente",
       body: (rowData: any) => {
-        return <p>{rowData?.client}</p>;
+        return (
+          <p className="min-w-max">
+            {rowData?.electronicDocumentInformation?.buyerFullname}
+          </p>
+        );
       },
     },
     {
-      header: 'Impuesto',
+      header: "Impuestos",
       body: (rowData: any) => {
-        return <p>{rowData?.tax}</p>;
+        return rowData?.electronicDocumentInformation?.taxDetails?.length >
+          0 ? (
+          <div className="flex flex-col gap-2">
+            {rowData?.electronicDocumentInformation?.taxDetails?.map(
+              (taxes: any, index: number) => {
+                return (
+                  <Chip
+                    className="min-w-max"
+                    key={
+                      "tax-" +
+                      rowData.electronicDocumentId +
+                      index +
+                      taxes?.code
+                    }
+                    label={
+                      taxes?.taxName +
+                      " - " +
+                      numberToMoneyAdapter({
+                        value: Number(taxes?.taxValue),
+                      })
+                    }
+                  />
+                );
+              }
+            )}
+          </div>
+        ) : (
+          <p className="text-center">-</p>
+        );
       },
     },
     {
-      header: 'Total',
+      header: "Total",
       body: (rowData: any) => {
-        return <p>{rowData?.total}</p>;
+        return (
+          <p className="text-right">
+            {numberToMoneyAdapter({
+              value: Number(rowData?.electronicDocumentInformation?.total),
+            })}
+          </p>
+        );
       },
     },
     {
-      header: 'Metodo de pago',
+      header: "Metodo de pago",
       body: (rowData: any) => {
-        return <p>{rowData?.paymentMethod}</p>;
+        return rowData?.electronicDocumentInformation?.payments?.length > 0 ? (
+          <div className="flex flex-col gap-2 items-center">
+            {rowData?.electronicDocumentInformation?.payments?.map(
+              (payment: any, index: number) => {
+                return (
+                  <Chip
+                    className="min-w-max"
+                    key={
+                      "payment-" +
+                      rowData.electronicDocumentId +
+                      index +
+                      payment?.paymentId
+                    }
+                    label={
+                      numberToMoneyAdapter({
+                        value: Number(payment?.total),
+                      }) +
+                      " - " +
+                      payment?.paymentMethodName +
+                      (payment?.timeUnitValue
+                        ? " - " +
+                          Number(payment?.paymentTerm)?.toFixed(0) +
+                          " " +
+                          payment?.timeUnitValue
+                        : "")
+                    }
+                  />
+                );
+              }
+            )}
+          </div>
+        ) : (
+          <p className="text-center">-</p>
+        );
       },
     },
     {
-      header: 'Fecha creación',
+      header: "Fecha creación",
       body: (rowData: any) => {
-        return <p>{rowData?.createDate}</p>;
+        return (
+          <p className="text-center">
+            {rowData?.electronicDocumentInformation?.emissionDate}
+          </p>
+        );
       },
     },
     {
-      header: 'Fecha autorización',
+      header: "Fecha autorización",
       body: (rowData: any) => {
-        return <p>{rowData?.authorizationDate}</p>;
+        return (
+          <p className="text-center">{rowData?.authorizationDate || "-"}</p>
+        );
       },
     },
     {
-      header: 'Estado',
-      headerClassName: 'flex justify-center',
+      header: "Estado",
+      headerClassName: "flex justify-center",
       body: (rowData: any) => {
         return (
           <Chip
-            label={rowData?.status === '1' ? 'Activo' : 'Inactivo'}
+            label={rowData?.authorizationDate ? "Autorizado" : "No autorizado"}
             className={
-              'w-28 flex justify-center ' +
-              (rowData?.status === '1' ? 'p-chip-active' : 'p-chip-inactive')
+              "w-30 flex justify-center " +
+              (rowData?.authorizationDate ? "p-chip-active" : "p-chip-inactive")
             }
           />
         );
       },
-      bodyClassName: 'flex justify-center',
+      bodyClassName: "flex justify-center",
     },
     {
-      header: 'Acciones',
-      align: 'center',
+      header: "Acciones",
+      align: "center",
       body: (rowData: any) => {
         return (
           <div className="flex flex-row justify-center gap-4">
             <Button
               icon="pi pi-pencil"
-              onClick={() => router.push('/emission-point/edit/' + rowData?.emissionPointId)}
+              onClick={() =>
+                router.push(
+                  "/electronic-documents/edit/" +
+                    rowData?.electronicDocumentId
+                )
+              }
               className="border py-2 border-{var(--primary-color)}"
             />
-            {rowData?.status === '1' ? (
+            {rowData?.status === "1" ? (
               <Button
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  onSubmitTaxDocumentsFilter();
+                  // onSubmitTaxDocumentsFilter();
                 }}
               />
             ) : (
@@ -127,7 +225,7 @@ export const TaxDocumentsTableComponent = ({
                 icon="pi pi-refresh"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  onSubmitTaxDocumentsFilter();
+                  // onSubmitTaxDocumentsFilter();
                 }}
               />
             )}
@@ -140,7 +238,10 @@ export const TaxDocumentsTableComponent = ({
     <TableComponent
       columns={columns}
       meta={taxDocumentsPaginated?.meta}
-      dataTableProps={{ value: taxDocumentsPaginated, loading: isPendingTaxDocumentsPaginated }}
+      dataTableProps={{
+        value: taxDocumentsPaginated,
+        loading: isPendingTaxDocumentsPaginated,
+      }}
       onPageChange={onSubmitTaxDocumentsFilter}
     />
   );

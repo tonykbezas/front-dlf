@@ -2,7 +2,7 @@ import { IColumnComponentProps, IDivElementProps } from "@interfaces/global.inte
 import { Dispatch, ReactNode, SetStateAction } from "react";
 
 export interface IDataTableWithPopUpFomrProps<T = unknown> {
-    title: string,
+    title?: string,
     titlePopUp: string,
     columns: IColumnComponentProps[];
     openPopUpForm: boolean;
