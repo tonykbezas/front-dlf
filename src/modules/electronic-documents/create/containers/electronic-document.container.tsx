@@ -112,7 +112,6 @@ const ElectronicDocumentContainer = () => {
                 "electronicDocumentTypeCode",
                 data?.value
               );
-              console.log({data});
             },
             value: useFormElectronicDocument?.watch("electronicDocumentTypeCode"),
           }}
@@ -145,7 +144,8 @@ const ElectronicDocumentContainer = () => {
                   useFormElectronicDocument.getValues().establishment
                 }
                 transmitterUserSelected={
-                  useFormElectronicDocument.getValues().transmitterUser
+                  // useFormElectronicDocument.getValues().transmitter
+                  undefined
                 }
               />
             ),

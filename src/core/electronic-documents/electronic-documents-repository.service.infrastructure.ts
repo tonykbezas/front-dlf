@@ -7,7 +7,7 @@ import {
 } from "@interfaces/global.interface";
 import { IAxiosOptionsProps } from "@core/axios-adapter/axios.interfaces";
 import {
-  IElectronicDocumentFilterDataProps,
+  IElectronicDocumentFilterDataPayloadProps,
   IElectronicDocumentPayload,
   IElectronicDocumentProps,
   IElectronicDocumentsRepositoryProps,
@@ -72,12 +72,12 @@ export const AxiosElectronicDocumentsRepository: IElectronicDocumentsRepositoryP
     {
       filterData,
       paginationData,
-    }: IFilterPaginationDataProps<IElectronicDocumentFilterDataProps>,
+    }: IFilterPaginationDataProps<IElectronicDocumentFilterDataPayloadProps>,
     serviceAxiosOptions?: IAxiosOptionsProps
   ): Promise<IPaginatedDataProps<IElectronicDocumentProps[]>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload<
-        IElectronicDocumentFilterDataProps,
+        IElectronicDocumentFilterDataPayloadProps,
         IPagination
       >({
         queryProps: {

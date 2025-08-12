@@ -3,6 +3,8 @@ import { menuData } from "@dataTest/menu-items.data";
 import { useMediaQueryStyle } from "@utils/helpers/use-media-query-style.hook";
 import React, { createContext, useContext, useState } from "react";
 import { IUserProps } from "@core/user/user.interface.domain";
+import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
+import { StorageService } from "@core/storage/storage-repository.service.infrastructure";
 
 export interface ITitlesPathProps {
   title: string;
@@ -24,6 +26,9 @@ export interface IToggleMenuItem {
   type?: "path" | "menu";
 }
 
+export interface IUserAndTransmittersData extends IUserProps{
+  transmitters: ITransmitterProps[];
+}
 export interface IAppStateContextProps {
   statusBarProps?: IStatusbarProps;
   setStatusBarProps: React.Dispatch<
@@ -53,10 +58,8 @@ export interface IAppStateContextProps {
   setCurrentItemSelected: React.Dispatch<
     React.SetStateAction<string | undefined>
   >;
-  userData: IUserProps | undefined | null;
-  setUserData: React.Dispatch<
-    React.SetStateAction<IUserProps | undefined | null>
-  >;
+  userData: IUserAndTransmittersData | undefined | null;
+  updateUserData: (userData?: IUserProps) => void;
 }
 
 export interface IMenuItemProps {
@@ -84,11 +87,13 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
   const [pathItems, setPathItems] = useState<Record<string, boolean>>({});
   const [menuItemIdSelected, setMenuItemIdSelected] = useState<string>();
   const [currentItemSelected, setCurrentItemSelected] = useState<string>();
-  const [userData, setUserData] = useState<IUserProps | undefined | null>();
+  const [userData, setUserData] = useState<
+    IUserAndTransmittersData | undefined | null
+  >();
 
   const [hideMenu, setHideMenu] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
- 
+
   const toggleMenuItem = ({ type, key }: IToggleMenuItem) => {
     if (type === "path") {
       setOpenItems({});
@@ -106,6 +111,20 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
         };
       });
     }
+  };
+
+  const updateUserData = async (userData?: IUserProps) => {
+    const userTransmitters =
+      (await StorageService.getItem<ITransmitterProps[]>("userTransmitters")) ||
+      [];
+    setUserData(
+      userData
+        ? {
+            ...userData,
+            transmitters: userTransmitters,
+          }
+        : undefined
+    );
   };
 
   return (
@@ -137,7 +156,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({
         showMobileMenu,
         setCurrentItemSelected,
         currentItemSelected,
-        setUserData,
+        updateUserData,
         userData,
       }}
     >

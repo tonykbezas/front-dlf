@@ -182,4 +182,24 @@ export const AxiosEmissionPointRepository: IEmissionPointRepositoryProps = class
       throw error;
     }
   }
+  
+  static async findAllByUserId(
+    userId?: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IEmissionPointProps[] | undefined> {
+    try {
+      if (!userId) {
+        return;
+      }
+      const response = await AxiosAdapterService.getWithQueryParams({
+        queryProps: { endpoint: this._API },
+        serviceProps: {
+          options: serviceAxiosOptions,
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  }
 };

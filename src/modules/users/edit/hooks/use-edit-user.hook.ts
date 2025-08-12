@@ -32,7 +32,7 @@ export const useEditUser = ({ userId }: { userId: string }): IEditUserProps => {
     string | null
   >();
 
-  const { setUserData } = useAppState();
+  const { updateUserData } = useAppState();
 
   const useFormEditUser = useForm<IUserFormProps>();
 
@@ -63,7 +63,7 @@ export const useEditUser = ({ userId }: { userId: string }): IEditUserProps => {
       },
     });
     if (findUserDataResponse) {
-      setUserData(findUserDataResponse);
+      updateUserData(findUserDataResponse);
       resetFormData({
         username: findUserDataResponse.username,
         surname: findUserDataResponse.userDetail.surname,

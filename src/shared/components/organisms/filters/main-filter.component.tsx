@@ -36,7 +36,7 @@ export const MainFilterComponent: React.FC<MainFilterComponentProps> = ({
             outlined
             onClick={() => {
               onClean();
-              sidebarProps?.onHide();
+              // sidebarProps?.onHide();
             }}
             label="Limpiar"
           />

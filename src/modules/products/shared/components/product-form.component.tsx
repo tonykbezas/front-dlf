@@ -149,7 +149,7 @@ export const ProductFormComponent = ({
         <TextInputComponent
           errorComponentProps={{ text: errors?.auxiliaryCode?.message }}
           titleTextComponentProps={{
-            text: "Código Auxiliar:",
+            text: "Código Auxiliar: *",
           }}
           inputDataComponentProps={{
             placeholder: "Ej.: DLFPROD001",

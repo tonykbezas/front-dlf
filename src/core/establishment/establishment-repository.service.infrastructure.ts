@@ -122,7 +122,6 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
     serviceAxiosOptions?: IAxiosOptionsProps
   ) {
     try {
-      console.log({ establishment });
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload(
         {
           queryProps: { endpoint: `${this._API}/${establishmentId}` },
@@ -165,6 +164,26 @@ export const AxiosEstablishmentRepository: IEstablishmentRepositoryProps = class
       }
       const response = await AxiosAdapterService.getWithQueryParams({
         queryProps: { endpoint: `${this._API}/transmitter/${transmitterId}` },
+        serviceProps: {
+          options: serviceAxiosOptions,
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async findAllByUserId(
+    userId?: string,
+    serviceAxiosOptions?: IAxiosOptionsProps
+  ): Promise<IEstablishmentProps[] | undefined> {
+    try {
+      if (!userId) {
+        return;
+      }
+      const response = await AxiosAdapterService.getWithQueryParams({
+        queryProps: { endpoint: this._API },
         serviceProps: {
           options: serviceAxiosOptions,
         },

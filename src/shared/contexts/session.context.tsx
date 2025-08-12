@@ -17,6 +17,7 @@ import {
   useMutationRefreshToken,
   useMutationSignup,
 } from "@core/auth/use-queries.hook.application";
+import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
 
 interface AuthContextType {
   session: ISessionDataProps | null;
@@ -46,10 +47,8 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   const { mutateAsync: asyncMutateLogin, isPending: isPendingLogin } =
     useMutationLogin({});
 
-    
   const { mutateAsync: asyncMutateSignup, isPending: isPendingSignup } =
-  useMutationSignup({});
-
+    useMutationSignup({});
 
   const { mutateAsync: asyncMutateLogout, isPending: isPendingLogout } =
     useMutationLogout({});
@@ -60,7 +59,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   } = useMutationRefreshToken({});
 
   const login = async (loginPayload: ILoginPayloadProps) => {
-    console.log('login');
+    console.log("login");
     try {
       const response = await asyncMutateLogin({
         payload: loginPayload,
@@ -68,6 +67,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
           showAlertMessage: true,
         },
       });
+      console.log({ login: response });
       await setSession(response);
 
       return true;
@@ -77,7 +77,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   };
 
   const signup = async (signinPayload: ISignupPayloadProps) => {
-    console.log('signup');
+    console.log("signup");
     try {
       const response = await asyncMutateSignup({
         payload: signinPayload,
@@ -85,8 +85,8 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
           showAlertMessage: true,
         },
       });
-      
-      console.log({response});
+
+      console.log({ response });
       return await login({
         username: signinPayload.username,
         password: signinPayload.password,
@@ -101,7 +101,12 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       const refreshTokenEncripted = newSession?.refreshToken;
       const accesTokenEncripted = newSession?.accessToken;
       const userData = newSession?.user;
+      const userTransmitters =
+        (await StorageService.getItem<ITransmitterProps[]>("userTransmitters")) || [];
+      
+      const transmitters = newSession?.transmitters || userTransmitters;
       await StorageService.setItem("id", userData?.userId);
+      await StorageService.setItem("userTransmitters", transmitters);
       await StorageService.setItem<string>("1", refreshTokenEncripted);
       await StorageService.setItem<string>("0", accesTokenEncripted);
       scheduleTokenRefresh(newSession);
@@ -157,12 +162,15 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       });
 
       const userId = await StorageService.getItem("id");
+      const userTransmitters =
+        (await StorageService.getItem<ITransmitterProps[]>("userTransmitters")) || [];
       const newSession = {
         ...session,
         user: {
           ...session?.user,
           userId,
         },
+        userTransmitters: [...userTransmitters],
         ...response,
       };
 

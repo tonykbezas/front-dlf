@@ -33,8 +33,6 @@ import {
 import { useMutationSaveElectronicDocuments } from "@core/electronic-documents/use-queries.hook.application";
 import { IEmissionPointProps } from "@core/emission-point/emission-point.interface.domain";
 import { IElectronicDocumentFormDataProps } from "../interfaces/electronic-document-form.interface";
-import { IHttpResponse } from "@interfaces/global.interface";
-import { MessageListComponent } from "@atoms/lists/messages-list.component";
 import { MessageListSRIComponent } from "@atoms/lists/messages-list-sri.component";
 
 export interface IUseCreateElectronicDocumentProps {

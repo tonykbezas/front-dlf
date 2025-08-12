@@ -101,7 +101,7 @@ export const PaymentMethodModule = ({
 
   return (
     <DataTableWithPopUpFomrComponent
-      title="Información de pagos"
+      title="Tabla de pagos"
       titlePopUp="Información de pago"
       columns={columns}
       openPopUpForm={openPaymentMethodForm}
@@ -149,102 +149,4 @@ export const PaymentMethodModule = ({
       tableData={tableData || []}
     />
   );
-
-  // return (
-  //   <>
-  //     <DialogComponent
-  //       className={`${
-  //         platform === "web" ? "min-w-max flex flex-col" : "w-full"
-  //       } text-base rounded-lg`}
-  //       opened={openPaymentMethodForm}
-  //       onBackdropClick={setOpenPaymentMethodForm}
-  //       title="Información de pago"
-  //       titleFontSizeMaterial="text-lg font-bold"
-  //       titleFontSizeIos="text-lg font-bold"
-  //       content={
-  //         <PaymentMethodFormFormComponent
-  //           allPaymentMethodTypes={allPaymentMethodTypes || []}
-  //           allTimeUnitTypes={allTimeUnitTypes || []}
-  //           useFormPaymentMethod={useFormPaymentMethod}
-  //           isSavingPaymentMethodData={isSavingPaymentData}
-  //           setOpenPaymentMethodForm={setOpenPaymentMethodForm}
-  //           onSubmitSaveEmissionPointsPaymentMethod={
-  //             handleSubmitPaymentMethodData
-  //           }
-  //         />
-  //       }
-  //     />
-
-  //     {isLoading ? (
-  //       <ProgressSpinnerComponent
-  //         progressSpinnerContainerProps={{
-  //           className:
-  //             "w-full h-full flex justify-center items-center flex-col gap-2",
-  //         }}
-  //         showMessage={true}
-  //       />
-  //     ) : (
-  //       <div className="flex flex-col gap-4 pt-4">
-  //         <TitleActionComponent
-  //           titleDescriptionContainerProps={{
-  //             className:
-  //               "statusbar-contianer flex justify-between flex-wrap gap-2 py-1",
-  //           }}
-  //           titleTextComponentProps={{
-  //             textType: "h2",
-  //             text: "Información de pagos",
-  //             textProps: {
-  //               className: "truncate font-bold min-w-max text-lg",
-  //             },
-  //           }}
-  //           titleActionsContainerProps={{
-  //             className: ` ${
-  //               platform === "web"
-  //                 ? "flex justify-end flex-wrap"
-  //                 : "w-full overflow-x-auto"
-  //             } gap-2`,
-  //           }}
-  //           actionButtons={
-  //             <div
-  //               className={`gap-2 ${
-  //                 platform === "web"
-  //                   ? "flex justify-end flex-wrap"
-  //                   : "min-w-max grid grid-flow-col auto-cols-max place-content-center"
-  //               }`}
-  //             >
-  //               <CustomButtonComponent
-  //                 buttonProps={{
-  //                   label: "Agregar método de pago",
-  //                   icon: "pi pi-money-bill",
-  //                   disabled: isLoading,
-  //                   onClick: () => {
-  //                     useFormPaymentMethod.reset({
-  //                       index: -1,
-  //                       paymentMethodType: undefined,
-  //                       paymentValue: 0,
-  //                       paymentTerm: undefined,
-  //                       timeUnitType: undefined,
-  //                     });
-  //                     setOpenPaymentMethodForm(true);
-  //                   },
-  //                 }}
-  //               />
-  //             </div>
-  //           }
-  //         />
-  //         <div className="w-full flex justify-center items-center">
-  //           <TableComponent
-  //             columns={columns}
-  //             dataTableProps={{
-  //               // className: "w-full max-w-3xl !min-h-full",
-  //               className: "w-full !min-h-full",
-  //               value: useFormElectronicDocument.watch("paymentMethod") || [],
-  //               loading: isLoading,
-  //             }}
-  //           />
-  //         </div>
-  //       </div>
-  //     )}
-  //   </>
-  // );
 };
