@@ -64,7 +64,7 @@ export const useMutationSaveTransmitterUser = ({
 
 export const useQueryFindTransmitterUserById = (
   queryHookData: IQueryHookProps<{ id: string }>
-): IUseQuery<ITransmitterUserProps> => {
+) => {
   return useQuery({
     queryKey: [
       queryHookData.queryKey || "getTransmitterUserById",
@@ -119,7 +119,7 @@ export const useMutationDeleteTransmitterUser = ({
 
 export const useQueryFindAllTransmitterByUserId = (
   queryHookData: IQueryHookProps<{ userId?: string }>
-): IUseQuery<ITransmitterUserProps[]> => {
+) => {
   return useQuery({
     queryKey: [
       queryHookData.queryKey || "getTransmitterUserByUserId",

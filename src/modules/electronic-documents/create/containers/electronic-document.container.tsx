@@ -13,7 +13,7 @@ import { useAppState } from "@contexts/app-state.context";
 import SelectOptionInputComponent from "@molecules/data-inputs/select-option-input.component";
 import { useClientElectronicDocument } from "../hooks/use-electronic-document-client.hook";
 
-const BillDocumentContainer = () => {
+const ElectronicDocumentContainer = () => {
   const { setStatusBarProps, currentPathname, platform } = useAppState();
   const {
     electronicDocumentDetailItems,
@@ -50,7 +50,7 @@ const BillDocumentContainer = () => {
     allTransmitterByUserId,
     allClientTypes,
     useFormElectronicDocument,
-    handleSubmitBillDocumentData,
+    handleSubmitElectronicDocumentData,
     findEstablishmentByTransmitterSelected,
     findEmissionPointByEstablihsmentSelected,
   } = useElectronicDocument({
@@ -224,7 +224,7 @@ const BillDocumentContainer = () => {
             isWebPlatform ? "py-2 px-6" : "py-3 w-full"
           }`,
           onClick: (e) => {
-            handleSubmitBillDocumentData(e);
+            handleSubmitElectronicDocumentData(e);
           },
         }}
         iconTextComponentProps={{
@@ -243,4 +243,4 @@ const BillDocumentContainer = () => {
   );
 };
 
-export default BillDocumentContainer;
+export default ElectronicDocumentContainer;

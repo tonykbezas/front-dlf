@@ -50,7 +50,7 @@ export interface IUseCreateElectronicDocumentProps {
   allEmissionPointByEstablishmentId: IEmissionPointProps[] | undefined;
   allClientesByNameOrIdentification: IClientValueProps[] | undefined;
   isPendingAllClientesByNameOrIdentification: boolean;
-  handleSubmitBillDocumentData: (formData: any) => {};
+  handleSubmitElectronicDocumentData: (formData: any) => {};
   findEstablishmentByTransmitterSelected: (
     transmitterId: string
   ) => Promise<void>;
@@ -219,7 +219,7 @@ export const useElectronicDocument = ({
     );
   };
 
-  const onSubmitBillDocumentData = async (): Promise<void> => {
+  const onSubmitElectronicDocumentData = async (): Promise<void> => {
     const formData: IElectronicDocumentFormDataProps =
       useFormElectronicDocument.getValues();
     console.log({ formData });
@@ -312,6 +312,7 @@ export const useElectronicDocument = ({
               buyerTypeCode: newClientData.clientTypeCode,
             }
           : undefined,
+        // totalWithoutTaxes: totalDetails.subtotal,
         totalWithoutTaxes: totalDetails.subtotal - totalDetails.totalDiscount,
         totalDiscount: totalDetails.totalDiscount,
         tip: totalDetails.tipValue,
@@ -340,19 +341,24 @@ export const useElectronicDocument = ({
           showAlertMessage: false,
         },
       });
+      console.log({
+        response: response,
+      });
 
       if ("receptionStatus" in response) {
+        const receptionResponse: ISriValidationResponseProps = response;
         _globalToastRef?.current?.show({
           severity:
-            response.receptionStatus === "DEVUELTA" || "RECHAZADA"
+            receptionResponse.receptionStatus === "DEVUELTA" ||
+            receptionResponse.receptionStatus === "RECHAZADA"
               ? "error"
               : "success",
-          summary: `Factura ${response.receptionJson.estado} por el SRI`,
-          detail: Array.isArray(response.receptionJson.mensajes)
+          summary: `Factura ${receptionResponse.receptionJson.estado} por el SRI`,
+          detail: Array.isArray(receptionResponse.receptionJson.mensajes)
             ? MessageListSRIComponent({
-                messages: response.receptionJson.mensajes,
+                messages: receptionResponse.receptionJson.mensajes,
               })
-            : response.receptionJson.mensajes,
+            : receptionResponse.receptionJson.mensajes,
           life: ToastMessageDefaultProps.LIFE,
         });
 
@@ -361,20 +367,25 @@ export const useElectronicDocument = ({
         });
       }
       if ("authorizationStatus" in response) {
-        // _globalToastRef?.current?.show({
-        //   severity:
-        //     response.receptionStatus === "NO AUTORIZADO"
-        //       ? "error"
-        //       : "success",
-        //   summary: `Factura ${response.receptionJson.estado} por el SRI`,
-        //   detail: Array.isArray(response.receptionJson.mensajes)
-        //     ? MessageListSRIComponent({
-        //         messages: response.receptionJson.mensajes,
-        //       })
-        //     : response.receptionJson.mensajes,
-        //   life: ToastMessageDefaultProps.LIFE,
-        // });
-
+        const authorizationResponse =
+          response as ISriAuthorizationResponseProps;
+        _globalToastRef?.current?.show({
+          severity:
+            response.authorizationStatus === "NO AUTORIZADO"
+              ? "error"
+              : "success",
+          summary: `Factura ${
+            authorizationResponse.authorizationJson?.estado || ""
+          } por el SRI`,
+          detail: Array.isArray(
+            authorizationResponse.authorizationJson?.mensajes
+          )
+            ? MessageListSRIComponent({
+                messages: authorizationResponse.authorizationJson?.mensajes,
+              })
+            : authorizationResponse.authorizationJson?.mensajes,
+          life: ToastMessageDefaultProps.LIFE,
+        });
         // console.log({
         //   receptionStatus: response.receptionJson,
         // });
@@ -398,7 +409,7 @@ export const useElectronicDocument = ({
     }
   };
 
-  const onErrorBillDocumentData = async (): Promise<void> => {
+  const onErrorElectronicDocumentData = async (): Promise<void> => {
     _globalToastRef?.current?.show({
       severity: "error",
       summary: "Información incorrecta",
@@ -408,9 +419,9 @@ export const useElectronicDocument = ({
     });
   };
 
-  const handleSubmitBillDocumentData = useFormElectronicDocument.handleSubmit(
-    onSubmitBillDocumentData,
-    onErrorBillDocumentData
+  const handleSubmitElectronicDocumentData = useFormElectronicDocument.handleSubmit(
+    onSubmitElectronicDocumentData,
+    onErrorElectronicDocumentData
   );
 
   const isLoading = useMemo(() => {
@@ -447,6 +458,6 @@ export const useElectronicDocument = ({
     findEstablishmentByTransmitterSelected,
     findEmissionPointByEstablihsmentSelected,
     searchClienteByText,
-    handleSubmitBillDocumentData,
+    handleSubmitElectronicDocumentData,
   };
 };

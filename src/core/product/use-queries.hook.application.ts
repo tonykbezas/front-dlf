@@ -63,7 +63,7 @@ export const useMutationSaveProduct = ({
 
 export const useQueryFindProductById = (
   queryHookData: IQueryHookProps<{ id: string }>
-): IUseQuery<IProductProps> => {
+) => {
   return useQuery({
     queryKey: [queryHookData.queryKey || "getProductById", queryHookData],
     queryFn: () =>

@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { UseFormReturn } from 'react-hook-form';
 import FileInputComponent from '@molecules/data-inputs/file-input.component';
 import ImageUploadPreviewComponent from '@molecules/data-inputs/image-input.component';
+import SelectOptionInputComponent from '@molecules/data-inputs/select-option-input.component';
 
 export interface ITransmitterEditValues {
   transmitter: ITransmitterProps | undefined;
@@ -14,9 +15,13 @@ export interface ITransmitterEditValues {
 export const TransmitterSharedContainer = ({
   useFormTransmitter,
   defaultValues,
+  transmitterTypes,
+  transmitterTaxRegimeTypes,
 }: {
   useFormTransmitter: UseFormReturn<any>;
   defaultValues?: ITransmitterEditValues;
+  transmitterTypes?: any;
+  transmitterTaxRegimeTypes?: any;
 }) => {
   const { setValue, watch, register } = useFormTransmitter;
   useEffect(() => {
@@ -71,9 +76,21 @@ export const TransmitterSharedContainer = ({
         inputDataComponentProps={{
           placeholder: 'Ej.: Impuesto a la renta',
           onChange: (data) => {
-            setValue('contact[0].location.completeAddress', data?.target?.value);
+            setValue('completeAddress', data?.target?.value);
           },
-          value: watch('contact[0].location.completeAddress'),
+          value: watch('completeAddress'),
+        }}
+      />
+      <TextInputComponent
+        titleTextComponentProps={{
+          text: 'Celular:',
+        }}
+        inputDataComponentProps={{
+          placeholder: 'Ej.: 15%',
+          onChange: (data) => {
+            setValue('mobilePhone', data?.target?.value);
+          },
+          value: watch('mobilePhone'),
         }}
       />
       <TextInputComponent
@@ -81,11 +98,11 @@ export const TransmitterSharedContainer = ({
           text: 'Teléfono:',
         }}
         inputDataComponentProps={{
-          placeholder: 'Ej.: 15%',
+          placeholder: 'Ej.: 0987371697',
           onChange: (data) => {
-            setValue('contact.0.mobilePhone', data?.target?.value);
+            setValue('conventionalPhone', data?.target?.value);
           },
-          value: watch('contact.0.mobilePhone'),
+          value: watch('conventionalPhone'),
         }}
       />
       <TextInputComponent
@@ -112,21 +129,40 @@ export const TransmitterSharedContainer = ({
           value: watch('retentionAgent'),
         }}
       />
-      {/* <TextInputComponent
-        titleTextComponentProps={{
-          text: 'Firma electronica: *',
-        }}
+      <SelectOptionInputComponent
+        errorComponentProps={{ text: '' }}
+        titleTextComponentProps={{ text: "Tipo de emisor: *" }}
         inputDataComponentProps={{
-          placeholder: 'Ej.: 15%',
-          onChange: (data) => {
-            setValue('electronicSignature', data?.target?.value);
+          options: transmitterTypes,
+          optionLabel: "name",
+          optionValue: 'code',
+          placeholder: "seleccionar",
+          onChange: (data: any) => {
+            setValue("transmitterTypeCode", data?.value);
           },
-          value: watch('electronicSignature'),
+          value: watch("transmitterTypeCode") || null,
         }}
-      /> */}
+      />
+      <SelectOptionInputComponent
+        errorComponentProps={{ text: '' }}
+        titleTextComponentProps={{ text: "Tipo de regimen tributario: *" }}
+        inputDataComponentProps={{
+          options: transmitterTaxRegimeTypes,
+          optionLabel: "name",
+          optionValue: 'code',
+          placeholder: "seleccionar",
+          onChange: (data: any) => {
+            setValue("transmitterTaxRegimeTypeCode", data?.value);
+          },
+          value: watch("transmitterTaxRegimeTypeCode") || null,
+        }}
+      />
       <FileInputComponent
         titleTextComponentProps={{ text: 'Firma electronica: *' }}
         inputDataComponentProps={{}}
+        onFileSelected={(file) => {
+          setValue('electronicSignature', file); // <- Guarda el archivo como File en react-hook-form
+        }}
       />
       <TextInputComponent
         titleTextComponentProps={{
@@ -140,19 +176,25 @@ export const TransmitterSharedContainer = ({
           value: watch('keyElectronicSignature'),
         }}
       />
-      {/* <TextInputComponent
+      <TextInputComponent
         titleTextComponentProps={{
-          text: 'Logo',
+          text: 'Email',
         }}
         inputDataComponentProps={{
-          placeholder: 'Ej.: 15%',
+          placeholder: 'Ej.: kentucky@kfc.com',
           onChange: (data) => {
-            setValue('logo', data?.target?.value);
+            setValue('email', data?.target?.value);
           },
-          value: watch('logo'),
+          value: watch('email'),
         }}
-      /> */}
-      <FileInputComponent titleTextComponentProps={{ text: 'Logo' }} inputDataComponentProps={{}} />
+      />
+      <FileInputComponent 
+        titleTextComponentProps={{ text: 'Logo' }} 
+        inputDataComponentProps={{}}
+          onFileSelected={(file) => {
+          setValue('logo', file);
+        }} 
+      />
       <SwitchInputComponent
         titleTextComponentProps={{
           text: 'Regimen de microempresas:',
@@ -179,7 +221,7 @@ export const TransmitterSharedContainer = ({
           },
         }}
       />
-      <ImageUploadPreviewComponent
+      {/* <ImageUploadPreviewComponent
         // componentContainerProps={{ className: 'w-1/3 mx-auto' }}
         // titleTextComponentProps={{
         //   text: 'Subir imagen de perfil',
@@ -197,11 +239,7 @@ export const TransmitterSharedContainer = ({
         //   preview: true,
         //   alt: 'Previsualización de la imagen',
         // }}
-      />
-      <FileInputComponent
-        titleTextComponentProps={{ text: 'Firma Electronica' }}
-        inputDataComponentProps={{}}
-      />
+      /> */}
     </div>
   );
 };

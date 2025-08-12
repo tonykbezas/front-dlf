@@ -52,7 +52,7 @@ export const useMutationSaveCatalogueType = ({ onSuccess, onError }: IUseQueryPr
 
 export const useQueryFindCatalogueTypeById = (
   queryHookData: IQueryHookProps<{ id: string }>,
-): IUseQuery<ICatalogTypeProps[]> => {
+) => {
   return useQuery({
     queryKey: [queryHookData.queryKey || 'catalogTypeById', queryHookData],
     queryFn: () =>
