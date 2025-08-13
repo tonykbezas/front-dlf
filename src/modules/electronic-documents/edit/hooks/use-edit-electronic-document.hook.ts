@@ -33,9 +33,39 @@ export const useEditElectronicDocument = ({
 
   const setElectronicDocumentFormData = (
     _electronicDocumentData: IElectronicDocumentProps,
-    _allTransmittersByUserId: ITransmitterProps[],
-    _allEstablishmentsByTransmitterId: IEstablishmentProps[],
-    _allEmissionPointsByEstablishmentId: IEmissionPointProps[]
+    _allTransmittersByUserId: ITransmitterProps[]
+    // _allEstablishmentsByTransmitterId: IEstablishmentProps[],
+    // _allEmissionPointsByEstablishmentId: IEmissionPointProps[]
+  ) => {
+    // const establishmentData = _allEstablishmentsByTransmitterId?.find(
+    //   (item) => {
+    //     return (
+    //       item.establishmentId ===
+    //       _electronicDocumentData?.tributaryInformation?.establishmentId
+    //     );
+    //   }
+    // );
+    // const emissionPointData = _allEmissionPointsByEstablishmentId?.find(
+    //   (item) => {
+    //     return (
+    //       item.emissionPointId ===
+    //       _electronicDocumentData?.tributaryInformation?.emissionPointId
+    //     );
+    //   }
+    // );
+
+    useFormElectronicDocument.reset({
+      electronicDocumentTypeCode:
+        _electronicDocumentData?.tributaryInformation?.documentCodeCode,
+      transmitter: undefined,
+      // establishment: establishmentData,
+      // emissionPoint: emissionPointData,
+    });
+  };
+
+  const setTransmitterData = (
+    _electronicDocumentData: IElectronicDocumentProps,
+    _allTransmittersByUserId: ITransmitterProps[]
   ) => {
     const transmitterData = _allTransmittersByUserId?.find((item) => {
       return (
@@ -43,30 +73,13 @@ export const useEditElectronicDocument = ({
         _electronicDocumentData?.tributaryInformation?.transmitterId
       );
     });
-    const establishmentData = _allEstablishmentsByTransmitterId?.find(
-      (item) => {
-        return (
-          item.establishmentId ===
-          _electronicDocumentData?.tributaryInformation?.establishmentId
-        );
-      }
-    );
-    const emissionPointData = _allEmissionPointsByEstablishmentId?.find(
-      (item) => {
-        return (
-          item.emissionPointId ===
-          _electronicDocumentData?.tributaryInformation?.emissionPointId
-        );
-      }
-    );
-
-    useFormElectronicDocument.reset({
-      electronicDocumentTypeCode:
-        _electronicDocumentData?.tributaryInformation?.documentCodeCode,
-      transmitter: transmitterData,
-      establishment: establishmentData,
-      emissionPoint: emissionPointData,
+    
+    useFormElectronicDocument.setValue("transmitter", transmitterData, {
+      shouldDirty: true,
+      shouldTouch: true,
     });
+
+    
   };
 
   const setEstablishmentData = (
@@ -111,26 +124,27 @@ export const useEditElectronicDocument = ({
   useEffect(() => {
     if (
       electronicDocumentData &&
-      allTransmittersByUserId &&
-      allEmissionPointsByEstablishmentId &&
-      allEstablishmentsByTransmitterId
+      allTransmittersByUserId
+      // allEmissionPointsByEstablishmentId &&
+      // allEstablishmentsByTransmitterId
     ) {
       setElectronicDocumentFormData(
         electronicDocumentData,
-        allTransmittersByUserId,
-        allEstablishmentsByTransmitterId,
-        allEmissionPointsByEstablishmentId
+        allTransmittersByUserId
+        // allEstablishmentsByTransmitterId,
+        // allEmissionPointsByEstablishmentId
       );
       setLoadingUpdateForm(false);
     }
   }, [
     electronicDocumentData,
     allTransmittersByUserId,
-    allEmissionPointsByEstablishmentId,
-    allEstablishmentsByTransmitterId,
+    // allEmissionPointsByEstablishmentId,
+    // allEstablishmentsByTransmitterId,
   ]);
 
   useEffect(() => {
+    console.log({ allEstablishmentsByTransmitterId });
     if (electronicDocumentData && allEstablishmentsByTransmitterId) {
       setEstablishmentData(
         electronicDocumentData,

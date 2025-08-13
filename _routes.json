@@ -1,0 +1,5 @@
+{
+  "_comment": "Este archivo configura las rutas para SPA en cloudflare pages",
+  "version": 1,
+  "include": ["/*"]
+}

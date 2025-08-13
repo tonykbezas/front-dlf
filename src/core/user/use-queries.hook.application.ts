@@ -12,6 +12,7 @@ export const useQueryGetAllUsers = (queryHookData: IQueryHookProps) => {
     queryKey: [queryHookData.queryKey || 'allUsers', queryHookData],
     queryFn: () => AxiosUserRepository.findAll(queryHookData?.serviceOptions),
     retry: false,
+    initialData: [],
   });
 };
 

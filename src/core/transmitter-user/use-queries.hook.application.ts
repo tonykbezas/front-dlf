@@ -19,6 +19,7 @@ export const useQueryGetAllTransmitterUser = (
     queryFn: () =>
       AxiosTransmitterUserRepository.findAll(queryHookData?.serviceOptions),
     retry: false,
+    initialData: [],
   });
 };
 
@@ -122,7 +123,7 @@ export const useQueryFindAllTransmitterByUserId = (
 ) => {
   return useQuery({
     queryKey: [
-      queryHookData.queryKey || "getTransmitterUserByUserId",
+      queryHookData.queryKey || "getAllTransmittersUserByUserId",
       queryHookData,
     ],
     queryFn: () =>
@@ -132,6 +133,7 @@ export const useQueryFindAllTransmitterByUserId = (
       ),
     retry: false,
     refetchOnMount: true,
+    initialData: [],
   });
 };
 

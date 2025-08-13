@@ -22,7 +22,7 @@ import { StorageService } from "@core/storage/storage-repository.service.infrast
 import { useMutationFindUserById } from "@core/user/use-queries.hook.application";
 import { useAppState } from "@contexts/app-state.context";
 import UsersModuleRoutes from "@modules/users/routes";
-import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
+import { useQueryClient } from "@tanstack/react-query";
 
 const AppLayoutComponent = () => {
   const {
@@ -32,6 +32,7 @@ const AppLayoutComponent = () => {
     refreshAccessToken,
     logout,
   } = useSession();
+  const queryClient = useQueryClient();
   const { updateUserData } = useAppState();
   const authenticatedRoutes = useMemo(
     () => [
@@ -108,8 +109,12 @@ const AppLayoutComponent = () => {
       updateUserData(userData);
       setLoadingSession(false);
     } catch (error) {
-      logout();
-      updateUserData(undefined);
+
+      await queryClient.cancelQueries();
+      queryClient.clear();
+
+      await logout();
+      // updateUserData(undefined);
       setLoadingSession(false);
     }
   };
