@@ -226,7 +226,7 @@ export const useElectronicDocument = ({
       return;
     }
 
-    if (!formData?.transmitterUser) {
+    if (!formData?.transmitter) {
       console.log("Falta transmitterUser");
       return;
     }
@@ -289,12 +289,12 @@ export const useElectronicDocument = ({
     const electronicDocumentData: IElectronicDocumentPayload = {
       tributaryInformation: {
         documentCode: formData.electronicDocumentTypeCode,
-        transmitterId: formData.transmitterUser.transmitterId,
+        transmitterId: formData.transmitter.transmitterId,
         establishmentId: formData.establishment.establishmentId,
         emissionPointId: formData.emissionPoint.emissionPointId,
       },
       electronicDocumentInfo: {
-        transmitterId: formData.transmitterUser.transmitterId,
+        transmitterId: formData.transmitter.transmitterId,
         establishmentId: formData.establishment.establishmentId,
         emissionDate: format(formData.emitionDate, "YYYY-MM-DD", "en"),
         saveClient: Boolean(formData.saveNewClient),

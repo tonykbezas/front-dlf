@@ -18,6 +18,9 @@ import {
   useMutationSignup,
 } from "@core/auth/use-queries.hook.application";
 import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
+import { _globalToastRef } from "./toast.context";
+import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
+// import { useQueryClient } from "@tanstack/react-query";
 
 interface AuthContextType {
   session: ISessionDataProps | null;
@@ -43,6 +46,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
   const [isAuthenticated, setIsAuthenticated] = useState(
     session ? true : false
   );
+  const [isPendingLogoutProcess, setIsPendingLogoutProcess] = useState(false);
 
   const { mutateAsync: asyncMutateLogin, isPending: isPendingLogin } =
     useMutationLogin({});
@@ -102,8 +106,10 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       const accesTokenEncripted = newSession?.accessToken;
       const userData = newSession?.user;
       const userTransmitters =
-        (await StorageService.getItem<ITransmitterProps[]>("userTransmitters")) || [];
-      
+        (await StorageService.getItem<ITransmitterProps[]>(
+          "userTransmitters"
+        )) || [];
+
       const transmitters = newSession?.transmitters || userTransmitters;
       await StorageService.setItem("id", userData?.userId);
       await StorageService.setItem("userTransmitters", transmitters);
@@ -127,23 +133,33 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
     setSession(null);
     setTimeout(() => {
       setLoadingSession(false);
+      setIsPendingLogoutProcess(false);
+      _globalToastRef?.current?.show({
+        severity: "success",
+        summary: "Sesión cerrada exitosamente",
+        life: ToastMessageDefaultProps.LIFE,
+      });
     }, 500);
   };
 
   const logout = async () => {
-    try {
-      await asyncMutateLogout({
-        serviceOptions: {
-          showAlertMessage: true,
-          customMessage: {
-            severity: "success",
-            summary: "Sesión cerrada exitosamente",
-          },
-        },
-      });
-      cleanSession();
-    } catch (error) {
-      cleanSession();
+    if (!isPendingLogoutProcess) {
+      setIsPendingLogoutProcess(true);
+      try {
+        // await asyncMutateLogout({
+        //   serviceOptions: {
+        //     showAlertMessage: true,
+        //     customMessage: {
+        //       severity: "success",
+        //       summary: "Sesión cerrada exitosamente",
+        //     },
+        //   },
+        // });
+        await asyncMutateLogout({});
+        cleanSession();
+      } catch (error) {
+        cleanSession();
+      }
     }
   };
 
@@ -151,6 +167,7 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
     _refreshToken: string | null | undefined
   ) => {
     if (!_refreshToken) {
+      console.log("refreshAccessToken cleanSession...");
       cleanSession();
       return;
     }
@@ -163,7 +180,9 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
 
       const userId = await StorageService.getItem("id");
       const userTransmitters =
-        (await StorageService.getItem<ITransmitterProps[]>("userTransmitters")) || [];
+        (await StorageService.getItem<ITransmitterProps[]>(
+          "userTransmitters"
+        )) || [];
       const newSession = {
         ...session,
         user: {
@@ -181,7 +200,8 @@ export const SessionProvider: React.FC<{ children: ReactNode }> = ({
       // setLoadingSession(false);
     } catch (error) {
       // console.error("Error al renovar token:", error);
-      logout();
+      // logout();
+      throw new Error("Error al renovar el acces token");
     }
   };
 

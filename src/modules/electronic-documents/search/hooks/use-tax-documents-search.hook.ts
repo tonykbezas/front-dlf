@@ -11,8 +11,8 @@ import { useQueryFindAllEmissionPointByUserId } from "@core/emission-point/use-q
 import { IEstablishmentProps } from "@core/establishment/establishment.interface.domain";
 import { useQueryFindAllEstablishmentByUserId } from "@core/establishment/use-queries.hook.application";
 import { ITransmitterUserProps } from "@core/transmitter-user/transmitter-user.interface.domain";
-import { useQueryFindAllTransmitterByUserId } from "@core/transmitter-user/use-queries.hook.application";
 import { ITransmitterProps } from "@core/transmitter/transmitter.interface.domain";
+import { useQueryFindAllTransmitterByUserId } from "@core/transmitter/use-queries.hook.application";
 import { format } from "@formkit/tempo";
 import { IPaginatedDataProps } from "@interfaces/global.interface";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
@@ -25,7 +25,7 @@ export interface ITaxDocumentSearchProps {
   isLoading: boolean;
   allElectronicDocumentTypes: ICatalogValueProps[] | undefined;
 
-  allTransmitterByUserId: ITransmitterUserProps[] | undefined;
+  allTransmitterByUserId: ITransmitterProps[] | undefined;
   allEstablishments: IEstablishmentProps[] | undefined;
   allEmissionPoints: IEmissionPointProps[] | undefined;
   allClientesByNameOrIdentification: IClientValueProps[] | undefined;
