@@ -1,21 +1,18 @@
-export const onRequest = async ({ request, context }) => {
+export const onRequest = async ({ request }) => {
   const url = new URL(request.url);
   const pathname = url.pathname;
 
-  // Intenta servir el archivo directamente
-  const assetResponse = await context.env.ASSETS.fetch(request);
-
-  // Si el archivo existe, lo devuelve
-  if (assetResponse.status !== 404) {
-    return assetResponse;
+  // Si la ruta parece ser un archivo (tiene punto), devuelve 404
+  if (pathname.includes('.')) {
+    return new Response('Not found', { status: 404 });
   }
 
-  // Si no existe, sirve index.html como fallback
-  const indexRequest = new Request(`${url.origin}/index.html`, request);
-  const indexResponse = await context.env.ASSETS.fetch(indexRequest);
+  // Si no, sirve index.html como fallback
+  const index = await fetch(`${url.origin}/index.html`);
+  const html = await index.text();
 
-  return new Response(await indexResponse.text(), {
+  return new Response(html, {
     status: 200,
-    headers: { "Content-Type": "text/html" },
+    headers: { 'Content-Type': 'text/html' },
   });
 };
