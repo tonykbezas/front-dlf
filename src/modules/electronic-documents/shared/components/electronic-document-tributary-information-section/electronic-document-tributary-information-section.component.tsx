@@ -122,6 +122,7 @@ const ElectronicDocumentTributaryInformationSectionComponent = ({
             },
             placeholder: "Seleccionar...",
             onChange: (data) => {
+              console.log({onChangeTransmitter: data});
               findEstablishmentByTransmitterSelected(
                 data?.value?.transmitterId
               );

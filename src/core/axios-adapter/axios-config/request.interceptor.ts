@@ -8,6 +8,7 @@ const RequestInterceptors = async (_axios: AxiosInstance) => {
 
     const accessToken = await StorageService.getItem<string>("0");
     const refreshToken = await StorageService.getItem<string>("1");
+    const userId = await StorageService.getItem("id");
 
     // if (session?.error === 'RefreshAccessTokenError') {
     //   showMessageNotification({
@@ -27,8 +28,12 @@ const RequestInterceptors = async (_axios: AxiosInstance) => {
     if (accessToken) {
       _request.headers.Authorization = `Bearer ${accessToken}`;
       if (refreshToken) {
-        _request.headers['X-Refresh-Token'] = refreshToken;
+        _request.headers["X-Refresh-Token"] = refreshToken;
       }
+    }
+
+    if (userId) {
+      _request.headers["x-uid"] = userId;
     }
 
     return _request;

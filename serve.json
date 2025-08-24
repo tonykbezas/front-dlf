@@ -1,0 +1,6 @@
+{
+  "_comment": "Este archivo configura las rutas para SPA en local live :: npx serve -s dist",
+  "rewrites": [
+    { "source": "**", "destination": "/index.html" }
+  ]
+}

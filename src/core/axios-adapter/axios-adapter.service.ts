@@ -8,6 +8,7 @@ import {
 } from "./axios.interfaces";
 import { _globalToastRef } from "@contexts/toast.context";
 import { ToastMessageDefaultProps } from "@constants/default-properties/toast-default.props";
+import { StorageService } from "@core/storage/storage-repository.service.infrastructure";
 
 class AxiosAdapterService {
   static generateEndpointURL<IQueryParamsProps>({
@@ -21,7 +22,7 @@ class AxiosAdapterService {
     return queryParams ? _axios.getUri(config) : endpoint;
   }
 
-  static validateShowAlertMessage({
+  static async validateShowAlertMessage({
     showAlerMessage,
     successResponse,
     errorResponse,
@@ -32,7 +33,11 @@ class AxiosAdapterService {
     errorResponse?: IHttpResponse;
     customMessage?: IShowCustomMessage;
   }) {
-    if (showAlerMessage) {
+    const userId = await StorageService.getItem("id");
+    const refreshToken = await StorageService.getItem<string>("1");
+    const accessToken = await StorageService.getItem<string>("0");
+
+    if (showAlerMessage && userId && refreshToken && accessToken) {
       if (customMessage) {
         _globalToastRef?.current?.show({
           ...customMessage,
