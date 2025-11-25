@@ -65,7 +65,7 @@ export const TableCatalogsTypeComponent = ({
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateDeleteCatalogueType(rowData?.catalogueTypeId);
+                  await mutateDeleteCatalogueType({ payload: { id: rowData?.catalogueTypeId } });
                   onSubmitFilterCatalogsType();
                 }}
               />
@@ -74,7 +74,7 @@ export const TableCatalogsTypeComponent = ({
                 icon="pi pi-refresh"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateActiveCatalogType(rowData?.catalogueValueId);
+                  await mutateActiveCatalogType({ payload: { id: rowData?.catalogueTypeId } });
                   onSubmitFilterCatalogsType();
                 }}
               />

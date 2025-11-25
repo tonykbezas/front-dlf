@@ -94,7 +94,7 @@ export const TableEmissionPointsComponent = ({
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  // await mutateDeleteEmissionPoint({ payload: { id: rowData?.emissionPointId } });
+                  await mutateDeleteEmissionPoint({ payload: { id: rowData?.emissionPointId } });
                   onSubmitFilterEmissionPoints();
                 }}
               />
@@ -103,7 +103,7 @@ export const TableEmissionPointsComponent = ({
                 icon="pi pi-refresh"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  // await mutateActiveEmissionPoint({ payload: { id: rowData?.emissionPointId } });
+                  await mutateActiveEmissionPoint({ payload: { id: rowData?.emissionPointId } });
                   onSubmitFilterEmissionPoints();
                 }}
               />

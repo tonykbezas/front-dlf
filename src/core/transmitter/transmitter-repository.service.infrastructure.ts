@@ -136,7 +136,7 @@ export const AxiosTransmitterRepository: ITransmitterRepositoryProps = class {
   ): Promise<IHttpResponse<void>> {
     try {
       const response = await AxiosAdapterService.postWithQueryParamsAndPayload({
-        queryProps: { endpoint: `${this._API}` },
+        queryProps: { endpoint: `${this._API}/createTransmitter` },
         serviceProps: {
           payload: transmitter,
           options: serviceAxiosOptions,
@@ -157,7 +157,7 @@ export const AxiosTransmitterRepository: ITransmitterRepositoryProps = class {
       console.log({ transmitter });
       const response = await AxiosAdapterService.patchWithQueryParamsAndPayload(
         {
-          queryProps: { endpoint: `${this._API}/${transmitterId}` },
+          queryProps: { endpoint: `${this._API}/updateTransmitter/${transmitterId}` },
           serviceProps: {
             payload: transmitter,
             options: serviceAxiosOptions,

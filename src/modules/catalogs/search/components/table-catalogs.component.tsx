@@ -80,17 +80,18 @@ export const TableCatalogsComponent = ({
               <Button
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
-                onClick={async () => {
-                  await mutateDeleteCatalogueValue(rowData?.catalogueValueId);
-                  onSubmitFilterCatalogsValue();
-                }}
+                onClick={
+                  async () => {
+                    await mutateDeleteCatalogueValue({ payload: { id: rowData?.catalogueValueId } });
+                    onSubmitFilterCatalogsValue();
+                  }}
               />
             ) : (
               <Button
                 icon="pi pi-refresh"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateActiveCatalogValue(rowData?.catalogueValueId);
+                  await mutateActiveCatalogValue({ payload: { id: rowData?.catalogueValueId } });
                   onSubmitFilterCatalogsValue();
                 }}
               />

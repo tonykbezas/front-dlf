@@ -20,8 +20,9 @@ export const CatalogTypeSharedContainer = ({
   }, [defaultValues?.isPendingCatalogType, defaultValues?.catalogType]);
   return (
     <>
-      <div className="grid-row-columns">
+      <div className="flex flex-wrap w-full gap-4">
         <TextInputComponent
+          componentContainerProps={{ className: "w-full lg:w-1/3 xl:w-1/4" }}
           titleTextComponentProps={{
             text: 'Nombre:*',
           }}
@@ -34,6 +35,7 @@ export const CatalogTypeSharedContainer = ({
           }}
         />
         <TextInputComponent
+          componentContainerProps={{ className: "w-full lg:w-1/3 xl:w-1/4" }}
           titleTextComponentProps={{
             text: 'Código:*',
           }}
@@ -46,6 +48,7 @@ export const CatalogTypeSharedContainer = ({
           }}
         />
         <TextInputComponent
+          componentContainerProps={{ className: "w-full lg:w-1/3 xl:w-1/4" }}
           titleTextComponentProps={{
             text: 'Descripción:*',
           }}

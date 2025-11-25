@@ -20,8 +20,8 @@ export const TableTaxesComponent = ({
   taxesPaginated: IPaginatedDataProps<ITaxProps[]> | undefined;
   isPendingTaxesPaginated: boolean;
   onSubmitFilterTaxes: (page?: number) => Promise<void>;
-  mutateDeleteTax: UseMutateAsyncFunction<IHttpResponse, Error, string, unknown>;
-  mutateActiveTax: UseMutateAsyncFunction<IHttpResponse, Error, string, unknown>;
+  mutateDeleteTax: any;
+  mutateActiveTax: any;
 }) => {
   const router = useIonRouter();
   const columns: IColumnComponentProps[] = [
@@ -78,7 +78,7 @@ export const TableTaxesComponent = ({
                 icon="pi pi-trash"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateDeleteTax(rowData?.taxId);
+                  await mutateDeleteTax({ payload: { id: rowData?.taxId } });
                   onSubmitFilterTaxes();
                 }}
               />
@@ -87,7 +87,7 @@ export const TableTaxesComponent = ({
                 icon="pi pi-refresh"
                 className="border py-2 border-{var(--primary-color)}"
                 onClick={async () => {
-                  await mutateActiveTax(rowData?.taxId);
+                  await mutateActiveTax({ payload: { id: rowData?.taxId } });
                   onSubmitFilterTaxes();
                 }}
               />

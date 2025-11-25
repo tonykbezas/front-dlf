@@ -21,6 +21,7 @@
     "@capacitor/keyboard": "next",
     "@capacitor/preferences": "^7.0.0",
     "@capacitor/status-bar": "next",
+    "@FacturacionElectronica24/dlf-verifier-identification": "^1.2.0",
     "@formkit/tempo": "^0.1.2",
     "@hookform/resolvers": "^3.9.1",
     "@ionic-native/secure-storage": "^5.36.0",
@@ -69,5 +70,5 @@
     "vite": "~5.2.0",
     "vitest": "^0.34.6"
   },
-  "description": "Deleyf - Electronic Billing " 
+  "description": "Deleyf - Electronic Billing "
 }

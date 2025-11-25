@@ -15,6 +15,7 @@
 @import "components-styles/chip.css";
 @import "components-styles/password.css";
 @import "components-styles/tiered-menu.css";
+@import "components-styles/message.css";
 
 @tailwind components;
 @tailwind utilities;
